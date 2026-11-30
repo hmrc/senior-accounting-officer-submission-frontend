@@ -23,7 +23,8 @@ final case class NotificationRequest(
     companies: List[Company],
     saos: List[Sao],
     remarks: Option[String],
-    idempotencyKey: Option[String]
+    idempotencyKey: Option[String],
+    isWelsh: Boolean
 )
 
 object NotificationRequest {
