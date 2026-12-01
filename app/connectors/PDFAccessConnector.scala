@@ -59,14 +59,15 @@ class PDFAccessConnector @Inject() (appConfig: AppConfig, httpClient: HttpClient
       .stream[HttpResponse]
   }
 
-  def getNotificationPDF(saoSubscriptionId: String, notificationReference: String, isWelsh: Boolean)(using
+  def getNotificationPDF(saoSubscriptionId: String, notificationReference: String, languageCode: String)(using
       hc: HeaderCarrier
   ): Future[HttpResponse] = {
     httpClient
       .get(
-        url"${appConfig.protectedServiceUrl}/senior-accounting-officer/notificationPdf/$saoSubscriptionId/$notificationReference/$isWelsh"
+        url"${appConfig.protectedServiceUrl}/senior-accounting-officer/notificationPdf/$saoSubscriptionId/$notificationReference"
       )
       .setHeader("correlationId" -> UUID.randomUUID().toString)
+      .setHeader("Accept-Language" -> languageCode)
       .stream[HttpResponse]
   }
 

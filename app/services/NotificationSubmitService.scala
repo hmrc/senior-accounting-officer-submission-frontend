@@ -46,7 +46,7 @@ class NotificationSubmitService @Inject() (
       HeaderCarrier
   ): Future[Either[NotificationSubmissionError, String]] = {
     protectedServiceConnector
-      .postNotification(userAnswers.toNotification(idempotencyKey = None, languageCode = languageCode))
+      .postNotification(userAnswers.toNotification(idempotencyKey = None), languageCode)
       .flatMap { response =>
         response.status match {
           case OK =>
@@ -69,7 +69,7 @@ class NotificationSubmitService @Inject() (
   )(using HeaderCarrier): Future[Either[NotificationSubmissionError, String]] = {
     getIdempotencyKey(userAnswers).flatMap { idempotencyKey =>
       protectedServiceConnector
-        .postNotificationWithFaultTolerance(userAnswers.toNotification(Some(idempotencyKey), languageCode = languageCode))
+        .postNotificationWithFaultTolerance(userAnswers.toNotification(Some(idempotencyKey)), languageCode)
         .flatMap { response =>
           response.status match {
             case ACCEPTED =>
@@ -124,13 +124,12 @@ object NotificationSubmitService {
   }
 
   extension (userAnswers: UserAnswers) {
-    def toNotification(idempotencyKey: Option[String], languageCode: String): NotificationRequest = {
+    def toNotification(idempotencyKey: Option[String]): NotificationRequest = {
       NotificationRequest(
         remarks = userAnswers.getNullable(NotificationAdditionalInformationPage),
         saos = userAnswers.toSaos,
         companies = userAnswers.toCompanies,
-        idempotencyKey = idempotencyKey,
-        isWelsh = languageCode == "cy"
+        idempotencyKey = idempotencyKey
       )
     }
 
