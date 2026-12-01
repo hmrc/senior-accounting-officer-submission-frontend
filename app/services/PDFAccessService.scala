@@ -62,7 +62,7 @@ class PDFAccessService @Inject (
       .recover { case NonFatal(_) => false }
   }
 
-  def getPDF(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType, isWelsh: Boolean)(using
+  def getPDF(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType, languageCode: String)(using
       HeaderCarrier
   ): Future[Option[DownloadedPDF]] = {
 
@@ -71,7 +71,7 @@ class PDFAccessService @Inject (
         pdfAccessConnector.getNotificationPDF(
           saoSubscriptionId = saoSubscriptionId,
           notificationReference = reference,
-          isWelsh = isWelsh
+          languageCode = languageCode
         )
 
       case SubmissionDocumentType.Certificate =>

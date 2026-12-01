@@ -50,12 +50,9 @@ class DownloadPdfController @Inject() (
 
   private def download(reference: String, documentType: SubmissionDocumentType): Action[AnyContent] =
     identify.async { implicit request =>
-      val welshVersion = request.lang.code match {
-        case "cy" => true
-        case _    => false
-      }
+      val languageCode = request.lang.code
       
-      pdfAccessService.getPDF(request.saoSubscriptionId, reference, documentType, welshVersion).flatMap {
+      pdfAccessService.getPDF(request.saoSubscriptionId, reference, documentType, languageCode).flatMap {
         case Some(pdf) =>
           Future.successful(
             Ok.streamed(
