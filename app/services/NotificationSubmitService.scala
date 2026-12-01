@@ -41,11 +41,12 @@ class NotificationSubmitService @Inject() (
 )(using
     ec: ExecutionContext
 ) {
-  def submit(userAnswers: UserAnswers, wipeNotificationData: Boolean)(using
+  
+  def submit(userAnswers: UserAnswers, languageCode: String, wipeNotificationData: Boolean)(using
       HeaderCarrier
   ): Future[Either[NotificationSubmissionError, String]] = {
     protectedServiceConnector
-      .postNotification(userAnswers.toNotification(idempotencyKey = None))
+      .postNotification(userAnswers.toNotification(idempotencyKey = None, languageCode = languageCode))
       .flatMap { response =>
         response.status match {
           case OK =>
@@ -63,11 +64,12 @@ class NotificationSubmitService @Inject() (
   }
 
   def submitWithFaultTolerance(
-      userAnswers: UserAnswers
+      userAnswers: UserAnswers,
+      languageCode: String
   )(using HeaderCarrier): Future[Either[NotificationSubmissionError, String]] = {
     getIdempotencyKey(userAnswers).flatMap { idempotencyKey =>
       protectedServiceConnector
-        .postNotificationWithFaultTolerance(userAnswers.toNotification(Some(idempotencyKey)))
+        .postNotificationWithFaultTolerance(userAnswers.toNotification(Some(idempotencyKey), languageCode = languageCode))
         .flatMap { response =>
           response.status match {
             case ACCEPTED =>
@@ -122,13 +124,13 @@ object NotificationSubmitService {
   }
 
   extension (userAnswers: UserAnswers) {
-    def toNotification(idempotencyKey: Option[String]): NotificationRequest = {
+    def toNotification(idempotencyKey: Option[String], languageCode: String): NotificationRequest = {
       NotificationRequest(
         remarks = userAnswers.getNullable(NotificationAdditionalInformationPage),
         saos = userAnswers.toSaos,
         companies = userAnswers.toCompanies,
         idempotencyKey = idempotencyKey,
-        isWelsh = 
+        isWelsh = languageCode == "cy"
       )
     }
 

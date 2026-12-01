@@ -40,6 +40,8 @@ class DownloadPdfController @Inject() (
     with I18nSupport
     with Logging {
 
+  given MessagesApi = messagesApi
+
   def notification(notificationReference: String): Action[AnyContent] =
     download(notificationReference, SubmissionDocumentType.Notification)
 
@@ -48,7 +50,12 @@ class DownloadPdfController @Inject() (
 
   private def download(reference: String, documentType: SubmissionDocumentType): Action[AnyContent] =
     identify.async { implicit request =>
-      pdfAccessService.getPDF(request.saoSubscriptionId, reference, documentType).flatMap {
+      val welshVersion = request.lang.code match {
+        case "cy" => true
+        case _    => false
+      }
+      
+      pdfAccessService.getPDF(request.saoSubscriptionId, reference, documentType, welshVersion).flatMap {
         case Some(pdf) =>
           Future.successful(
             Ok.streamed(
