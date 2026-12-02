@@ -441,8 +441,8 @@ certificateReviewUnqualified.caption = Cyflwynwch dystysgrif
 certificateReviewUnqualified.paragraph1.plural = Mae’r rhestr hon yn dod o fanylion y dystysgrif ar eich templed cyflwyno. Mae’n dangos bod yr SAO yn gyfrifol am {0} o gwmnïau mewn blwyddyn ariannol flaenorol.
 certificateReviewUnqualified.paragraph1.singular = Mae’r rhestr hon yn dod o fanylion y dystysgrif ar eich templed cyflwyno. Mae’n dangos bod yr SAO yn gyfrifol am {0} o gwmnïau mewn blwyddyn ariannol flaenorol.
 certificateReviewUnqualified.paragraph2WithLink = Os yw manylion unrhyw gwmnïau ar goll neu’n anghywir, <a class="govuk-link" href={0}>uwchlwythwch dempled cyflwyno</a> wedi’i ddiweddaru cyn parhau.
-certificateReviewUnqualified.paragraph3.plural = Yn unol â pharagraff 2, Atodlen 46 i Ddeddf Cyllid 2009, rwyf i, {0}, Uwch-swyddog Cyfrifyddu, drwy hyn, yn tystio nad oedd gan {1} o gwmnïau y trefniadau cyfrifyddu treth priodol.
-certificateReviewUnqualified.paragraph3.singular = Yn unol â pharagraff 2, Atodlen 46 i Ddeddf Cyllid 2009, rwyf i, {0}, Uwch-swyddog Cyfrifyddu, drwy hyn, yn tystio nad oedd gan {1} o gwmnïau y trefniadau cyfrifyddu treth priodol.
+certificateReviewUnqualified.paragraph3.plural = Yn unol â Pharagraff 2, Atodlen 46 i Ddeddf Cyllid 2009, rwyf fi, {0}, y Prif Swyddog Cyfrifyddu, drwy hyn yn tystio bod gan {1} cwmni drefniadau cyfrifyddu treth priodol drwy gydol y flwyddyn.
+certificateReviewUnqualified.paragraph3.singular = Yn unol â Pharagraff 2, Atodlen 46 i Ddeddf Cyllid 2009, rwyf fi, {0}, y Prif Swyddog Cyfrifyddu, drwy hyn yn tystio bod gan {1} cwmni drefniadau cyfrifyddu treth priodol drwy gydol y flwyddyn.
 certificateReviewUnqualified.rows.companyName = Enw’r cwmni
 certificateReviewUnqualified.rows.utr = UTR
 certificateReviewUnqualified.rows.crn = CRN
@@ -461,17 +461,17 @@ certificateAdditionalInformation.label = Oes unrhyw beth arall y dylen ni ei wyb
 certificateAdditionalInformation.checkYourAnswersLabel = Gwybodaeth ychwanegol am eich tystysgrif
 certificateAdditionalInformation.error.required = Enter information about your certificate, or select skip if there’s nothing to add
 certificateAdditionalInformation.error.length = Additional information about your certificate must be 5000 characters or less
-certificateAdditionalInformation.change.hidden = The additional information about your certificate
+certificateAdditionalInformation.change.hidden = yr wybodaeth ychwanegol am eich tystysgrif
 
 certificateSaoEmail.title = What is the email address for the SAO?
 certificateSaoEmail.caption = Cyflwynwch dystysgrif
 certificateSaoEmail.heading = Beth yw’r cyfeiriad e-bost ar gyfer {0}?
-certificateSaoEmail.hint = We’ll only use this to contact the SAO about the certificate
+certificateSaoEmail.hint = Byddwn ond yn defnyddio hwn i gysylltu â’r SAO ynghylch y dystysgrif
 certificateSaoEmail.checkYourAnswersLabel = Cyfeiriad e-bost yr SAO
 certificateSaoEmail.error.required = Enter the email address of the SAO
 certificateSaoEmail.error.format = Email address must be in the correct format, like name@example.com
 certificateSaoEmail.error.length = Email address must be 254 characters or less
-certificateSaoEmail.change.hidden = The email address of the SAO
+certificateSaoEmail.change.hidden = cyfeiriad e-bost yr SAO
 
 certificateSaoFullName.title = Beth yw enw’r SAO sy’n gyfrifol am y dystysgrif?
 certificateSaoFullName.heading = Beth yw enw’r SAO sy’n gyfrifol am y dystysgrif?
@@ -480,7 +480,7 @@ certificateSaoFullName.checkYourAnswersLabel = Enw’r SAO
 certificateSaoFullName.error.required = Enter the name of the SAO responsible for the certificate
 certificateSaoFullName.error.length = Name of the SAO must be 105 characters or less
 certificateSaoFullName.error.invalidSymbols = Name of the SAO must not include <, > or "
-certificateSaoFullName.change.hidden = The name of the SAO
+certificateSaoFullName.change.hidden = enw’r SAO
 
 
 
@@ -498,12 +498,12 @@ certificateTaskList.certificateConfirmationButton = Bwrw golwg dros eich cadarnh
 
 certificateDeclarationStandIn.title = Declaration – Submit a certificate
 certificateDeclarationStandIn.caption = Cyflwynwch dystysgrif
-certificateDeclarationStandIn.heading = Declaration
-certificateDeclarationStandIn.paragraph1 = It is your responsibility to make sure the SAO has reviewed and approved the certificate before you submit.
-certificateDeclarationStandIn.paragraph2 = Drwy gyflwyno’r dystysgrif hon, rydych yn cadarnhau’r canlynol:
-certificateDeclarationStandIn.bulletPoint1 = mae’r wybodaeth yn gyflawn ac yn gywir
-certificateDeclarationStandIn.bulletPoint2 = you have been authorised by the SAO to submit this certificate
-certificateDeclarationStandIn.paragraph3 = Os byddwch chi’n rhoi gwybodaeth anghywir neu anghyflawn yn fwriadol, neu’n methu â rhoi gwybod am newidiadau, gallech fod yn agored i gosb o £5,000
+certificateDeclarationStandIn.heading = Datganiad
+certificateDeclarationStandIn.paragraph1 = Eich cyfrifoldeb chi yw gwneud yn siŵr bod yr SAO wedi adolygu a chymeradwyo’r dystysgrif cyn i chi gyflwyno.
+certificateDeclarationStandIn.paragraph2 = Drwy gyflwyno’r dystysgrif hon rydych yn cadarnhau’r canlynol:
+certificateDeclarationStandIn.bulletPoint1 = mae’r wybodaeth a ddarparwyd yn gyflawn ac yn gywir
+certificateDeclarationStandIn.bulletPoint2 = rydych wedi’ch awdurdodi gan yr SAO i gyflwyno’r dystysgrif hon
+certificateDeclarationStandIn.paragraph3 = Os byddwch yn rhoi gwybodaeth anghywir neu anghyflawn yn fwriadol, neu os na fyddwch yn rhoi gwybod am newidiadau, efallai y bydd yn rhaid i’r SAO dalu cosb o £5,000.
 certificateDeclarationStandIn.subheading = Rwy’n cadarnhau bod gen i’r awdurdod i gyflwyno’r dystysgrif hon.
 certificateDeclarationStandIn.input1Label = Nodwch eich enw llawn
 certificateDeclarationStandIn.input2Label = Nodwch enw llawn yr SAO a wnaeth eich awdurdodi
@@ -522,17 +522,17 @@ certificateDeclarationStandIn.checkYourAnswersLabel = Enw awdurdodedig ar y datg
 
 
 
-certificateWhoIsSubmitting.title = Certificate submission and authorisation
+certificateWhoIsSubmitting.title = Cyflwyno ac awdurdodi’r dystysgrif
 certificateWhoIsSubmitting.caption = Cyflwynwch dystysgrif
-certificateWhoIsSubmitting.heading = Certificate submission and authorisation
-certificateWhoIsSubmitting.paragraph1 = HMRC needs to know if the certificate will be submitted by the SAO or by someone authorised to act on their behalf.
-certificateWhoIsSubmitting.paragraph2 = The SAO must review and approve the certificate and authorise anyone submitting on their behalf.
+certificateWhoIsSubmitting.heading = Cyflwyno ac awdurdodi’r dystysgrif
+certificateWhoIsSubmitting.paragraph1 = Mae angen i CThEF wybod a fydd y dystysgrif yn cael ei chyflwyno gan yr SAO neu gan rywun sydd wedi’i awdurdod i’w weithredu ar ei ran.
+certificateWhoIsSubmitting.paragraph2 = Mae’n rhaid i’r SAO adolygu a chymeradwyo’r dystysgrif ac awdurdodi unrhyw un sy’n ei chyflwyno ar ei ran.
 certificateWhoIsSubmitting.sao = The SAO
 certificateWhoIsSubmitting.label = Pwy sy’n cyflwyno’r dystysgrif?
-certificateWhoIsSubmitting.standIn = A person authorised to submit on behalf of the SAO
+certificateWhoIsSubmitting.standIn = Person sydd wedi’i awdurdodi i gyflwyno ar ran yr SAO
 certificateWhoIsSubmitting.checkYourAnswersLabel = Pwy sy’n cyflwyno’r dystysgrif?
 certificateWhoIsSubmitting.error.required = Select who is submitting the certificate
-certificateWhoIsSubmitting.change.hidden = Pwy sy’n cyflwyno’r dystysgrif
+certificateWhoIsSubmitting.change.hidden = pwy sy’n cyflwyno’r dystysgrif
 
 certificateCheckYourAnswers.title = Gwiriwch eich atebion – Cyflwynwch dystysgrif
 certificateCheckYourAnswers.heading = Gwiriwch eich atebion
@@ -541,8 +541,8 @@ certificateCheckYourAnswers.caption = Cyflwynwch dystysgrif
 
 
 
-certificateDeclarationSao.title = Declaration
-certificateDeclarationSao.heading = Declaration
+certificateDeclarationSao.title = Datganiad
+certificateDeclarationSao.heading = Datganiad
 certificateDeclarationSao.label = I am the Senior Accounting Officer with the authority to submit this certificate:
 certificateDeclarationSao.inputLabel = Nodwch eich enw llawn
 certificateDeclarationSao.caption = Cyflwynwch dystysgrif
@@ -558,7 +558,7 @@ certificateDeclarationSao.checkYourAnswersLabel = Enw’r SAO ar y datganiad
 certificateDeclarationSao.error.required = Enter the name of the SAO authorised to submit the certificate
 certificateDeclarationSao.error.length = Name of the SAO must be 105 characters or less
 certificateDeclarationSao.error.invalidSymbols = Name of the SAO must not include <, > or "
-certificateDeclarationSao.change.hidden = The name of the SAO on the declaration
+certificateDeclarationSao.change.hidden = enw’r SAO ar y datganiad
 
 submissionType.caption = Cyflwyniad newydd
 submissionType.title = Beth hoffech chi ei gyflwyno?
@@ -571,9 +571,9 @@ submissionType.certificate = Tystysgrif
 
 
 
-certificateSubmitting.title = Submitting your certificate
-certificateSubmitting.heading = Submitting your certificate
-certificateSubmitting.paragraph1 = This may take a few minutes - do not close or refresh the page.
+certificateSubmitting.title = Cyflwyno eich tystysgrif
+certificateSubmitting.heading = Cyflwyno eich tystysgrif
+certificateSubmitting.paragraph1 = Gall hyn gymryd rhai munudau – peidiwch a chau nac adnewyddu’r dudalen.
 
 certificateConfirmation.title = Tystysgrif wedi’i chyflwyno
 certificateConfirmation.heading = Tystysgrif wedi’i chyflwyno
@@ -594,7 +594,7 @@ certificateUploadForm.heading = Uwchlwythwch dempled cyflwyno
 certificateUploadForm.caption = Cyflwynwch dystysgrif
 certificateUploadForm.paragraph1 = Mae’n rhaid uwchlwytho’r templed mewn fformat CSV. Os yw’ch templed wedi’i gadw fel .xls neu .xlsx, cadwch ef eto fel ffeil CSV (‘coma delimited’) (.csv) cyn ei uwchlwytho.
 certificateUploadForm.paragraph2 = Darllenwch arweiniad ar sut i gwblhau’r templed cyflwyno (yn agor mewn tab newydd)
-certificateUploadForm.inset.text = If your group has more than one SAO, you must submit a separate certificate for each one. After you complete this submission, you can start another certificate.
+certificateUploadForm.inset.text = Os oes gan eich grŵp fwy nag un SAO, rhaid i chi gyflwyno tystysgrif ar wahân ar gyfer pob un. Ar ôl i chi gwblhau’r cyflwyniad hwn, gallwch ddechrau tystysgrif arall.
 
 
 
