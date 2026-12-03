@@ -168,7 +168,7 @@ GET         /submission/notification-certificate/submitting                     
 
 GET         /submission/notification-certificate/confirmation                                            controllers.combined.submitNotification.CombinedNotificationConfirmationController.onPageLoad(notificationIdReferenceNumber: String)
 POST        /submission/notification-certificate/confirmation                                            controllers.combined.submitNotification.CombinedNotificationConfirmationController.onSubmit()
-GET         /submission/notification-certificate/download                                                controllers.DownloadPdfController.notification(notificationReference: String)
+GET         /submission/notification-certificate/download                                                controllers.DownloadPdfController.notification(notificationReference: String, isWelsh: Boolean)
 
 ## Submit a Certificate ##
 GET         /submission/notification-certificate/sao-name                                                controllers.combined.submitCertificate.CombinedCertificateSaoFullNameController.onPageLoad(mode: Mode)
