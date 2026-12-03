@@ -40,13 +40,13 @@ class PDFAccessService @Inject (
 )(using
     ec: ExecutionContext
 ) {
-  def checkPDFStatus(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType)(using
+  def checkPDFStatus(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType, languageCode: String)(using
       HeaderCarrier
   ): Future[Boolean] = {
     val availabilityCheck = documentType match {
       case models.SubmissionDocumentType.Notification =>
         pdfAccessConnector
-          .headNotificationPDFStatus(saoSubscriptionId = saoSubscriptionId, notificationReference = reference)
+          .headNotificationPDFStatus(saoSubscriptionId = saoSubscriptionId, notificationReference = reference, languageCode = languageCode)
       case models.SubmissionDocumentType.Certificate =>
         pdfAccessConnector
           .headCertificatePDFStatus(saoSubscriptionId = saoSubscriptionId, certificateReference = reference)
