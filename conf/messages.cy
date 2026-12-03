@@ -282,6 +282,36 @@ uploadTemplateTable.table.financialYearEndDate = Diwedd y flwyddyn ariannol
 uploadTemplateTable.table.emptyField = Heb ddarparu
 
 
+uploadTemplateTableError.title = Mae problem gyda’ch ffeil templed cyflwyno
+uploadTemplateTableError.caption = Cyflwynwch hysbysiad
+uploadTemplateTableError.heading = Mae problem gyda’ch ffeil templed cyflwyno
+uploadTemplateTableError.paragraph1WithLink = Cywirwch y gwallau yn eich templed cyn uwchlwytho ffeil arall. <a id="correct-errors-link" {0}>Darllenwch y canllawiau ar sut i gwblhau'r templed cyflwyno (yn agor mewn tab newydd)</a>
+uploadTemplateTableError.problems.heading = Problemau gyda'ch ffeil
+uploadTemplateTableError.problems.summary = Mae {0} o wallau yn eich ffeil. Mae gwybodaeth ar goll ar gyfer o leiaf un cwmni, neu nid yw yn y fformat cywir.
+uploadTemplateTableError.fileFormat.error.paragraph1WithLink = Nid y ffeil a uwchlwythwyd gennych yw templed cyflwyno hysbysiad a thystysgrif yr Uwch-swyddog Cyfrifyddu.<br/><a id="file-format-error-link" {0}>Lawrlwythwch dempled cyflwyno a darllenwch yr arweiniad ar sut i’w gwblhau (yn agor mewn tab newydd)</a>
+uploadTemplateTableError.empty.error.paragraph1WithLink = Your template does not contain any information.<br/><a id="empty-error-link" {0}>Download a submission template and read guidance on how to complete it (opens in new tab)</a>
+uploadTemplateTableError.fileFormat.error.paragraph2 = Unwaith y byddwch wedi cwblhau’r templed, uwchlwythwch ef eto.
+uploadTemplateTableError.errors.none = No parse errors
+uploadTemplateTableError.errors.line = Taenlen
+uploadTemplateTableError.errors.column = Colofn
+uploadTemplateTableError.errors.message = Gwallau i'w cywiro
+uploadTemplateTableError.emptyField = Not provided
+
+uploadTemplateCsvParser.error.templateFile = The selected file must use the template
+uploadTemplateCsvParser.error.tooManyRows = The selected file must have {0} rows or less. Remove the extra rows and try again.
+uploadTemplateCsvParser.error.companyName = Nodwch enw cwmni. Mae’n rhaid iddo fod yn 160 o gymeriadau neu lai.
+uploadTemplateCsvParser.error.companyCrn = Nodwch CRN. Mae’n rhaid iddo fod yn 8 o gymeriadau o hyd
+uploadTemplateCsvParser.error.companyUtr = Nodwch UTR cwmni. Mae’n rhaid iddo fod yn 10 digid o hyd
+uploadTemplateCsvParser.error.companyType = Dewiswch y math o gwmni, er enghraifft PLC neu CYF
+uploadTemplateCsvParser.error.companyStatus = Dewiswch neu nodwch statws y cwmni, er enghraifft Gweithredol, Yn nwylo’r gweinyddwyr, Segur, Wedi’i ddatod
+uploadTemplateCsvParser.error.financialYearEndDate = Enter a financial year end date in the correct format, for example 28/04/2025
+uploadTemplateCsvParser.error.financialYearEndDate.notPastDate = Enter a financial year end date that is before today
+uploadTemplateCsvParser.error.taxRegime = Dim ond x y dylech ei nodi yn y gell hon. Nodwch x os nad oedd gan y cwmni drefniadau cyfrifyddu treth priodol ar gyfer cyfundrefn dreth. Gadewch bob un o golofnau’r cyfundrefnau treth eraill yn wag
+uploadTemplateCsvParser.error.certificateType = Dim ond ‘Ddim yn gymwysedig’ neu ‘Cymwysedig’ y gellir ei nodi yn y gell hon. Caiff ‘Cymwysedig’ ei ychwanegu’n awtomatig os ydych yn nodi ‘x’ yn erbyn cyfundrefn dreth yng ngholofnau G i P
+uploadTemplateCsvParser.error.qualificationStatement.missing = Esboniwch pam mae’r dystysgrif yn gymwysedig a pham y dewiswyd cyfundrefn dreth. Dylai’ch esboniad gynnwys beth a aeth o’i le gyda’r trefniadau cyfrifyddu treth a pham, nid dim ond rhestr o wallau
+uploadTemplateCsvParser.error.qualificationStatement.tooLong = Mae’n rhaid i’r esboniad a rowch fod yn 5,000 o gymeriadau neu lai
+uploadTemplateCsvParser.error.qualificationStatement.prohibited = Gadewch y gell esbonio yn wag. Dim ond cwmnïau sydd â thystysgrif gymwysedig all roi esboniad
+
 
 
 
