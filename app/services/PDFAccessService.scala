@@ -61,7 +61,7 @@ class PDFAccessService @Inject (
       }
       .recover { case NonFatal(_) => false }
   }
-
+  
   def getPDF(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType, languageCode: String)(using
       HeaderCarrier
   ): Future[Option[DownloadedPDF]] = {
