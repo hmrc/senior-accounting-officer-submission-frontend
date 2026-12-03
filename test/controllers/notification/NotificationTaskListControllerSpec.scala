@@ -202,7 +202,7 @@ class NotificationTaskListControllerSpec extends SpecBase with FeatureToggleSupp
 
         val mockNotificationSubmitService = mock[NotificationSubmitService]
 
-        when(mockNotificationSubmitService.submit(any(), any())(using any[HeaderCarrier]()))
+        when(mockNotificationSubmitService.submit(any(), any(), any())(using any[HeaderCarrier]()))
           .thenReturn(Future.successful(Right(exampleNotificationReference)))
 
         val application =
@@ -233,7 +233,7 @@ class NotificationTaskListControllerSpec extends SpecBase with FeatureToggleSupp
 
         val mockNotificationSubmitService = mock[NotificationSubmitService]
 
-        when(mockNotificationSubmitService.submitWithFaultTolerance(any())(using any[HeaderCarrier]()))
+        when(mockNotificationSubmitService.submitWithFaultTolerance(any(), any())(using any[HeaderCarrier]()))
           .thenReturn(Future.successful(Right("key")))
 
         val application =
@@ -286,7 +286,7 @@ class NotificationTaskListControllerSpec extends SpecBase with FeatureToggleSupp
 
         val mockNotificationSubmitService = mock[NotificationSubmitService]
 
-        when(mockNotificationSubmitService.submit(any(), any())(using any[HeaderCarrier]()))
+        when(mockNotificationSubmitService.submit(any(), any(), any())(using any[HeaderCarrier]()))
           .thenReturn(
             Future.successful(
               Left(NotificationSubmissionError.HttpError(HttpResponse(INTERNAL_SERVER_ERROR)))
@@ -320,7 +320,7 @@ class NotificationTaskListControllerSpec extends SpecBase with FeatureToggleSupp
 
         val mockNotificationSubmitService = mock[NotificationSubmitService]
 
-        when(mockNotificationSubmitService.submitWithFaultTolerance(any())(using any[HeaderCarrier]()))
+        when(mockNotificationSubmitService.submitWithFaultTolerance(any(), any())(using any[HeaderCarrier]()))
           .thenReturn(
             Future.successful(
               Left(NotificationSubmissionError.HttpError(HttpResponse(INTERNAL_SERVER_ERROR)))

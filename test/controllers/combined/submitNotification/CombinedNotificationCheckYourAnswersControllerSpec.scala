@@ -113,7 +113,7 @@ class CombinedNotificationCheckYourAnswersControllerSpec
     "must redirect to Submitting page on submit" in {
       val mockNotificationSubmitService = mock[NotificationSubmitService]
 
-      when(mockNotificationSubmitService.submitWithFaultTolerance(any())(using any[HeaderCarrier]()))
+      when(mockNotificationSubmitService.submitWithFaultTolerance(any(), any())(using any[HeaderCarrier]()))
         .thenReturn(Future.successful(Right(exampleNotificationReference)))
 
       val application =

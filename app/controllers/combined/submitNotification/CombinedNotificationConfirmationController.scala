@@ -53,7 +53,12 @@ class CombinedNotificationConfirmationController @Inject() (
     (identify andThen getData andThen requireData andThen combinedJourneyCheck andThen requireSubmitNotificationUnlocked)
       .async { implicit request =>
         pdfAccessService
-          .checkPDFStatus(request.saoSubscriptionId, notificationReference, SubmissionDocumentType.Notification, languageCode = request.lang.code)
+          .checkPDFStatus(
+            request.saoSubscriptionId,
+            notificationReference,
+            SubmissionDocumentType.Notification,
+            languageCode = request.lang.code
+          )
           .map { isPdfAvailable =>
             Ok(
               view(

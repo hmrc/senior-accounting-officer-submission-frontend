@@ -40,13 +40,22 @@ class PDFAccessService @Inject (
 )(using
     ec: ExecutionContext
 ) {
-  def checkPDFStatus(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType, languageCode: String)(using
+  def checkPDFStatus(
+      saoSubscriptionId: String,
+      reference: String,
+      documentType: SubmissionDocumentType,
+      languageCode: String
+  )(using
       HeaderCarrier
   ): Future[Boolean] = {
     val availabilityCheck = documentType match {
       case models.SubmissionDocumentType.Notification =>
         pdfAccessConnector
-          .headNotificationPDFStatus(saoSubscriptionId = saoSubscriptionId, notificationReference = reference, languageCode = languageCode)
+          .headNotificationPDFStatus(
+            saoSubscriptionId = saoSubscriptionId,
+            notificationReference = reference,
+            languageCode = languageCode
+          )
       case models.SubmissionDocumentType.Certificate =>
         pdfAccessConnector
           .headCertificatePDFStatus(saoSubscriptionId = saoSubscriptionId, certificateReference = reference)
@@ -61,9 +70,9 @@ class PDFAccessService @Inject (
       }
       .recover { case NonFatal(_) => false }
   }
-  
-  def getPDF(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType, languageCode: String)(using
-      HeaderCarrier
+
+  def getPDF(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType, languageCode: String)(
+      using HeaderCarrier
   ): Future[Option[DownloadedPDF]] = {
 
     val response = documentType match {

@@ -35,7 +35,9 @@ import javax.inject.Inject
 class ProtectedServiceConnector @Inject() (appConfig: AppConfig, httpClient: HttpClientV2)(using
     ec: ExecutionContext
 ) {
-  def postNotification(request: NotificationRequest, languageCode: String)(using hc: HeaderCarrier): Future[HttpResponse] = {
+  def postNotification(request: NotificationRequest, languageCode: String)(using
+      hc: HeaderCarrier
+  ): Future[HttpResponse] = {
     httpClient
       .post(url"${appConfig.protectedServiceUrl}/senior-accounting-officer/notification")
       .withBody(Json.toJson(request))

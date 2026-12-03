@@ -39,7 +39,7 @@ class DownloadPdfController @Inject() (
     extends FrontendBaseController
     with I18nSupport
     with Logging {
-  
+
   def notification(notificationReference: String, isWelsh: Boolean): Action[AnyContent] =
     download(notificationReference, SubmissionDocumentType.Notification, isWelsh)
 
@@ -49,7 +49,7 @@ class DownloadPdfController @Inject() (
   private def download(reference: String, documentType: SubmissionDocumentType, isWelsh: Boolean): Action[AnyContent] =
     identify.async { implicit request =>
       val languageCode = if isWelsh then "cy" else "en"
-      
+
       pdfAccessService.getPDF(request.saoSubscriptionId, reference, documentType, languageCode).flatMap {
         case Some(pdf) =>
           Future.successful(

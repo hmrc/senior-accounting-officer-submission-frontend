@@ -62,7 +62,7 @@ class CombinedNotificationConfirmationControllerSpec
 
         val mockPDFAccessService = mock[PDFAccessService]
         when(
-          mockPDFAccessService.checkPDFStatus(any(), any(), (any()))(using any())
+          mockPDFAccessService.checkPDFStatus(any(), any(), any(), any())(using any())
         )
           .thenReturn(Future.successful(false))
 
@@ -93,7 +93,7 @@ class CombinedNotificationConfirmationControllerSpec
 
         val mockPDFAccessService = mock[PDFAccessService]
         when(
-          mockPDFAccessService.checkPDFStatus(any(), any(), any())(using any())
+          mockPDFAccessService.checkPDFStatus(any(), any(), any(), any())(using any())
         )
           .thenReturn(Future.successful(true))
 
