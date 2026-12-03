@@ -58,7 +58,7 @@ class DownloadPdfControllerSpec extends SpecBase with BeforeAndAfterEach {
     )
 
   private def stubDownload(result: Future[Option[DownloadedPDF]]): Unit =
-    when(mockPDFAccessService.getPDF(any(), any(), any())(using any()))
+    when(mockPDFAccessService.getPDF(any(), any(), any(), any())(using any()))
       .thenReturn(result)
 
   "DownloadPdfController" - {
@@ -70,8 +70,9 @@ class DownloadPdfControllerSpec extends SpecBase with BeforeAndAfterEach {
         running(app) {
           given Materializer = app.materializer
 
-          val request = FakeRequest(GET, routes.DownloadPdfController.notification(notificationReference).url)
-          val result  = route(app, request).value
+          val request =
+            FakeRequest(GET, routes.DownloadPdfController.notification(notificationReference, isWelsh = true).url)
+          val result = route(app, request).value
 
           status(result) mustEqual OK
           contentType(result).value mustEqual "application/pdf"
@@ -83,7 +84,8 @@ class DownloadPdfControllerSpec extends SpecBase with BeforeAndAfterEach {
           verify(mockPDFAccessService).getPDF(
             meq(testSaoSubscriptionId),
             meq(notificationReference),
-            meq(SubmissionDocumentType.Notification)
+            meq(SubmissionDocumentType.Notification),
+            meq("cy")
           )(using any())
         }
       }
@@ -93,8 +95,9 @@ class DownloadPdfControllerSpec extends SpecBase with BeforeAndAfterEach {
 
         val app = application
         running(app) {
-          val request = FakeRequest(GET, routes.DownloadPdfController.notification(notificationReference).url)
-          val result  = route(app, request).value
+          val request =
+            FakeRequest(GET, routes.DownloadPdfController.notification(notificationReference, isWelsh = true).url)
+          val result = route(app, request).value
 
           status(result) mustEqual NOT_FOUND
           contentType(result).value mustEqual "text/html"
@@ -109,8 +112,9 @@ class DownloadPdfControllerSpec extends SpecBase with BeforeAndAfterEach {
 
         val app = application
         running(app) {
-          val request = FakeRequest(GET, routes.DownloadPdfController.notification(notificationReference).url)
-          val result  = route(app, request).value
+          val request =
+            FakeRequest(GET, routes.DownloadPdfController.notification(notificationReference, isWelsh = true).url)
+          val result = route(app, request).value
 
           result.failed.futureValue mustBe expectedException
         }
@@ -138,7 +142,8 @@ class DownloadPdfControllerSpec extends SpecBase with BeforeAndAfterEach {
           verify(mockPDFAccessService).getPDF(
             meq(testSaoSubscriptionId),
             meq(certificateReference),
-            meq(SubmissionDocumentType.Certificate)
+            meq(SubmissionDocumentType.Certificate),
+            meq("en")
           )(using any())
         }
       }

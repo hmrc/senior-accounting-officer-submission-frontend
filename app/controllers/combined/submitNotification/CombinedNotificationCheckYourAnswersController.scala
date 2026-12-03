@@ -49,7 +49,7 @@ class CombinedNotificationCheckYourAnswersController @Inject() (
 )(using ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
-  
+
   given MessagesApi = messagesApi
 
   def onPageLoad: Action[AnyContent] =

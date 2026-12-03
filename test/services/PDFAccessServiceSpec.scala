@@ -61,7 +61,7 @@ class PDFAccessServiceSpec extends SpecBase {
 
         val service = application.injector.instanceOf[PDFAccessService]
         val result  = service
-          .getPDF(subscriptionId, notificationReference, SubmissionDocumentType.Notification)
+          .getPDF(subscriptionId, notificationReference, SubmissionDocumentType.Notification, "cy")
           .futureValue
           .value
 
@@ -84,7 +84,7 @@ class PDFAccessServiceSpec extends SpecBase {
 
         val service = application.injector.instanceOf[PDFAccessService]
         val result  = service
-          .getPDF(subscriptionId, certificateReference, SubmissionDocumentType.Certificate)
+          .getPDF(subscriptionId, certificateReference, SubmissionDocumentType.Certificate, "cy")
           .futureValue
           .value
 
@@ -106,7 +106,7 @@ class PDFAccessServiceSpec extends SpecBase {
         val service = application.injector.instanceOf[PDFAccessService]
 
         service
-          .getPDF(subscriptionId, notificationReference, SubmissionDocumentType.Notification)
+          .getPDF(subscriptionId, notificationReference, SubmissionDocumentType.Notification, "cy")
           .futureValue mustBe None
       }
     }
@@ -124,7 +124,7 @@ class PDFAccessServiceSpec extends SpecBase {
         val service = application.injector.instanceOf[PDFAccessService]
 
         service
-          .checkPDFStatus(subscriptionId, notificationReference, SubmissionDocumentType.Notification)
+          .checkPDFStatus(subscriptionId, notificationReference, SubmissionDocumentType.Notification, "cy")
           .futureValue mustBe true
       }
     }
@@ -140,7 +140,7 @@ class PDFAccessServiceSpec extends SpecBase {
         val service = application.injector.instanceOf[PDFAccessService]
 
         service
-          .checkPDFStatus(subscriptionId, certificateReference, SubmissionDocumentType.Certificate)
+          .checkPDFStatus(subscriptionId, certificateReference, SubmissionDocumentType.Certificate, "cy")
           .futureValue mustBe false
       }
     }
@@ -157,7 +157,8 @@ class PDFAccessServiceSpec extends SpecBase {
     when(
       connector.getNotificationPDF(
         meq(subscriptionId),
-        meq(notificationReference)
+        meq(notificationReference),
+        meq("cy")
       )(using any[HeaderCarrier]())
     ).thenReturn(Future.successful(notificationResponse))
 
@@ -171,7 +172,8 @@ class PDFAccessServiceSpec extends SpecBase {
     when(
       connector.headNotificationPDFStatus(
         meq(subscriptionId),
-        meq(notificationReference)
+        meq(notificationReference),
+        meq("cy")
       )(using any[HeaderCarrier]())
     ).thenReturn(Future.successful(notificationStatusResponse))
 

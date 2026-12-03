@@ -226,7 +226,7 @@ object CombinedNotificationConfirmationViewSpec {
 
   val downloadPdfLinkText        = "download a PDF"
   val downloadPdfLinkUrl: String =
-    s"/senior-accounting-officer/submission/notification/download?notificationReference=$testReferenceNumber"
+    s"/senior-accounting-officer/submission/notification/download?notificationReference=$testReferenceNumber&isWelsh=false"
 
   val printPageLinkText = "print this page"
 

@@ -41,7 +41,7 @@ class NotificationSubmitService @Inject() (
 )(using
     ec: ExecutionContext
 ) {
-  
+
   def submit(userAnswers: UserAnswers, languageCode: String, wipeNotificationData: Boolean)(using
       HeaderCarrier
   ): Future[Either[NotificationSubmissionError, String]] = {
