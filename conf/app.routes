@@ -63,7 +63,7 @@ POST        /submission/notification/check-answers                              
 GET         /submission/notification/submitting                                                  controllers.notification.NotificationSubmittingController.onPageLoad(idempotencyKey: String)
 
 GET         /submission/notification/confirmation                                                controllers.notification.NotificationConfirmationController.onPageLoad(notificationIdReferenceNumber: String)
-GET         /submission/notification/download                                                    controllers.DownloadPdfController.notification(notificationReference: String)
+GET         /submission/notification/download                                                    controllers.DownloadPdfController.notification(notificationReference: String, isWelsh: Boolean)
 
 GET         /submission/notification/confirm-notification                                   controllers.notification.ConfirmYourNotificationController.onPageLoad()
 POST        /submission/notification/confirm-notification                                   controllers.notification.ConfirmYourNotificationController.onSubmit()

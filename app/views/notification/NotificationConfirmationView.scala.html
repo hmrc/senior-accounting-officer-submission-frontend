@@ -50,7 +50,8 @@
                     @Html(
                         messages(
                             "notificationConfirmation.list1.item1WithLink",
-                            controllers.routes.DownloadPdfController.notification(notificationReference)
+                            controllers.routes.DownloadPdfController.notification(notificationReference, isWelsh = false),
+                            controllers.routes.DownloadPdfController.notification(notificationReference, isWelsh = true)
                         )
                     )
                 </span>
