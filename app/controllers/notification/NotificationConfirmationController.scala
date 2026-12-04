@@ -40,10 +40,17 @@ class NotificationConfirmationController @Inject() (
     extends FrontendBaseController
     with I18nSupport {
 
+  given MessagesApi = messagesApi
+
   def onPageLoad(notificationReference: String): Action[AnyContent] =
     (identify andThen getData andThen requireData).async { implicit request =>
       pdfAccessService
-        .checkPDFStatus(request.saoSubscriptionId, notificationReference, SubmissionDocumentType.Notification)
+        .checkPDFStatus(
+          request.saoSubscriptionId,
+          notificationReference,
+          SubmissionDocumentType.Notification,
+          languageCode = request.lang.code
+        )
         .map { isPdfAvailable =>
           Ok(
             view(

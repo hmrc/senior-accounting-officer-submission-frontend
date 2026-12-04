@@ -41,11 +41,12 @@ class NotificationSubmitService @Inject() (
 )(using
     ec: ExecutionContext
 ) {
-  def submit(userAnswers: UserAnswers, wipeNotificationData: Boolean)(using
+
+  def submit(userAnswers: UserAnswers, languageCode: String, wipeNotificationData: Boolean)(using
       HeaderCarrier
   ): Future[Either[NotificationSubmissionError, String]] = {
     protectedServiceConnector
-      .postNotification(userAnswers.toNotification(idempotencyKey = None))
+      .postNotification(userAnswers.toNotification(idempotencyKey = None), languageCode)
       .flatMap { response =>
         response.status match {
           case OK =>
@@ -63,11 +64,12 @@ class NotificationSubmitService @Inject() (
   }
 
   def submitWithFaultTolerance(
-      userAnswers: UserAnswers
+      userAnswers: UserAnswers,
+      languageCode: String
   )(using HeaderCarrier): Future[Either[NotificationSubmissionError, String]] = {
     getIdempotencyKey(userAnswers).flatMap { idempotencyKey =>
       protectedServiceConnector
-        .postNotificationWithFaultTolerance(userAnswers.toNotification(Some(idempotencyKey)))
+        .postNotificationWithFaultTolerance(userAnswers.toNotification(Some(idempotencyKey)), languageCode)
         .flatMap { response =>
           response.status match {
             case ACCEPTED =>

@@ -45,7 +45,7 @@ class NotificationConfirmationControllerSpec extends SpecBase {
 
         val mockPDFAccessService = mock[PDFAccessService]
         when(
-          mockPDFAccessService.checkPDFStatus(any(), any(), any())(using any())
+          mockPDFAccessService.checkPDFStatus(any(), any(), any(), any())(using any())
         )
           .thenReturn(Future.successful(false))
 
@@ -73,7 +73,7 @@ class NotificationConfirmationControllerSpec extends SpecBase {
 
         val mockPDFAccessService = mock[PDFAccessService]
         when(
-          mockPDFAccessService.checkPDFStatus(any(), any(), any())(using any())
+          mockPDFAccessService.checkPDFStatus(any(), any(), any(), any())(using any())
         )
           .thenReturn(Future.successful(true))
 

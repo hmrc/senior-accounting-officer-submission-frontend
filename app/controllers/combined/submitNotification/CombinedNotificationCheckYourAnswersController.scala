@@ -50,6 +50,8 @@ class CombinedNotificationCheckYourAnswersController @Inject() (
     extends FrontendBaseController
     with I18nSupport {
 
+  given MessagesApi = messagesApi
+
   def onPageLoad: Action[AnyContent] =
     (identify andThen getData andThen requireData andThen combinedJourneyCheck andThen requireSubmitNotificationUnlocked)
       .async { implicit request =>
@@ -68,7 +70,7 @@ class CombinedNotificationCheckYourAnswersController @Inject() (
       .async { implicit request =>
         if appConfig.faultToleranceEnabled then {
           notificationSubmitService
-            .submitWithFaultTolerance(request.userAnswers)
+            .submitWithFaultTolerance(request.userAnswers, request.lang.code)
             .map {
               _.fold(
                 error => throw new InternalServerException(error.message),
@@ -78,7 +80,7 @@ class CombinedNotificationCheckYourAnswersController @Inject() (
             }
         } else {
           notificationSubmitService
-            .submit(request.userAnswers, wipeNotificationData = false)
+            .submit(request.userAnswers, request.lang.code, wipeNotificationData = false)
             .map {
               _.fold(
                 error => throw new InternalServerException(error.message),

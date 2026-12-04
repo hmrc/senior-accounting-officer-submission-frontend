@@ -47,7 +47,12 @@ class CombinedCertificateConfirmationController @Inject() (
   def onPageLoad(certificateReference: String): Action[AnyContent] =
     (identify andThen getData andThen requireData andThen combinedJourneyCheck).async { implicit request =>
       pdfAccessService
-        .checkPDFStatus(request.saoSubscriptionId, certificateReference, SubmissionDocumentType.Certificate)
+        .checkPDFStatus(
+          request.saoSubscriptionId,
+          certificateReference,
+          SubmissionDocumentType.Certificate,
+          languageCode = "en"
+        )
         .map { isPdfAvailable =>
           Ok(
             view(
