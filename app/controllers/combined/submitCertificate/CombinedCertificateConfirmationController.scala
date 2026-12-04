@@ -51,7 +51,7 @@ class CombinedCertificateConfirmationController @Inject() (
           request.saoSubscriptionId,
           certificateReference,
           SubmissionDocumentType.Certificate,
-          languageCode = "cy"
+          languageCode = "en"
         )
         .map { isPdfAvailable =>
           Ok(
