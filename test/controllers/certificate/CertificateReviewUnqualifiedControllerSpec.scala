@@ -29,10 +29,15 @@ import play.api.test.Helpers.*
 import views.html.certificate.CertificateReviewUnqualifiedView
 
 import scala.util.Random
-
 import java.time.LocalDate
-
 import CertificateReviewUnqualifiedControllerSpec.*
+import controllers.certificate.CertificateReviewQualifiedControllerSpec.testTemplateData
+import org.mockito.ArgumentMatchers.any
+import org.mockito.Mockito.{verify, when}
+import org.scalatestplus.mockito.MockitoSugar.mock
+import repositories.SessionRepository
+
+import scala.concurrent.Future
 
 class CertificateReviewUnqualifiedControllerSpec extends SpecBase {
 
@@ -71,11 +76,16 @@ class CertificateReviewUnqualifiedControllerSpec extends SpecBase {
     }
 
     "must redirect to the next page for a POST" in {
+      val mockSessionRepository = mock[SessionRepository]
+      when(mockSessionRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
-        applicationBuilder(userAnswers = Some(userAnswersWithCertificateSaoDetails))
+        applicationBuilder(userAnswers = Some(
+          userAnswersWithCertificateSaoDetails.add(CertificateUploadTemplateTablePage, testTemplateData))
+        )
           .overrides(
-            bind[CertificateNavigator].toInstance(new FakeCertificateNavigator(onwardRoute))
+            bind[CertificateNavigator].toInstance(new FakeCertificateNavigator(onwardRoute)),
+            bind[SessionRepository].toInstance(mockSessionRepository)
           )
           .build()
 
@@ -87,6 +97,7 @@ class CertificateReviewUnqualifiedControllerSpec extends SpecBase {
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual onwardRoute.url
+        verify(mockSessionRepository).set(any())
       }
     }
 
