@@ -285,7 +285,7 @@ uploadTemplateTable.table.emptyField = Heb ddarparu
 uploadTemplateTableError.title = Mae problem gyda’ch ffeil templed cyflwyno
 uploadTemplateTableError.caption = Cyflwynwch hysbysiad
 uploadTemplateTableError.heading = Mae problem gyda’ch ffeil templed cyflwyno
-uploadTemplateTableError.paragraph1WithLink = Cywirwch y gwallau yn eich templed cyn uwchlwytho ffeil arall. <a id="correct-errors-link" {0}>Darllenwch y canllawiau ar sut i gwblhau'r templed cyflwyno (yn agor mewn tab newydd)</a>
+uploadTemplateTableError.paragraph1WithLink = Cywirwch y gwallau yn eich templed cyn uwchlwytho ffeil arall. We only display the first 50 rows where there is an error. <a id="correct-errors-link" {0}>Darllenwch y canllawiau ar sut i gwblhau'r templed cyflwyno (yn agor mewn tab newydd)</a>
 uploadTemplateTableError.problems.heading = Problemau gyda'ch ffeil
 uploadTemplateTableError.problems.summary = Mae {0} o wallau yn eich ffeil. Mae gwybodaeth ar goll ar gyfer o leiaf un cwmni, neu nid yw yn y fformat cywir.
 uploadTemplateTableError.fileFormat.error.paragraph1WithLink = Nid y ffeil a uwchlwythwyd gennych yw templed cyflwyno hysbysiad a thystysgrif yr Uwch-swyddog Cyfrifyddu.<br/><a id="file-format-error-link" {0}>Lawrlwythwch dempled cyflwyno a darllenwch yr arweiniad ar sut i’w gwblhau (yn agor mewn tab newydd)</a>
