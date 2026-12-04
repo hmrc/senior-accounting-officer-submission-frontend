@@ -200,5 +200,5 @@ POST        /submission/notification-certificate/certificate-check-answers      
 
 GET         /submission/notification-certificate/certificate-submitting                                  controllers.combined.submitCertificate.CombinedCertificateSubmittingController.onPageLoad(idempotencyKey: String)
 
-GET         /submission/notification-certificate/certifcate-confirmation                                 controllers.combined.submitCertificate.CombinedCertificateConfirmationController.onPageLoad(certificateIdReferenceNumber: String)
-POST        /submission/notification-certificate/certifcate-confirmation                                 controllers.combined.submitCertificate.CombinedCertificateConfirmationController.onSubmit()
+GET         /submission/notification-certificate/certificate-confirmation                                controllers.combined.submitCertificate.CombinedCertificateConfirmationController.onPageLoad(certificateIdReferenceNumber: String)
+POST        /submission/notification-certificate/certificate-confirmation                                controllers.combined.submitCertificate.CombinedCertificateConfirmationController.onSubmit()
