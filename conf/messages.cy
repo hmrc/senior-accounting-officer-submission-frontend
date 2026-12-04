@@ -443,7 +443,7 @@ certificateReviewQualified.title = Adolygwch y cwmnïau gyda thystysgrif gymwyse
 certificateReviewQualified.heading = Adolygwch y cwmnïau gyda thystysgrif gymwysedig
 certificateReviewQualified.caption = Cyflwynwch dystysgrif
 certificateReviewQualified.paragraph1.plural = Mae’r rhestr hon yn dod o fanylion y dystysgrif ar eich templed cyflwyno. Mae’n dangos bod yr SAO yn gyfrifol am {0} o gwmnïau mewn blwyddyn ariannol flaenorol.
-certificateReviewQualified.paragraph1.singular = Mae’r rhestr hon yn dod o fanylion y dystysgrif ar eich templed cyflwyno. Mae’n dangos bod yr SAO yn gyfrifol am {0} o gwmnïau mewn blwyddyn ariannol flaenorol.
+certificateReviewQualified.paragraph1.singular = Mae’r rhestr hon yn dod o fanylion y dystysgrif ar eich templed cyflwyno. Mae’n dangos bod yr SAO yn gyfrifol am {0} cwmni mewn blwyddyn ariannol flaenorol
 certificateReviewQualified.paragraph2WithLink = Os yw manylion unrhyw gwmnïau ar goll neu’n anghywir, <a class="govuk-link" href={0}>uwchlwythwch dempled cyflwyno</a> wedi’i ddiweddaru cyn parhau.
 certificateReviewQualified.paragraph3.plural = Yn unol â pharagraff 2, Atodlen 46 i Ddeddf Cyllid 2009, rwyf i, {0}, Uwch-swyddog Cyfrifyddu, drwy hyn, yn tystio nad oedd gan {1} o gwmnïau y trefniadau cyfrifyddu treth priodol.
 certificateReviewQualified.paragraph3.singular = Yn unol â pharagraff 2, Atodlen 46 i Ddeddf Cyllid 2009, rwyf i, {0}, Uwch-swyddog Cyfrifyddu, drwy hyn, yn tystio nad oedd gan {1} o gwmnïau y trefniadau cyfrifyddu treth priodol.
