@@ -87,10 +87,7 @@ class CertificateReviewQualifiedControllerSpec extends SpecBase with MockitoSuga
       val application =
         applicationBuilder(userAnswers =
           Some(
-            userAnswersWithCertificateSaoDetails
-              .set(CertificateUploadTemplateTablePage, testTemplateData)
-              .success
-              .value
+            userAnswersWithCertificateSaoDetails.add(CertificateUploadTemplateTablePage, testTemplateData)
           )
         )
           .overrides(

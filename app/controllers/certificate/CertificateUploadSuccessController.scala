@@ -19,10 +19,11 @@ package controllers.certificate
 import controllers.actions.*
 import controllers.certificate.routes as certificateRoutes
 import controllers.routes
-import models.JourneySection
+import models.{JourneySection, NormalMode, UserAnswers}
 import models.requests.DataRequest
 import models.upload.UploadTemplateTableData
 import models.upscan.UploadJourney
+import navigation.CertificateNavigator
 import pages.certificate.CertificateUploadTemplateTablePage
 import play.api.Logging
 import play.api.i18n.{I18nSupport, MessagesApi}
@@ -34,7 +35,6 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.certificate.CertificateUploadSuccessView
 
 import scala.concurrent.{ExecutionContext, Future}
-
 import javax.inject.Inject
 
 class CertificateUploadSuccessController @Inject() (
@@ -45,7 +45,8 @@ class CertificateUploadSuccessController @Inject() (
     val controllerComponents: MessagesControllerComponents,
     sessionRepository: SessionRepository,
     upscanService: UpscanService,
-    view: CertificateUploadSuccessView
+    view: CertificateUploadSuccessView,
+    navigator: CertificateNavigator
 )(using ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
@@ -74,25 +75,18 @@ class CertificateUploadSuccessController @Inject() (
           Future.successful(Redirect(certificateRoutes.CertificateUploadFormController.onPageLoad()))
         case State.ValidationFailed(errors) =>
           logger.warn(s"Uploaded template failed validation with ${errors.size} error(s)")
-          saveTableDataAndRedirect(
-            UploadTemplateTableData(rows = Seq.empty, errors = errors),
-            certificateRoutes.CertificateReviewQualifiedController.onPageLoad(0)
-          )
+          saveTableDataAndRedirect(UploadTemplateTableData(rows = Seq.empty, errors = errors))
         case State.Result(reference, rows) =>
           logger.info(s"Uploaded template parsed successfully, reference: $reference, rows: ${rows.size}")
-          saveTableDataAndRedirect(
-            UploadTemplateTableData(rows = rows, errors = Seq.empty),
-            certificateRoutes.CertificateReviewQualifiedController.onPageLoad(0)
-          )
+          saveTableDataAndRedirect(UploadTemplateTableData(rows = rows, errors = Seq.empty))
       }
     }
 
   private def saveTableDataAndRedirect(
-      tableData: UploadTemplateTableData,
-      redirectTo: Call
+      tableData: UploadTemplateTableData
   )(using request: DataRequest[AnyContent]): Future[Result] =
     for {
       updatedAnswers <- Future.fromTry(request.userAnswers.set(CertificateUploadTemplateTablePage, tableData))
       _              <- sessionRepository.set(updatedAnswers)
-    } yield Redirect(redirectTo)
+    } yield Redirect(navigator.nextPage(CertificateUploadTemplateTablePage, NormalMode, updatedAnswers))
 }

@@ -22,11 +22,7 @@ import controllers.routes
 import models.upload.*
 import models.{CompanyPagination, JourneySection, NormalMode}
 import navigation.CertificateNavigator
-import pages.certificate.{
-  CertificateReviewQualifiedPage,
-  CertificateSaoFullNamePage,
-  CertificateUploadTemplateTablePage
-}
+import pages.certificate.{CertificateReviewQualifiedPage, CertificateReviewUnqualifiedPage, CertificateSaoFullNamePage, CertificateUploadTemplateTablePage}
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
@@ -34,7 +30,6 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.certificate.{CertificateReviewQualifiedView, CertificateUploadTemplateTableErrorView}
 
 import scala.concurrent.{ExecutionContext, Future}
-
 import javax.inject.Inject
 
 class CertificateReviewQualifiedController @Inject() (
@@ -106,11 +101,17 @@ class CertificateReviewQualifiedController @Inject() (
           ) {
             case tableData if tableData.hasErrors =>
               Future.successful(Redirect(certificateRoutes.CertificateUploadFormController.onPageLoad()))
-            case _ =>
+            case tableData =>
+              val hasNoUnqualifiedCompanies = tableData.rows.forall(_.toUnqualifiedCompany.isEmpty)
               for {
                 updatedAnswers <- Future.fromTry(request.userAnswers.set(CertificateReviewQualifiedPage, true))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(CertificateReviewQualifiedPage, NormalMode, updatedAnswers))
+                finalAnswers <-
+                  if (hasNoUnqualifiedCompanies)
+                    Future.fromTry(updatedAnswers.set(CertificateReviewUnqualifiedPage, true))
+                  else
+                    Future.successful(updatedAnswers)
+                _ <- sessionRepository.set(finalAnswers)
+              } yield Redirect(navigator.nextPage(CertificateReviewQualifiedPage, NormalMode, finalAnswers))
           }
     }
 }
