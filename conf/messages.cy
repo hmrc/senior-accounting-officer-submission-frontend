@@ -118,7 +118,9 @@ notificationUploadForm.caption = Cyflwynwch hysbysiad
 notificationUploadForm.paragraph1 = Mae’n rhaid uwchlwytho’r templed mewn fformat CSV. Os yw’ch templed wedi’i gadw fel .xls neu .xlsx, cadwch ef eto fel ffeil CSV (‘coma delimited’) (.csv) cyn ei uwchlwytho.
 notificationUploadForm.paragraph2 = Darllenwch arweiniad ar sut i gwblhau’r templed cyflwyno (yn agor mewn tab newydd)
 notificationUploadForm.inset.text = Os oes gan eich grŵp fwy nag un SAO, mae’n rhaid i chi gyflwyno hysbysiad ar wahân ar gyfer pob un. Ar ôl i chi gwblhau’r cyflwyniad hwn, gallwch ddechrau hysbysiad arall.
-
+notificationUploadForm.fileUpload.noFile = Heb ddewis ffeil
+notificationUploadForm.fileUpload.chooseFile = Dewiswch ffeil
+notificationUploadForm.fileUpload.dropFile = neu ollwng ffeil
 
 
 

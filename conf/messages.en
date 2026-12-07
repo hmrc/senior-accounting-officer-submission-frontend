@@ -119,6 +119,9 @@ notificationUploadForm.caption = Submit a notification
 notificationUploadForm.paragraph1 = The template must be uploaded in CSV format. If your template is saved as .xls or .xlsx, save it again as a CSV (comma delimited) (.csv) file before uploading.
 notificationUploadForm.paragraph2 = Read guidance on how to complete the submission template (opens in new tab)
 notificationUploadForm.inset.text = If your group has more than one SAO, you must submit a separate notification for each one. After you complete this submission, you can start another notification.
+notificationUploadForm.fileUpload.noFile = No file chosen
+notificationUploadForm.fileUpload.chooseFile = Choose file
+notificationUploadForm.fileUpload.dropFile = or drop file
 
 notificationGuidance.title = Submit a notification
 notificationGuidance.heading = Submit a notification
