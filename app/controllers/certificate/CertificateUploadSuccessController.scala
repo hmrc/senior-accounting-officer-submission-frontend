@@ -19,10 +19,10 @@ package controllers.certificate
 import controllers.actions.*
 import controllers.certificate.routes as certificateRoutes
 import controllers.routes
-import models.{JourneySection, NormalMode, UserAnswers}
 import models.requests.DataRequest
 import models.upload.UploadTemplateTableData
 import models.upscan.UploadJourney
+import models.{JourneySection, NormalMode}
 import navigation.CertificateNavigator
 import pages.certificate.CertificateUploadTemplateTablePage
 import play.api.Logging
@@ -35,6 +35,7 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.certificate.CertificateUploadSuccessView
 
 import scala.concurrent.{ExecutionContext, Future}
+
 import javax.inject.Inject
 
 class CertificateUploadSuccessController @Inject() (

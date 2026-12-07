@@ -106,8 +106,7 @@ class CombinedNavigator @Inject() () extends Navigator {
               submitCertificateRoutes.CombinedCertificateReviewQualifiedController.onPageLoad(0)
             else if hasUnqualifiedCompanies then
               submitCertificateRoutes.CombinedCertificateReviewUnqualifiedController.onPageLoad(0)
-            else
-              routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Combined))
+            else routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Combined))
           case None => routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Combined))
         }
     case CertificateReviewQualifiedPage =>
@@ -118,8 +117,7 @@ class CombinedNavigator @Inject() () extends Navigator {
 
             if hasUnqualifiedCompanies then
               submitCertificateRoutes.CombinedCertificateReviewUnqualifiedController.onPageLoad(0)
-            else
-              submitCertificateRoutes.CombinedCertificateAdditionalInformationController.onPageLoad(NormalMode)
+            else submitCertificateRoutes.CombinedCertificateAdditionalInformationController.onPageLoad(NormalMode)
           case None => routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Certificate))
         }
     case CertificateReviewUnqualifiedPage =>

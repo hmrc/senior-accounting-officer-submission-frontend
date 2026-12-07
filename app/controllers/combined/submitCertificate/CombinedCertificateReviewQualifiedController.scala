@@ -31,8 +31,9 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.combined.submitCertificate.CombinedCertificateReviewQualifiedView
 import views.html.combined.uploadTemplate.CombinedUploadTemplateTableErrorView
 
-import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
+
+import javax.inject.Inject
 
 class CombinedCertificateReviewQualifiedController @Inject() (
     override val messagesApi: MessagesApi,
@@ -109,11 +110,10 @@ class CombinedCertificateReviewQualifiedController @Inject() (
 
               for {
                 updatedAnswers <- Future.fromTry(request.userAnswers.set(CertificateReviewQualifiedPage, true))
-                finalAnswers <-
-                  if (hasNoUnqualifiedCompanies)
+                finalAnswers   <-
+                  if hasNoUnqualifiedCompanies then
                     Future.fromTry(updatedAnswers.set(CertificateReviewUnqualifiedPage, true))
-                  else
-                    Future.successful(updatedAnswers)
+                  else Future.successful(updatedAnswers)
                 _ <- sessionRepository.set(finalAnswers)
               } yield Redirect(navigator.nextPage(CertificateReviewQualifiedPage, NormalMode, finalAnswers))
           }

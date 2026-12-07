@@ -17,12 +17,12 @@
 package controllers.certificate
 
 import controllers.actions.*
-import controllers.routes
 import controllers.certificate.routes as certificateRoutes
+import controllers.routes
 import models.upload.*
 import models.{CompanyPagination, JourneySection, NormalMode}
 import navigation.CertificateNavigator
-import pages.certificate.{CertificateReviewQualifiedPage, CertificateReviewUnqualifiedPage, CertificateSaoFullNamePage, CertificateUploadTemplateTablePage}
+import pages.certificate.*
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
@@ -30,6 +30,7 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.certificate.CertificateReviewUnqualifiedView
 
 import scala.concurrent.{ExecutionContext, Future}
+
 import javax.inject.Inject
 
 class CertificateReviewUnqualifiedController @Inject() (
@@ -92,11 +93,10 @@ class CertificateReviewUnqualifiedController @Inject() (
               val hasNoQualifiedCompanies = tableData.rows.forall(_.toQualifiedCompany.isEmpty)
               for {
                 updatedAnswers <- Future.fromTry(request.userAnswers.set(CertificateReviewUnqualifiedPage, true))
-                finalAnswers <-
-                  if (hasNoQualifiedCompanies)
+                finalAnswers   <-
+                  if hasNoQualifiedCompanies then
                     Future.fromTry(updatedAnswers.set(CertificateReviewQualifiedPage, true))
-                  else
-                    Future.successful(updatedAnswers)
+                  else Future.successful(updatedAnswers)
                 _ <- sessionRepository.set(finalAnswers)
               } yield Redirect(navigator.nextPage(CertificateReviewUnqualifiedPage, NormalMode, finalAnswers))
           }

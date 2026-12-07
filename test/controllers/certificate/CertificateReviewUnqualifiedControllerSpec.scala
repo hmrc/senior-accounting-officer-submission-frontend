@@ -17,42 +17,37 @@
 package controllers.certificate
 
 import base.SpecBase
+import controllers.certificate.CertificateReviewUnqualifiedControllerSpec.*
 import controllers.certificate.routes as certificateRoutes
 import models.*
 import models.upload.*
 import navigation.{CertificateNavigator, FakeCertificateNavigator}
+import org.mockito.ArgumentMatchers.any
+import org.mockito.Mockito.{verify, when}
+import org.scalatestplus.mockito.MockitoSugar.mock
 import pages.certificate.CertificateUploadTemplateTablePage
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
+import repositories.SessionRepository
 import views.html.certificate.CertificateReviewUnqualifiedView
 
-import scala.util.Random
-import java.time.LocalDate
-import CertificateReviewUnqualifiedControllerSpec.*
-import controllers.certificate.CertificateReviewQualifiedControllerSpec.testTemplateData
-import org.mockito.ArgumentMatchers.any
-import org.mockito.Mockito.{verify, when}
-import org.scalatestplus.mockito.MockitoSugar.mock
-import repositories.SessionRepository
-
 import scala.concurrent.Future
+import scala.util.Random
+
+import java.time.LocalDate
 
 class CertificateReviewUnqualifiedControllerSpec extends SpecBase {
 
   def onwardRoute: Call = Call("GET", "/foo")
 
   "CertificateReviewUnqualified Controller" - {
-
     "must return OK and the correct view for a GET" in {
-
       val application = applicationBuilder(userAnswers =
         Some(
           userAnswersWithCertificateSaoDetails
-            .set(CertificateUploadTemplateTablePage, testTemplateData)
-            .success
-            .value
+            .add(CertificateUploadTemplateTablePage, testTemplateData)
         )
       ).build()
 
@@ -80,8 +75,8 @@ class CertificateReviewUnqualifiedControllerSpec extends SpecBase {
       when(mockSessionRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
-        applicationBuilder(userAnswers = Some(
-          userAnswersWithCertificateSaoDetails.add(CertificateUploadTemplateTablePage, testTemplateData))
+        applicationBuilder(userAnswers =
+          Some(userAnswersWithCertificateSaoDetails.add(CertificateUploadTemplateTablePage, testTemplateData))
         )
           .overrides(
             bind[CertificateNavigator].toInstance(new FakeCertificateNavigator(onwardRoute)),

@@ -48,12 +48,9 @@ class CertificateNavigator @Inject() () extends Navigator {
             val hasQualifiedCompanies   = tableData.rows.exists(_.toQualifiedCompany.isDefined)
             val hasUnqualifiedCompanies = tableData.rows.exists(_.toUnqualifiedCompany.isDefined)
 
-            if hasQualifiedCompanies then
-              certificateRoutes.CertificateReviewQualifiedController.onPageLoad(0)
-            else if hasUnqualifiedCompanies then
-              certificateRoutes.CertificateReviewUnqualifiedController.onPageLoad(0)
-            else
-              routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Certificate))
+            if hasQualifiedCompanies then certificateRoutes.CertificateReviewQualifiedController.onPageLoad(0)
+            else if hasUnqualifiedCompanies then certificateRoutes.CertificateReviewUnqualifiedController.onPageLoad(0)
+            else routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Certificate))
           case None => routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Certificate))
         }
     case CertificateSaoEmailPage | CertificateReviewUnqualifiedPage =>
@@ -64,10 +61,8 @@ class CertificateNavigator @Inject() () extends Navigator {
           case Some(tableData) =>
             val hasUnqualifiedCompanies = tableData.rows.exists(_.toUnqualifiedCompany.isDefined)
 
-            if hasUnqualifiedCompanies then
-              certificateRoutes.CertificateReviewUnqualifiedController.onPageLoad(0)
-            else
-              certificateRoutes.CertificateTaskListController.onPageLoad
+            if hasUnqualifiedCompanies then certificateRoutes.CertificateReviewUnqualifiedController.onPageLoad(0)
+            else certificateRoutes.CertificateTaskListController.onPageLoad
           case None => routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Certificate))
         }
     case CertificateAdditionalInformationPage =>

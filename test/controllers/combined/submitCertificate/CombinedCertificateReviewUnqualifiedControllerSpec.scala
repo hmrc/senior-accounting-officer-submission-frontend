@@ -38,9 +38,10 @@ import play.api.test.Helpers.*
 import repositories.SessionRepository
 import views.html.combined.submitCertificate.CombinedCertificateReviewUnqualifiedView
 
-import scala.util.Random
-import java.time.LocalDate
 import scala.concurrent.Future
+import scala.util.Random
+
+import java.time.LocalDate
 
 class CombinedCertificateReviewUnqualifiedControllerSpec
     extends SpecBase
@@ -97,11 +98,13 @@ class CombinedCertificateReviewUnqualifiedControllerSpec
       when(mockSessionRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
-        applicationBuilder(userAnswers = Some(
-          completedSubmittedNotificationAnswers
-            .add(UploadTemplateTablePage, testTemplateData)
-            .add(CertificateSaoFullNamePage, "Firstname Lastname")
-        ))
+        applicationBuilder(userAnswers =
+          Some(
+            completedSubmittedNotificationAnswers
+              .add(UploadTemplateTablePage, testTemplateData)
+              .add(CertificateSaoFullNamePage, "Firstname Lastname")
+          )
+        )
           .overrides(
             bind[CombinedNavigator].toInstance(new FakeCombinedNavigator(onwardRoute)),
             bind[SessionRepository].toInstance(mockSessionRepository)
