@@ -256,8 +256,8 @@ class SubmissionTypeViewSpec extends ViewSpecBase[SubmissionTypeView] {
 }
 
 object SubmissionTypeViewSpec {
-  val pageHeading        = "What would you like to submit?"
-  val pageTitle          = "What would you like to submit?"
+  val pageHeading        = "What would you like to submit first?"
+  val pageTitle          = "What would you like to submit first?"
   val pageCaption        = "New submission"
   val option1key         = "notification"
   val option1Label       = "A notification"
