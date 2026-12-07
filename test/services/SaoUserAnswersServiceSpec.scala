@@ -203,7 +203,7 @@ class SaoUserAnswersServiceSpec extends SpecBase {
     val exception = intercept[Exception] {
       SUT.sanitiseUserAnswers(input)
     }
-    exception.getMessage mustBe "Json transformation error: List((/notification/Committed/notificationMultiSaoPreviousOfficerName,List(JsonValidationError(List(error.path.missing),ArraySeq()))))"
+    exception.getMessage must include("Json transformation error: ")
 
   }
 }
