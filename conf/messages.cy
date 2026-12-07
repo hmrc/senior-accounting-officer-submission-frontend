@@ -27,7 +27,7 @@ error.summary.title = There is a problem
 betaBanner.tag = Beta
 betaBanner.paragraph = Gwasanaeth newydd yw hwn. Rydym yn dal i fod yn gweithio ar ffyrdd i’w wella.
 
-upload.label = Uwchlwythwch ffeilc
+upload.label = Uwchlwythwch ffeil
 upload.error.quarantine = The selected file contains a virus
 upload.error.rejected = The selected file must be a CSV
 upload.error.unknown = The selected file could not be uploaded. Check it is a CSV, smaller than 10MB and try again
