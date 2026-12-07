@@ -50,7 +50,6 @@ class NotificationCheckYourAnswersController @Inject() (
 
   def onPageLoad: Action[AnyContent] =
     (identify andThen getData andThen requireData andThen requireSubmitNotificationUnlocked).async { implicit request =>
-      println(request.userAnswers)
       val sanitisedUserAnswers = saoUserAnswersService.sanitiseUserAnswers(request.userAnswers)
       for {
         _ <- sessionRepository.set(sanitisedUserAnswers)
