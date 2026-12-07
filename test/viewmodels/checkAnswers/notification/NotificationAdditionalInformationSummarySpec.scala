@@ -24,7 +24,6 @@ import pages.notification.NotificationAdditionalInformationPage
 
 class NotificationAdditionalInformationSummarySpec extends CheckYourAnswersSpecBase {
   val testUserAnswers: UserAnswers = emptyUserAnswers
-  val testDate: String             = testUserAnswers.getFinancialYearEndDate
 
   "NotificationAdditionalInformationSummary.row" - {
     "must render the expected key text" in {

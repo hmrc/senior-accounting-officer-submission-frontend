@@ -59,7 +59,7 @@ class CombinedNotificationCheckYourAnswersController @Inject() (
         } yield {
           val summaryList = notificationCheckYourAnswersService.getSummaryList(sanitisedUserAnswers)
 
-          Ok(view(summaryList, sanitisedUserAnswers.getFinancialYearEndDate))
+          Ok(view(summaryList))
         }
       }
 

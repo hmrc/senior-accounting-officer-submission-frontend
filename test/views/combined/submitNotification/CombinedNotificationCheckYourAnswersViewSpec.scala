@@ -32,7 +32,7 @@ import views.html.combined.submitNotification.CombinedNotificationCheckYourAnswe
 class CombinedNotificationCheckYourAnswersViewSpec extends ViewSpecBase[CombinedNotificationCheckYourAnswersView] {
 
   private def generateView(summaryList: SummaryList): Document =
-    Jsoup.parse(SUT(summaryList, testFinancialYearEndDate).toString)
+    Jsoup.parse(SUT(summaryList).toString)
 
   "CombinedNotificationCheckYourAnswersView" - {
 

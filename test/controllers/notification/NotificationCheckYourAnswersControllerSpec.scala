@@ -71,8 +71,7 @@ class NotificationCheckYourAnswersControllerSpec extends SpecBase with FeatureTo
 
         status(result) mustEqual OK
         contentAsString(result) mustEqual view(
-          SummaryList(),
-          userAnswers.getFinancialYearEndDate
+          SummaryList()
         ).toString
         verify(mockService).getSummaryList(meq(userAnswers))(using any())
       }

@@ -51,7 +51,7 @@ class SaoUserAnswersService extends Logging @Inject {
           .clearTransactionArea()
           .clearCommittedAreaMultiSao()
           .copyCommittedAreaToTransactionArea()
-      case None => ???
+      case None => throw IllegalStateException("NotificationMoreThanOneSaoPage not found")
     }
   }
 
@@ -99,61 +99,23 @@ class SaoUserAnswersService extends Logging @Inject {
       )
     }
 
-    def clearTransactionArea(): UserAnswers = {
+    private def clearTransactionArea(): UserAnswers = {
       userAnswers.transformUserAnswers((__ \ NOTIFICATION_PATH \ TRANSACTION_PATH).json.prune)
     }
 
-    def transformUserAnswers(transformer: Reads[JsObject]): UserAnswers = {
+    private def transformUserAnswers(transformer: Reads[JsObject]): UserAnswers = {
       userAnswers.data.transform(transformer) match {
-        case JsError(error) => {
-          logger.error("Json transformation error: " + error)
-          ???
-        }
+        case JsError(error) => throw new Exception("Json transformation error: " + error)
         case JsSuccess(updatedData, _) => userAnswers.copy(data = updatedData)
       }
     }
 
   }
 
-  def removeShadow(userAnswers: UserAnswers): UserAnswers = {
-    val transformer = (__ \ NOTIFICATION_PATH \ TRANSACTION_PATH).json.prune
-    userAnswers.data.transform(transformer) match {
-      case JsError(_)                => ???
-      case JsSuccess(updatedData, _) => userAnswers.copy(data = updatedData)
-    }
-  }
-
-  def copyActualToShadow(userAnswers: UserAnswers): UserAnswers = {
-    val transformer =
-      (__ \ NOTIFICATION_PATH \ TRANSACTION_PATH).json
-        .copyFrom((__ \ NOTIFICATION_PATH \ COMMITTED_PATH).json.pick) andThen (__).json
-        .update((__ \ NOTIFICATION_PATH \ COMMITTED_PATH).json.pick)
-
-    userAnswers.data.transform(transformer) match {
-      case JsError(_) =>
-        ???
-      case JsSuccess(updatedData, _) => userAnswers.copy(data = updatedData)
-    }
-  }
-
-  def copyShadowToActual(userAnswers: UserAnswers): UserAnswers = {
-    val transformer =
-      (__ \ NOTIFICATION_PATH \ COMMITTED_PATH).json
-        .copyFrom((__ \ NOTIFICATION_PATH \ TRANSACTION_PATH).json.pick) andThen (__).json
-        .update((__ \ NOTIFICATION_PATH \ TRANSACTION_PATH).json.pick)
-
-    userAnswers.data.transform(transformer) match {
-      case JsError(_)                => ???
-      case JsSuccess(updatedData, _) => userAnswers.copy(data = updatedData)
-    }
-  }
-
   private def finalCompleteSaoIndex(userAnswers: UserAnswers): Int = {
     @tailrec
     def recur(saoIndex: Int): Int = {
-      if userAnswers.get(NotificationMultiSaoAreAllAddedPage(saoIndex, NormalMode)) == Some(
-          true
-        ) || !isSaoAtIndexCompleted(
+      if userAnswers.get(NotificationMultiSaoAreAllAddedPage(saoIndex, NormalMode)).contains(true) || !isSaoAtIndexCompleted(
           userAnswers,
           saoIndex + 1
         )
@@ -174,7 +136,7 @@ class SaoUserAnswersService extends Logging @Inject {
   }
 
   def commitTransaction(userAnswers: UserAnswers): UserAnswers = {
-    if userAnswers.get(NotificationMoreThanOneSaoPage(TransactionMode)) == Some(true) then {
+    if userAnswers.get(NotificationMoreThanOneSaoPage(TransactionMode)).contains(true) then {
       commitMultiSaoTransaction(userAnswers)
     } else {
       commitSingleSaoTransaction(userAnswers)
@@ -235,7 +197,7 @@ class SaoUserAnswersService extends Logging @Inject {
 
     @tailrec
     def recur(userAnswers: UserAnswers, saoIndex: Int): UserAnswers = {
-      if userAnswers.get(NotificationMultiSaoAreAllAddedPage(saoIndex, TransactionMode)) == Some(true) then {
+      if userAnswers.get(NotificationMultiSaoAreAllAddedPage(saoIndex, TransactionMode)).contains(true) then {
         commitOneSao(userAnswers, saoIndex)
       } else {
         recur(
