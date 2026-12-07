@@ -28,6 +28,9 @@ betaBanner.tag = Beta
 betaBanner.paragraph = This is a new service. We’re still working on ways to improve it.
 
 upload.label = Upload a file
+upload.no.file.chosen = No file chosen
+upload.choose.files = Choose file
+upload.drop.instruction = or drop file
 upload.error.quarantine = The selected file contains a virus
 upload.error.rejected = The selected file must be a CSV
 upload.error.unknown = The selected file could not be uploaded. Check it is a CSV, smaller than 10MB and try again
