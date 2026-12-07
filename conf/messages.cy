@@ -27,10 +27,7 @@ error.summary.title = There is a problem
 betaBanner.tag = Beta
 betaBanner.paragraph = Gwasanaeth newydd yw hwn. Rydym yn dal i fod yn gweithio ar ffyrdd i’w wella.
 
-upload.label = Uwchlwythwch ffeil
-upload.no.file.chosen = Heb ddewis ffeil
-upload.choose.files = Dewiswch ffeil
-upload.drop.instruction = neu ollwng ffeil
+upload.label = Uwchlwythwch ffeilc
 upload.error.quarantine = The selected file contains a virus
 upload.error.rejected = The selected file must be a CSV
 upload.error.unknown = The selected file could not be uploaded. Check it is a CSV, smaller than 10MB and try again
@@ -622,6 +619,9 @@ certificateConfirmation.list1.item2 = i gadw copi papur o’ch cadarnhad
 certificateConfirmation.inset = Os byddwch chi’n sylweddoli’n nes ymlaen fod yr wybodaeth yn anghywir, cysylltwch â’ch Rheolwr Cydymffurfiad Cwsmeriaid (CCM) os oes gennych un, neu e-bostiwch wmbc.saomailbox@hmrc.gov.uk am gymorth.
 certificateConfirmation.subheading = Beth sy’n digwydd nesaf
 
+certificateUploadForm.fileUpload.noFile = Heb ddewis ffeil
+certificateUploadForm.fileUpload.chooseFile = Dewiswch ffeil
+certificateUploadForm.fileUpload.dropFile = neu ollwng ffeil
 certificateUploadForm.title = Uwchlwythwch dempled cyflwyno
 certificateUploadForm.heading = Uwchlwythwch dempled cyflwyno
 certificateUploadForm.caption = Cyflwynwch dystysgrif
