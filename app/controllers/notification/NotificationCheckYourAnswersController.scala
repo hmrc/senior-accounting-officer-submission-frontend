@@ -17,7 +17,7 @@
 package controllers.notification
 
 import controllers.actions.*
-import models.{NormalMode, UserAnswers}
+import models.NormalMode
 import navigation.NotificationNavigator
 import pages.notification.NotificationCheckYourAnswersPage
 import play.api.i18n.{I18nSupport, MessagesApi}

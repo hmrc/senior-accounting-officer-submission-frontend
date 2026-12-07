@@ -105,7 +105,7 @@ class SaoUserAnswersService extends Logging @Inject {
 
     private def transformUserAnswers(transformer: Reads[JsObject]): UserAnswers = {
       userAnswers.data.transform(transformer) match {
-        case JsError(error) => throw new Exception("Json transformation error: " + error)
+        case JsError(error)            => throw new Exception("Json transformation error: " + error)
         case JsSuccess(updatedData, _) => userAnswers.copy(data = updatedData)
       }
     }
@@ -115,7 +115,9 @@ class SaoUserAnswersService extends Logging @Inject {
   private def finalCompleteSaoIndex(userAnswers: UserAnswers): Int = {
     @tailrec
     def recur(saoIndex: Int): Int = {
-      if userAnswers.get(NotificationMultiSaoAreAllAddedPage(saoIndex, NormalMode)).contains(true) || !isSaoAtIndexCompleted(
+      if userAnswers
+          .get(NotificationMultiSaoAreAllAddedPage(saoIndex, NormalMode))
+          .contains(true) || !isSaoAtIndexCompleted(
           userAnswers,
           saoIndex + 1
         )

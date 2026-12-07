@@ -95,6 +95,6 @@ object UserAnswers {
 
   extension (userAnswers: UserAnswers) {
     // TODO need to support i18n & Option
-    def getDefaultSaoName: String       = "Jackson Brown"
+    def getDefaultSaoName: String = "Jackson Brown"
   }
 }

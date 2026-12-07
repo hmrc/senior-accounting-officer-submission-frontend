@@ -21,9 +21,10 @@ import models.NormalMode
 import models.TransactionMode
 import models.UserAnswers
 import pages.notification.*
-import play.api.libs.json.{JsError, JsObject, Reads, Writes, __}
+import play.api.libs.json.{JsObject, Writes}
 
 import java.time.LocalDate
+
 import SaoUserAnswersServiceSpec.*
 
 class SaoUserAnswersServiceSpec extends SpecBase {
@@ -118,7 +119,7 @@ class SaoUserAnswersServiceSpec extends SpecBase {
 
     "throws an IllegalStateException with the message 'NotificationMoreThanOneSaoPage not found'" in {
 
-      val input = UserAnswers("test")
+      val input     = UserAnswers("test")
       val exception = intercept[IllegalStateException] {
         SUT.sanitiseUserAnswers(input)
       }
