@@ -563,8 +563,8 @@ certificateDeclarationSao.error.invalidSymbols = Name of the SAO must not includ
 certificateDeclarationSao.change.hidden = The name of the SAO on the declaration
 
 submissionType.caption = New submission
-submissionType.title = What would you like to submit?
-submissionType.heading = What would you like to submit?
+submissionType.title = What would you like to submit first?
+submissionType.heading = What would you like to submit first?
 submissionType.notification = A notification
 submissionType.certificate = A certificate
 submissionType.combined = A notification and certificate together
