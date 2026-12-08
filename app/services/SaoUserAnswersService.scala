@@ -105,7 +105,7 @@ class SaoUserAnswersService extends Logging @Inject {
 
     private def transformUserAnswers(transformer: Reads[JsObject]): UserAnswers = {
       userAnswers.data.transform(transformer) match {
-        case JsError(error)            => throw new Exception("Json transformation error: " + error)
+        case JsError(error)            => throw new IllegalStateException("Json transformation error: " + error)
         case JsSuccess(updatedData, _) => userAnswers.copy(data = updatedData)
       }
     }

@@ -200,7 +200,7 @@ class SaoUserAnswersServiceSpec extends SpecBase {
   "throw an exception when an invalid Reads object is given" in {
     val input = UserAnswers("test")
       .add(NotificationMoreThanOneSaoPage(NormalMode), true)
-    val exception = intercept[Exception] {
+    val exception = intercept[IllegalStateException] {
       SUT.sanitiseUserAnswers(input)
     }
     exception.getMessage must include("Json transformation error: ")
