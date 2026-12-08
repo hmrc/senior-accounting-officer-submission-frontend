@@ -20,7 +20,6 @@ import base.SpecBase
 import config.FeatureToggleSupport
 import controllers.certificate.routes as certificateRoutes
 import controllers.routes
-import models.FeatureToggle.FaultTolerance
 import models.JourneySection
 import org.jsoup.Jsoup
 import org.mockito.ArgumentMatchers.{any, eq as meq}
@@ -42,16 +41,6 @@ class CertificateCheckYourAnswersControllerSpec
     with MockitoSugar
     with FeatureToggleSupport
     with BeforeAndAfterEach {
-
-  override def beforeEach(): Unit = {
-    super.beforeEach()
-    disable(FaultTolerance)
-  }
-
-  override def afterEach(): Unit = {
-    super.afterEach()
-    disable(FaultTolerance)
-  }
 
   "CertificateCheckYourAnswers Controller" - {
 
@@ -103,35 +92,7 @@ class CertificateCheckYourAnswersControllerSpec
       }
     }
 
-    "must submit the certificate and redirect to certificate task list for a POST - fault tolerance disabled" in {
-      disable(FaultTolerance)
-      val mockSubmissionService = mock[CertificateSubmissionService]
-      val certificateRef        = "CRT0123456789"
-
-      when(mockSubmissionService.submit(meq("id"), any(), meq("token"), any())(using any()))
-        .thenReturn(Future.successful(CertificateSubmissionResult.Submitted(certificateRef)))
-
-      val application =
-        applicationBuilder(userAnswers = Some(emptyUserAnswers))
-          .overrides(bind[CertificateSubmissionService].toInstance(mockSubmissionService))
-          .build()
-
-      running(application) {
-        val request =
-          FakeRequest(POST, certificateRoutes.CertificateCheckYourAnswersController.onSubmit().url)
-            .withFormUrlEncodedBody("certificateSubmissionToken" -> "token")
-
-        val result = route(application, request).value
-
-        status(result) mustEqual SEE_OTHER
-        redirectLocation(result).value mustEqual certificateRoutes.CertificateTaskListController
-          .onPageLoadComplete(certificateRef)
-          .url
-      }
-    }
-
-    "must submit the certificate and redirect to certificate task list for a POST - fault tolerance enabled" in {
-      enable(FaultTolerance)
+    "must submit the certificate and redirect to certificate task list for a POST" in {
       val mockSubmissionService = mock[CertificateSubmissionService]
 
       when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any())(using any()))
@@ -156,31 +117,7 @@ class CertificateCheckYourAnswersControllerSpec
       }
     }
 
-    "must fail when submission fails so the error handler can render the 500 page - fault tolerance disabled" in {
-      disable(FaultTolerance)
-      val mockSubmissionService = mock[CertificateSubmissionService]
-
-      when(mockSubmissionService.submit(meq("id"), any(), meq("token"), any())(using any()))
-        .thenReturn(Future.successful(CertificateSubmissionResult.Failed))
-
-      val application =
-        applicationBuilder(userAnswers = Some(emptyUserAnswers))
-          .overrides(bind[CertificateSubmissionService].toInstance(mockSubmissionService))
-          .build()
-
-      running(application) {
-        val request =
-          FakeRequest(POST, certificateRoutes.CertificateCheckYourAnswersController.onSubmit().url)
-            .withFormUrlEncodedBody("certificateSubmissionToken" -> "token")
-
-        val result = route(application, request).value
-
-        result.failed.futureValue mustBe CertificateCheckYourAnswersController.SubmissionFailedException
-      }
-    }
-
-    "must fail when submission fails so the error handler can render the 500 page - fault tolerance enabled" in {
-      enable(FaultTolerance)
+    "must fail when submission fails so the error handler can render the 500 page" in {
       val mockSubmissionService = mock[CertificateSubmissionService]
 
       when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any())(using any()))
@@ -202,32 +139,7 @@ class CertificateCheckYourAnswersControllerSpec
       }
     }
 
-    "must redirect to Journey Recovery when required submission data is missing - fault tolerance disabled" in {
-      disable(FaultTolerance)
-      val mockSubmissionService = mock[CertificateSubmissionService]
-
-      when(mockSubmissionService.submit(meq("id"), any(), meq("token"), any())(using any()))
-        .thenReturn(Future.successful(CertificateSubmissionResult.MissingData))
-
-      val application =
-        applicationBuilder(userAnswers = Some(emptyUserAnswers))
-          .overrides(bind[CertificateSubmissionService].toInstance(mockSubmissionService))
-          .build()
-
-      running(application) {
-        val request =
-          FakeRequest(POST, certificateRoutes.CertificateCheckYourAnswersController.onSubmit().url)
-            .withFormUrlEncodedBody("certificateSubmissionToken" -> "token")
-
-        val result = route(application, request).value
-
-        status(result) mustEqual SEE_OTHER
-        redirectLocation(result).value mustEqual routes.JourneyRecoveryController.onPageLoad().url
-      }
-    }
-
-    "must redirect to Journey Recovery when required submission data is missing - fault tolerance enabled" in {
-      enable(FaultTolerance)
+    "must redirect to Journey Recovery when required submission data is missing" in {
       val mockSubmissionService = mock[CertificateSubmissionService]
 
       when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any())(using any()))
@@ -250,34 +162,7 @@ class CertificateCheckYourAnswersControllerSpec
       }
     }
 
-    "must redirect back to check your answers when the submission token has already been used - fault tolerance disabled" in {
-      disable(FaultTolerance)
-      val mockSubmissionService = mock[CertificateSubmissionService]
-
-      when(mockSubmissionService.submit(meq("id"), any(), meq("token"), any())(using any()))
-        .thenReturn(Future.successful(CertificateSubmissionResult.Duplicate))
-
-      val application =
-        applicationBuilder(userAnswers = Some(emptyUserAnswers))
-          .overrides(bind[CertificateSubmissionService].toInstance(mockSubmissionService))
-          .build()
-
-      running(application) {
-        val request =
-          FakeRequest(POST, certificateRoutes.CertificateCheckYourAnswersController.onSubmit().url)
-            .withFormUrlEncodedBody("certificateSubmissionToken" -> "token")
-
-        val result = route(application, request).value
-
-        status(result) mustEqual SEE_OTHER
-        redirectLocation(result).value mustEqual certificateRoutes.CertificateCheckYourAnswersController
-          .onPageLoad()
-          .url
-      }
-    }
-
-    "must redirect back to check your answers when the submission token has already been used - fault tolerance enabled" in {
-      enable(FaultTolerance)
+    "must redirect back to check your answers when the submission token has already been used" in {
       val mockSubmissionService = mock[CertificateSubmissionService]
 
       when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any())(using any()))

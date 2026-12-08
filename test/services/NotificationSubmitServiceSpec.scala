@@ -54,66 +54,6 @@ class NotificationSubmitServiceSpec extends SpecBase with GuiceOneAppPerSuite {
 
     "must return notification response on success" in {
       val application = configureApplication(
-        HttpResponse(OK, Json.obj("notificationRef" -> exampleNotificationReference).toString),
-        true
-      )
-
-      running(application) {
-        val SUT    = application.injector.instanceOf[NotificationSubmitService]
-        val result = SUT.submit(userAnswers, wipeNotificationData = true).futureValue
-        result mustBe Right(exampleNotificationReference)
-      }
-    }
-
-    "must return error on http failure" in {
-      val application = configureApplication(
-        HttpResponse(INTERNAL_SERVER_ERROR),
-        true
-      )
-
-      running(application) {
-        val SUT    = application.injector.instanceOf[NotificationSubmitService]
-        val result = SUT.submit(userAnswers, wipeNotificationData = true).futureValue
-        result.isLeft mustBe true
-        result.left.map(error => error.message mustBe expectedHttpFailureMessage)
-      }
-    }
-
-    def configureApplication(mockConnectorResponse: HttpResponse, mockRepositoryResponse: Boolean): Application = {
-      val mockConnector = mock[ProtectedServiceConnector]
-
-      when(mockConnector.postNotification(any())(using any[HeaderCarrier]())) thenReturn Future.successful(
-        mockConnectorResponse
-      )
-
-      val mockRepository = mock[SessionRepository]
-
-      when(mockRepository.set(any())).thenReturn(
-        Future.successful(
-          mockRepositoryResponse
-        )
-      )
-
-      applicationBuilder(userAnswers = Some(userAnswers))
-        .overrides(
-          bind[ProtectedServiceConnector].toInstance(mockConnector),
-          bind[SessionRepository].toInstance(mockRepository)
-        )
-        .build()
-    }
-  }
-
-  "NotificationSubmitService.submitWithFaultTolerance" - {
-
-    given HeaderCarrier = HeaderCarrier()
-
-    val userAnswers = emptyUserAnswers
-      .add(NotificationMoreThanOneSaoPage(NormalMode), false)
-      .add(NotificationSingleSaoOfficerNamePage(NormalMode), "Jackson Brown")
-      .add(UploadTemplateTablePage, UploadTemplateTableData(rows = Seq.empty, errors = Seq.empty))
-
-    "must return notification response on success" in {
-      val application = configureApplication(
         HttpResponse(ACCEPTED, Json.obj("idempotencyKey" -> exampleNotificationReference).toString),
         mockRepositoryResponse = true
       )

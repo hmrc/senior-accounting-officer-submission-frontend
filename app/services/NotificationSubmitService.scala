@@ -41,27 +41,6 @@ class NotificationSubmitService @Inject() (
 )(using
     ec: ExecutionContext
 ) {
-  def submit(userAnswers: UserAnswers, wipeNotificationData: Boolean)(using
-      HeaderCarrier
-  ): Future[Either[NotificationSubmissionError, String]] = {
-    protectedServiceConnector
-      .postNotification(userAnswers.toNotification(idempotencyKey = None))
-      .flatMap { response =>
-        response.status match {
-          case OK =>
-            val notificationReference = Json.parse(response.body).as[NotificationResponse].notificationRef
-            if wipeNotificationData then {
-              sessionRepository
-                .set(userAnswers.copy(data = Json.obj()))
-                .map(_ => Right(notificationReference))
-            } else {
-              Future.successful(Right(notificationReference))
-            }
-          case _ => Future.successful(Left(NotificationSubmissionError.HttpError(response)))
-        }
-      }
-  }
-
   def submitWithFaultTolerance(
       userAnswers: UserAnswers
   )(using HeaderCarrier): Future[Either[NotificationSubmissionError, String]] = {

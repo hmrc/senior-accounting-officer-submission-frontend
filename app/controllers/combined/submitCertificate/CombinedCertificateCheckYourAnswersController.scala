@@ -80,34 +80,25 @@ class CombinedCertificateCheckYourAnswersController @Inject() (
               )
             )
           case Some(token) =>
-            val submission =
-              if appConfig.faultToleranceEnabled then
-                certificateSubmissionService.submitWithFaultTolerance(
-                  request.userId,
-                  request.userAnswers,
-                  token,
-                  isCombinedJourney = true
-                )
-              else
-                certificateSubmissionService.submit(
-                  request.userId,
-                  request.userAnswers,
-                  token,
-                  isCombinedJourney = true
-                )
-
-            submission.map {
-              case CertificateSubmissionResult.Submitted(certificateRef) =>
-                Redirect(submitCertificateRoutes.CombinedCertificateConfirmationController.onPageLoad(certificateRef))
-              case CertificateSubmissionResult.Pending(idempotencyKey) =>
-                Redirect(submitCertificateRoutes.CombinedCertificateSubmittingController.onPageLoad(idempotencyKey))
-              case CertificateSubmissionResult.Duplicate =>
-                Redirect(submitCertificateRoutes.CombinedCertificateCheckYourAnswersController.onPageLoad())
-              case CertificateSubmissionResult.MissingData =>
-                Redirect(controllers.routes.JourneyRecoveryController.onPageLoad(section = Some(Combined)))
-              case CertificateSubmissionResult.Failed =>
-                throw CombinedCertificateCheckYourAnswersController.SubmissionFailedException
-            }
+            certificateSubmissionService
+              .submitWithFaultTolerance(
+                request.userId,
+                request.userAnswers,
+                token,
+                isCombinedJourney = true
+              )
+              .map {
+                case CertificateSubmissionResult.Submitted(certificateRef) =>
+                  Redirect(submitCertificateRoutes.CombinedCertificateConfirmationController.onPageLoad(certificateRef))
+                case CertificateSubmissionResult.Pending(idempotencyKey) =>
+                  Redirect(submitCertificateRoutes.CombinedCertificateSubmittingController.onPageLoad(idempotencyKey))
+                case CertificateSubmissionResult.Duplicate =>
+                  Redirect(submitCertificateRoutes.CombinedCertificateCheckYourAnswersController.onPageLoad())
+                case CertificateSubmissionResult.MissingData =>
+                  Redirect(controllers.routes.JourneyRecoveryController.onPageLoad(section = Some(Combined)))
+                case CertificateSubmissionResult.Failed =>
+                  throw CombinedCertificateCheckYourAnswersController.SubmissionFailedException
+              }
         }
       }
 

@@ -17,12 +17,8 @@
 package connectors
 
 import config.AppConfig
-import models.certificate.{
-  CertificateFaultToleranceResponse,
-  CertificateSubmissionRequest,
-  CertificateSubmissionResponse
-}
-import play.api.http.Status.{ACCEPTED, CREATED}
+import models.certificate.{CertificateFaultToleranceResponse, CertificateSubmissionRequest}
+import play.api.http.Status.ACCEPTED
 import play.api.libs.json.{JsSuccess, Json}
 import play.api.libs.ws.writeableOf_JsValue
 import uk.gov.hmrc.http.*
@@ -38,26 +34,6 @@ class CertificateSubmissionConnector @Inject() (
     httpClient: HttpClientV2,
     appConfig: AppConfig
 )(using ExecutionContext) {
-
-  def submit(request: CertificateSubmissionRequest)(using HeaderCarrier): Future[CertificateSubmissionResponse] =
-    httpClient
-      .post(url"${appConfig.protectedServiceUrl}/senior-accounting-officer/certificate")
-      .withBody(Json.toJson(request))
-      .setHeader("correlationId" -> UUID.randomUUID().toString)
-      .execute[HttpResponse]
-      .map {
-        case response if response.status == CREATED =>
-          response.json.validate[CertificateSubmissionResponse] match {
-            case JsSuccess(value, _) => value
-            case _                   =>
-              throw UpstreamErrorResponse(
-                "Certificate submission response did not contain a valid certificateRef",
-                CREATED
-              )
-          }
-        case response =>
-          throw UpstreamErrorResponse(response.body, response.status)
-      }
 
   def submitWithFaultTolerance(
       request: CertificateSubmissionRequest
