@@ -21,7 +21,7 @@ import models.NormalMode
 import models.TransactionMode
 import models.UserAnswers
 import pages.notification.*
-import play.api.libs.json.Writes
+import play.api.libs.json.{JsObject, Writes}
 
 import java.time.LocalDate
 
@@ -116,6 +116,15 @@ class SaoUserAnswersServiceSpec extends SpecBase {
         result.data mustBe expected.data
       }
     }
+
+    "throws an IllegalStateException with the message 'NotificationMoreThanOneSaoPage not found'" in {
+
+      val input     = UserAnswers("test")
+      val exception = intercept[IllegalStateException] {
+        SUT.sanitiseUserAnswers(input)
+      }
+      exception.getMessage mustBe "NotificationMoreThanOneSaoPage not found"
+    }
   }
 
   "commitTransaction" - {
@@ -186,6 +195,16 @@ class SaoUserAnswersServiceSpec extends SpecBase {
       val result = SUT.commitTransaction(input)
       result.data mustBe expected.data
     }
+  }
+
+  "throw an exception when an invalid Reads object is given" in {
+    val input = UserAnswers("test")
+      .add(NotificationMoreThanOneSaoPage(NormalMode), true)
+    val exception = intercept[IllegalStateException] {
+      SUT.sanitiseUserAnswers(input)
+    }
+    exception.getMessage must include("Json transformation error: ")
+
   }
 }
 

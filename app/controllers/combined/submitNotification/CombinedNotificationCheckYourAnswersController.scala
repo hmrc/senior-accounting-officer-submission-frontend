@@ -19,7 +19,6 @@ package controllers.combined.submitNotification
 import config.AppConfig
 import controllers.actions.*
 import controllers.combined.submitNotification.routes as submitNotificationRoutes
-import models.UserAnswers
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.SessionRepository
@@ -59,7 +58,7 @@ class CombinedNotificationCheckYourAnswersController @Inject() (
         } yield {
           val summaryList = notificationCheckYourAnswersService.getSummaryList(sanitisedUserAnswers)
 
-          Ok(view(summaryList, sanitisedUserAnswers.getFinancialYearEndDate))
+          Ok(view(summaryList))
         }
       }
 

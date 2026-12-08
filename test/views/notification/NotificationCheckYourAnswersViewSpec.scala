@@ -33,7 +33,7 @@ import NotificationCheckYourAnswersViewSpec.*
 class NotificationCheckYourAnswersViewSpec extends ViewSpecBase[NotificationCheckYourAnswersView] {
 
   private def generateView(summaryList: SummaryList): Document =
-    Jsoup.parse(SUT(summaryList, testFinancialYearEndDate).toString)
+    Jsoup.parse(SUT(summaryList).toString)
 
   "NotificationCheckYourAnswersView" - {
 

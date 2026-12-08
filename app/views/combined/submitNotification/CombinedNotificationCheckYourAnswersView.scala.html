@@ -23,7 +23,7 @@
     govukSummaryList: GovukSummaryList
 )
 
-@(summaryList: SummaryList, financialYearEndDate: String)(using request: Request[?], messages: Messages)
+@(summaryList: SummaryList)(using request: Request[?], messages: Messages)
 
 @layout(pageTitle = titleNoForm(messages("notificationCheckYourAnswers.title"), Some("section.combined"))) {
     <span class="govuk-caption-l">@messages("notificationCheckYourAnswers.caption")</span>
