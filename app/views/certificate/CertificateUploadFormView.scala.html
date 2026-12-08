@@ -74,7 +74,10 @@
                     )
                 )
             },
-            attributes = Map("accept" -> ".csv,.xlsx")
+            attributes = Map("accept" -> ".csv,.xlsx"),
+            noFileChosenText = Some(messages("certificateUploadForm.fileUpload.noFile")),
+            dropInstructionText = Some(messages("certificateUploadForm.fileUpload.dropFile")),
+            chooseFilesButtonText = Some(messages("certificateUploadForm.fileUpload.chooseFile"))
         ))
 
         <div class="section">

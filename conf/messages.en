@@ -489,6 +489,9 @@ certificateSaoFullName.change.hidden = The name of the SAO
 
 certificateUploadForm.title = certificateUploadForm
 certificateUploadForm.heading = certificateUploadForm
+certificateUploadForm.fileUpload.noFile = No file chosen
+certificateUploadForm.fileUpload.chooseFile = Choose file
+certificateUploadForm.fileUpload.dropFile = or drop file
 
 certificateTaskList.title = Submit a certificate
 certificateTaskList.heading = Submit a certificate
