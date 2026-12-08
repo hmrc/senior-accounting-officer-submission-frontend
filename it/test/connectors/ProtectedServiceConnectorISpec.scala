@@ -21,7 +21,7 @@ import connectors.ProtectedServiceConnectorISpec.*
 
 import java.net.URI
 import models.notification.NotificationRequest
-import play.api.http.Status.{ACCEPTED, CREATED, NO_CONTENT}
+import play.api.http.Status.{ACCEPTED, NO_CONTENT}
 import support.ISpecBase
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.HttpResponse
@@ -39,61 +39,8 @@ class ProtectedServiceConnectorISpec extends ISpecBase {
   lazy val SUT: ProtectedServiceConnector = app.injector.instanceOf[ProtectedServiceConnector]
   given HeaderCarrier                     = HeaderCarrier()
 
-  def submitTestUrl = "/senior-accounting-officer/notification"
   def submitFaultToleranceTestUrl = "/senior-accounting-officer/v2/notification"
-  def stateOfWorkItemTestUrl = "/senior-accounting-officer/v2/notification/key"
-
-
-  "A POST call from ProtectedServiceConnector.postNotification to the target URL" must {
-    "return a HttpResponse when the response status is 201" in {
-      stubFor(
-        post(urlEqualTo(submitTestUrl))
-          .willReturn(
-            aResponse()
-              .withHeader("content-type", "application/json")
-              .withBody(testBody)
-              .withStatus(CREATED)
-          )
-      )
-
-      val result: HttpResponse =
-        SUT
-          .postNotification(
-            NotificationRequest(
-              companies = List(
-                Company(
-                  crn = None,
-                  utr = "0000000000",
-                  name = "String",
-                  accPeriodEnd = "2000-01-01",
-                  status = CompanyStatus.Active,
-                  `type` = CompanyType.LTD
-                )
-              ),
-              saos = List(
-                Sao(
-                  name = "String",
-                  fromDate = None,
-                  toDate = None
-                )
-              ),
-              remarks = None,
-              idempotencyKey = None
-            ),
-            languageCode = "cy"
-          )
-          .futureValue
-
-      result.status mustBe CREATED
-      result.body mustBe testBody
-
-      verify(
-        1,
-        postRequestedFor(urlEqualTo(URI(submitTestUrl).getPath))
-      )
-    }
-  }
-
+  def stateOfWorkItemTestUrl      = "/senior-accounting-officer/v2/notification/key"
 
   "A POST call from ProtectedServiceConnector.postNotificationWithFaultTolerance to the target URL" must {
     "return a HttpResponse when the response status is 202" in {
@@ -145,7 +92,6 @@ class ProtectedServiceConnectorISpec extends ISpecBase {
     }
   }
 
-
   "A GET call from ProtectedServiceConnector.getStateOfWorkItem to the target URL" must {
     "return a HttpResponse when the response status is 204" in {
       stubFor(
@@ -172,5 +118,5 @@ class ProtectedServiceConnectorISpec extends ISpecBase {
 }
 
 object ProtectedServiceConnectorISpec {
-  val testBody       = Json.obj("notificationRef" -> "NOT0123456789").toString
+  val testBody = Json.obj("notificationRef" -> "NOT0123456789").toString
 }
