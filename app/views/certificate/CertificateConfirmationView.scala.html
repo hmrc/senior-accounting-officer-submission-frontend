@@ -48,10 +48,12 @@
             @if(pdfStatus == EnglishOnly) {
                 <li>
                     <span>
-                        <a class="govuk-link" id="download-pdf-link" href="@controllers.routes.DownloadPdfController.certificate(certificateReference)">
-                            @messages("certificateConfirmation.downloadPdf")
-                        </a>
-                        @messages("certificateConfirmation.list1.item1")
+                        @Html(
+                            messages(
+                                "certificateConfirmation.list1.item1WithLink",
+                                controllers.routes.DownloadPdfController.certificate(certificateReference, isWelsh = messages.isWelsh),
+                            )
+                        )
                     </span>
                 </li>
             }

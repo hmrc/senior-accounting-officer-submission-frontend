@@ -39,7 +39,9 @@ class CertificateSubmissionConnector @Inject() (
     appConfig: AppConfig
 )(using ExecutionContext) {
 
-  def submit(request: CertificateSubmissionRequest)(using HeaderCarrier): Future[CertificateSubmissionResponse] =
+  def submit(request: CertificateSubmissionRequest)(using
+      HeaderCarrier
+  ): Future[CertificateSubmissionResponse] =
     httpClient
       .post(url"${appConfig.protectedServiceUrl}/senior-accounting-officer/certificate")
       .withBody(Json.toJson(request))
@@ -60,12 +62,14 @@ class CertificateSubmissionConnector @Inject() (
       }
 
   def submitWithFaultTolerance(
-      request: CertificateSubmissionRequest
+      request: CertificateSubmissionRequest,
+      languageCode: String
   )(using HeaderCarrier): Future[CertificateFaultToleranceResponse] =
     httpClient
       .post(url"${appConfig.protectedServiceUrl}/senior-accounting-officer/v2/certificate")
       .withBody(Json.toJson(request))
       .setHeader("correlationId" -> UUID.randomUUID().toString)
+      .setHeader("Accept-Language" -> languageCode)
       .execute[HttpResponse]
       .map {
         case response if response.status == ACCEPTED =>

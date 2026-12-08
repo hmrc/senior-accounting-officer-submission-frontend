@@ -137,7 +137,7 @@ class CombinedCertificateCheckYourAnswersControllerSpec
       enable(FaultTolerance)
       val mockSubmissionService = mock[CertificateSubmissionService]
 
-      when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any())(using any()))
+      when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any(), any())(using any()))
         .thenReturn(Future.successful(CertificateSubmissionResult.Pending("key")))
 
       val application =
@@ -186,7 +186,7 @@ class CombinedCertificateCheckYourAnswersControllerSpec
       enable(FaultTolerance)
       val mockSubmissionService = mock[CertificateSubmissionService]
 
-      when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any())(using any()))
+      when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any(), any())(using any()))
         .thenReturn(Future.successful(CertificateSubmissionResult.Failed))
 
       val application =
@@ -235,7 +235,7 @@ class CombinedCertificateCheckYourAnswersControllerSpec
       enable(FaultTolerance)
       val mockSubmissionService = mock[CertificateSubmissionService]
 
-      when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any())(using any()))
+      when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any(), any())(using any()))
         .thenReturn(Future.successful(CertificateSubmissionResult.MissingData))
 
       val application =
@@ -287,7 +287,7 @@ class CombinedCertificateCheckYourAnswersControllerSpec
       enable(FaultTolerance)
       val mockSubmissionService = mock[CertificateSubmissionService]
 
-      when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any())(using any()))
+      when(mockSubmissionService.submitWithFaultTolerance(meq("id"), any(), meq("token"), any(), any())(using any()))
         .thenReturn(Future.successful(CertificateSubmissionResult.Duplicate))
 
       val application =

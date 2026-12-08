@@ -81,7 +81,8 @@ class CertificateSubmissionService @Inject() (
       userId: String,
       userAnswers: UserAnswers,
       token: String,
-      isCombinedJourney: Boolean
+    isCombinedJourney: Boolean,
+    languageCode: String
   )(using HeaderCarrier): Future[CertificateSubmissionResult] = {
     getIdempotencyKey(userAnswers).flatMap { idempotencyKey =>
       buildRequest(userAnswers, Some(idempotencyKey), isCombinedJourney) match {
@@ -95,7 +96,7 @@ class CertificateSubmissionService @Inject() (
               Future.successful(CertificateSubmissionResult.Duplicate)
             case true =>
               connector
-                .submitWithFaultTolerance(request)
+                .submitWithFaultTolerance(request, languageCode)
                 .flatMap { response => Future.successful(CertificateSubmissionResult.Pending(response.idempotencyKey)) }
                 .recover { case e =>
                   logger.error("Certificate submission failed", e)
