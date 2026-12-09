@@ -27,6 +27,7 @@ import uk.gov.hmrc.http.HeaderCarrier
 
 import scala.concurrent.ExecutionContext
 import scala.concurrent.Future
+import scala.util.control.NonFatal
 
 import javax.inject.Inject
 
@@ -50,24 +51,33 @@ class PDFAccessService @Inject (
       HeaderCarrier
   ): Future[PDFStatus] = {
     for {
-      englishAvailabilityCheck <- getPdfStatus(saoSubscriptionId, reference, documentType, isWelsh = false)
-      welshAvailabilityCheck   <-
+      englishAvailabilityCheck <- getPdfStatus(
+        saoSubscriptionId,
+        reference,
+        documentType,
+        isWelsh = false
+      ).map(Some(_)).recover { case NonFatal(_) =>
+        None
+      }
+
+      welshAvailabilityCheck <-
         if isWelsh then
           getPdfStatus(
             saoSubscriptionId,
             reference,
             documentType,
             isWelsh = true
-          ).map(Some(_))
+          ).map(Some(_)).recover { case NonFatal(_) =>
+            None
+          }
         else Future.successful(None)
 
     } yield {
-      (englishAvailabilityCheck.status, welshAvailabilityCheck.map(_.status)) match {
-        case (OK, None)     => EnglishOnly
-        case (OK, Some(OK)) => EnglishAndWelsh
-        case (OK, Some(_))  => EnglishOnly
-        case (_, Some(OK))  => WelshOnly
-        case _              => NoLanguagesAvailable
+      (englishAvailabilityCheck.map(_.status), welshAvailabilityCheck.map(_.status)) match {
+        case (Some(OK), Some(OK)) => EnglishAndWelsh
+        case (Some(OK), _)        => EnglishOnly
+        case (_, Some(OK))        => WelshOnly
+        case _                    => NoLanguagesAvailable
       }
     }
   }
