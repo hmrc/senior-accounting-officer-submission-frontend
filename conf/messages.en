@@ -171,7 +171,9 @@ notificationConfirmation.paragraph2 = To keep a record of your submission, you c
 notificationConfirmation.paragraph3 = Someone from HMRC may contact you if they need more information.
 notificationConfirmation.paragraph4WithLink = You can submit a certificate or another notification from your <a href="{0}" class="govuk-link" id="account-homepage-link">account homepage</a>.
 notificationConfirmation.paragraph4Combined = You can submit a certificate.
-notificationConfirmation.list1.item1WithLink = <a href="{0}" class="govuk-link" id="download-pdf-link">download a PDF</a> to save a copy of all the answers. You may not be able to do this after you leave this page
+notificationConfirmation.list1.item1WithLink.englishOnly = <a href="{0}" class="govuk-link" id="download-pdf-link">download a PDF</a> to save a copy of all the answers. You may not be able to do this after you leave this page
+notificationConfirmation.list1.item1WithLink.welshOnly = <a href="{0}" class="govuk-link" id="download-pdf-link">download a PDF (Welsh)</a> to save a copy of all the answers. You may not be able to do this after you leave this page
+notificationConfirmation.list1.item1WithLink.bothLanguages = <a href="{0}" class="govuk-link" id="download-pdf-link">download a PDF (English)</a> and <a href="{1}" class="govuk-link" id="download-pdf-link-cy">download a PDF (Welsh)</a> to save a copy of all the answers. You may not be able to do this after you leave this page
 notificationConfirmation.list1.item2WithLink = <a href="{0}" class="govuk-link" id="print-page-link">print this page</a> to keep a paper copy of your confirmation
 notificationConfirmation.subheading = What happens next
 notificationConfirmation.inset.text = If you later realise the information is incorrect, contact your Customer Compliance Manager (CCM) if you have one, or email wmbc.saomailbox@hmrc.gov.uk for support.

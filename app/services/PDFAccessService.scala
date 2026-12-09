@@ -18,6 +18,8 @@ package services
 
 import connectors.PDFAccessConnector
 import models.SubmissionDocumentType
+import models.pdf.PDFStatus
+import models.pdf.PDFStatus.*
 import org.apache.pekko.stream.scaladsl.Source
 import org.apache.pekko.util.ByteString
 import play.api.http.Status.{NOT_FOUND, OK}
@@ -25,7 +27,6 @@ import uk.gov.hmrc.http.HeaderCarrier
 
 import scala.concurrent.ExecutionContext
 import scala.concurrent.Future
-import scala.util.control.NonFatal
 
 import javax.inject.Inject
 
@@ -44,31 +45,51 @@ class PDFAccessService @Inject (
       saoSubscriptionId: String,
       reference: String,
       documentType: SubmissionDocumentType,
-      languageCode: String
+      isWelsh: Boolean
   )(using
       HeaderCarrier
-  ): Future[Boolean] = {
-    val availabilityCheck = documentType match {
+  ): Future[PDFStatus] = {
+    for {
+      englishAvailabilityCheck <- getPdfStatus(saoSubscriptionId, reference, documentType, isWelsh = false)
+      welshAvailabilityCheck   <-
+        if isWelsh then
+          getPdfStatus(
+            saoSubscriptionId,
+            reference,
+            documentType,
+            isWelsh = true
+          ).map(Some(_))
+        else Future.successful(None)
+
+    } yield {
+      (englishAvailabilityCheck.status, welshAvailabilityCheck.map(_.status)) match {
+        case (OK, None)     => EnglishOnly
+        case (OK, Some(OK)) => EnglishAndWelsh
+        case (OK, Some(_))  => EnglishOnly
+        case (_, Some(OK))  => WelshOnly
+        case _              => NoLanguagesAvailable
+      }
+    }
+  }
+
+  private def getPdfStatus(
+      saoSubscriptionId: String,
+      reference: String,
+      documentType: SubmissionDocumentType,
+      isWelsh: Boolean
+  )(using HeaderCarrier) = {
+    documentType match {
       case models.SubmissionDocumentType.Notification =>
         pdfAccessConnector
           .headNotificationPDFStatus(
             saoSubscriptionId = saoSubscriptionId,
             notificationReference = reference,
-            languageCode = languageCode
+            isWelsh = isWelsh
           )
       case models.SubmissionDocumentType.Certificate =>
         pdfAccessConnector
           .headCertificatePDFStatus(saoSubscriptionId = saoSubscriptionId, certificateReference = reference)
     }
-    availabilityCheck
-      .map { response =>
-        response.status match {
-          case OK        => true
-          case NOT_FOUND => false
-          case _         => false
-        }
-      }
-      .recover { case NonFatal(_) => false }
   }
 
   def getPDF(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType, languageCode: String)(

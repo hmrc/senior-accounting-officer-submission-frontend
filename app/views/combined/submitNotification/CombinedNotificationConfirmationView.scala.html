@@ -17,6 +17,8 @@
 @import controllers.combined.submitNotification.{ routes => submitNotificationRoutes }
 @import config.AppConfig
 @import views.html.helper.CSPNonce
+@import models.pdf.PDFStatus
+@import models.pdf.PDFStatus.{EnglishAndWelsh, EnglishOnly, NoLanguagesAvailable, WelshOnly}
 
 @this(
     layout: templates.Layout,
@@ -25,7 +27,7 @@
     appConfig: AppConfig
 )
 
-@(notificationReference: String, displayPdfLink: Boolean)(using request: Request[?], messages: Messages)
+@(notificationReference: String, pdfStatus: PDFStatus)(using request: Request[?], messages: Messages)
 
 @layout(showBackLink = false, pageTitle = titleNoForm(messages("notificationConfirmation.title"), Some("section.combined"))) {
 
@@ -44,17 +46,11 @@
     <p class="govuk-body">@messages("notificationConfirmation.paragraph2")</p>
 
     <ul class="govuk-list govuk-list--bullet">
-        @if(displayPdfLink) {
+        @if(pdfStatus != NoLanguagesAvailable) {
             <li>
-                <span>
-                    @Html(
-                        messages(
-                            "notificationConfirmation.list1.item1WithLink",
-                            controllers.routes.DownloadPdfController.notification(notificationReference, isWelsh = false),
-                            controllers.routes.DownloadPdfController.notification(notificationReference, isWelsh = true)
-                        )
-                    )
-                </span>
+                    <span>
+                        @pdfText(pdfStatus)
+                    </span>
             </li>
         }
         <li>
@@ -91,5 +87,27 @@
         )
     }
 
+}
+
+@pdfText(pdfStatus: PDFStatus) = @{
+    pdfStatus match {
+        case EnglishOnly => Html(messages("notificationConfirmation.list1.item1WithLink.englishOnly",
+            controllers.routes.DownloadPdfController.notification(notificationReference, isWelsh = false)
+            )
+        )
+
+        case WelshOnly => Html(messages("notificationConfirmation.list1.item1WithLink.welshOnly",
+            controllers.routes.DownloadPdfController.notification(notificationReference, isWelsh = true)
+            )
+        )
+
+        case EnglishAndWelsh => Html(messages("notificationConfirmation.list1.item1WithLink.bothLanguages",
+            controllers.routes.DownloadPdfController.notification(notificationReference, isWelsh = false),
+            controllers.routes.DownloadPdfController.notification(notificationReference, isWelsh = true)
+            )
+        )
+
+        case NoLanguagesAvailable => Html("")
+    }
 }
 

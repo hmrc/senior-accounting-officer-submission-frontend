@@ -18,6 +18,8 @@ package views.notification
 
 import base.ViewSpecBase
 import config.AppConfig
+import models.pdf.PDFStatus
+import models.pdf.PDFStatus.*
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import views.html.notification.NotificationConfirmationView
@@ -26,16 +28,15 @@ import NotificationConfirmationViewSpec.*
 
 class NotificationConfirmationViewSpec extends ViewSpecBase[NotificationConfirmationView] {
 
-  private def generateView(displayPdfLink: Boolean): Document =
-    Jsoup.parse(SUT(testReferenceNumber, displayPdfLink).toString)
+  private def generateView(PDFStatus: PDFStatus): Document =
+    Jsoup.parse(SUT(testReferenceNumber, PDFStatus).toString)
 
   private val appConfig = app.injector.instanceOf[AppConfig]
 
   "NotificationConfirmationView" - {
-    "when displayPdfLink is true" - {
-      val displayPdfLink = true
+    "when PDFStatus is EnglishOnly" - {
       AppConfig.setValue("hub-frontend.host", accountHomepageLinkUrl)
-      val doc: Document = generateView(displayPdfLink)
+      val doc: Document = generateView(EnglishOnly)
 
       doc.createTestsWithStandardPageElements(
         pageTitle = pageTitle,
@@ -66,18 +67,18 @@ class NotificationConfirmationViewSpec extends ViewSpecBase[NotificationConfirma
       )
 
       doc.createTestsWithBulletPoints(
-        pageListItemsWhenLinkDisplayed
+        pageListItemsEnglishOnly
       )
 
       doc.getMainContent
         .select("li span")
         .get(0)
-        .createTestWithText(pageListItemsWhenLinkDisplayed(0))
+        .createTestWithText(pageListItemsEnglishOnly(0))
 
       doc.getMainContent
         .select("li span")
         .get(1)
-        .createTestWithText(pageListItemsWhenLinkDisplayed(1))
+        .createTestWithText(pageListItemsEnglishOnly(1))
 
       doc.getMainContent
         .select("li span a")
@@ -85,7 +86,7 @@ class NotificationConfirmationViewSpec extends ViewSpecBase[NotificationConfirma
         .createTestWithLink(
           linkTestDescription = "download pdf link",
           linkText = downloadPdfLinkText,
-          destinationUrl = downloadPdfLinkUrl,
+          destinationUrl = downloadPdfLinkUrl(isWelsh = false),
           isExternalLink = false
         )
 
@@ -119,10 +120,191 @@ class NotificationConfirmationViewSpec extends ViewSpecBase[NotificationConfirma
       doc.createTestsWithOrWithoutError(hasError = false)
     }
 
-    "when displayPdfLink is false" - {
-      val displayPdfLink = false
+    "when PDFStatus is EnglishAndWelsh" - {
       AppConfig.setValue("hub-frontend.host", accountHomepageLinkUrl)
-      val doc: Document = generateView(displayPdfLink)
+      val doc: Document = generateView(EnglishAndWelsh)
+
+      doc.createTestsWithStandardPageElements(
+        pageTitle = pageTitle,
+        pageHeading = pageHeading,
+        showBackLink = false,
+        showIsThisPageNotWorkingProperlyLink = true,
+        hasError = false
+      )
+
+      "with a confirmation panel that" - {
+        "must have the correct title" - {
+          doc.getConfirmationPanel.getPanelTitle.createTestWithText(text = panelTitle)
+        }
+
+        "must have the correct body" - {
+          doc.getConfirmationPanel.getPanelBody.createTestWithText(text = panelBody)
+        }
+
+        "must have the reference number in bold" in {
+          val strongTags = doc.getConfirmationPanel.getPanelBody.select("strong")
+          strongTags.size() mustBe 1
+          strongTags.get(0).text() mustBe testReferenceNumber
+        }
+      }
+
+      doc.createTestsWithParagraphs(
+        pageParagraphs
+      )
+
+      doc.createTestsWithBulletPoints(
+        pageListItemsBothLanguages
+      )
+
+      doc.getMainContent
+        .select("li span")
+        .get(0)
+        .createTestWithText(pageListItemsBothLanguages(0))
+
+      doc.getMainContent
+        .select("li span")
+        .get(1)
+        .createTestWithText(pageListItemsBothLanguages(1))
+
+      doc.getMainContent
+        .select("li span a")
+        .get(0)
+        .createTestWithLink(
+          linkTestDescription = "download pdf link",
+          linkText = downloadPdfLinkEnglishText,
+          destinationUrl = downloadPdfLinkUrl(isWelsh = false),
+          isExternalLink = false
+        )
+
+      doc.getMainContent
+        .select("li span a")
+        .get(1)
+        .createTestWithLink(
+          linkTestDescription = "download pdf link welsh",
+          linkText = downloadPdfLinkWelshText,
+          destinationUrl = downloadPdfLinkUrl(isWelsh = true),
+          isExternalLink = false
+        )
+
+      doc.getMainContent
+        .select("li span a")
+        .get(2)
+        .createTestWithLink(
+          linkTestDescription = "print page",
+          linkText = printPageLinkText,
+          destinationUrl = "#",
+          isExternalLink = false
+        )
+
+      doc.createTestsForSubheadings(
+        pageSubheadings,
+        includingError = false,
+        tag = "h2"
+      )
+
+      doc
+        .getElementById(surveyLinkId)
+        .createTestWithLink(
+          linkTestDescription = "survey link",
+          linkText = surveyLinkPage,
+          destinationUrl = appConfig.surveyLink,
+          isExternalLink = true
+        )
+
+      doc.createTestForInsetText(pageInsetText)
+
+      doc.createTestsWithOrWithoutError(hasError = false)
+    }
+
+    "when PDFStatus is WelshOnly" - {
+      AppConfig.setValue("hub-frontend.host", accountHomepageLinkUrl)
+      val doc: Document = generateView(WelshOnly)
+
+      doc.createTestsWithStandardPageElements(
+        pageTitle = pageTitle,
+        pageHeading = pageHeading,
+        showBackLink = false,
+        showIsThisPageNotWorkingProperlyLink = true,
+        hasError = false
+      )
+
+      "with a confirmation panel that" - {
+        "must have the correct title" - {
+          doc.getConfirmationPanel.getPanelTitle.createTestWithText(text = panelTitle)
+        }
+
+        "must have the correct body" - {
+          doc.getConfirmationPanel.getPanelBody.createTestWithText(text = panelBody)
+        }
+
+        "must have the reference number in bold" in {
+          val strongTags = doc.getConfirmationPanel.getPanelBody.select("strong")
+          strongTags.size() mustBe 1
+          strongTags.get(0).text() mustBe testReferenceNumber
+        }
+      }
+
+      doc.createTestsWithParagraphs(
+        pageParagraphs
+      )
+
+      doc.createTestsWithBulletPoints(
+        pageListItemsWelshOnly
+      )
+
+      doc.getMainContent
+        .select("li span")
+        .get(0)
+        .createTestWithText(pageListItemsWelshOnly(0))
+
+      doc.getMainContent
+        .select("li span")
+        .get(1)
+        .createTestWithText(pageListItemsWelshOnly(1))
+
+      doc.getMainContent
+        .select("li span a")
+        .get(0)
+        .createTestWithLink(
+          linkTestDescription = "download pdf link",
+          linkText = downloadPdfLinkWelshText,
+          destinationUrl = downloadPdfLinkUrl(isWelsh = true),
+          isExternalLink = false
+        )
+
+      doc.getMainContent
+        .select("li span a")
+        .get(1)
+        .createTestWithLink(
+          linkTestDescription = "print page",
+          linkText = printPageLinkText,
+          destinationUrl = "#",
+          isExternalLink = false
+        )
+
+      doc.createTestsForSubheadings(
+        pageSubheadings,
+        includingError = false,
+        tag = "h2"
+      )
+
+      doc
+        .getElementById(surveyLinkId)
+        .createTestWithLink(
+          linkTestDescription = "survey link",
+          linkText = surveyLinkPage,
+          destinationUrl = appConfig.surveyLink,
+          isExternalLink = true
+        )
+
+      doc.createTestForInsetText(pageInsetText)
+
+      doc.createTestsWithOrWithoutError(hasError = false)
+    }
+
+    "when PDFStatus is NoLanguagesAvailable" - {
+      AppConfig.setValue("hub-frontend.host", accountHomepageLinkUrl)
+      val doc: Document = generateView(NoLanguagesAvailable)
 
       doc.createTestsWithStandardPageElements(
         pageTitle = pageTitle,
@@ -209,25 +391,26 @@ object NotificationConfirmationViewSpec {
   val panelBody: String   = s"Your reference number $testReferenceNumber"
   val testDate            = "17 January 2025 at 14:15am (GMT)"
 
-  val downloadAPdfPageListItem =
+  val downloadAPdfPageListItemEnglishOnly =
     "download a PDF to save a copy of all the answers. You may not be able to do this after you leave this page"
+  val downloadPdfPageListItemWelshOnly =
+    "download a PDF (Welsh) to save a copy of all the answers. You may not be able to do this after you leave this page"
+  val downloadPdfPageListItemBothLanguages =
+    "download a PDF (English) and download a PDF (Welsh) to save a copy of all the answers. You may not be able to do this after you leave this page"
   val printThisPagePageListItem =
     "print this page to keep a paper copy of your confirmation"
 
-  val pageListItemsWhenLinkDisplayed: Seq[String] =
-    Seq(
-      downloadAPdfPageListItem,
-      printThisPagePageListItem
-    )
-
-  val pageListItemsWhenLinkNotDisplayed: Seq[String] =
-    Seq(
-      printThisPagePageListItem
-    )
+  val pageListItemsEnglishOnly: Seq[String]   = Seq(downloadAPdfPageListItemEnglishOnly, printThisPagePageListItem)
+  val pageListItemsWelshOnly: Seq[String]     = Seq(downloadPdfPageListItemWelshOnly, printThisPagePageListItem)
+  val pageListItemsBothLanguages: Seq[String] = Seq(downloadPdfPageListItemBothLanguages, printThisPagePageListItem)
+  val pageListItemsWhenLinkNotDisplayed: Seq[String] = Seq(printThisPagePageListItem)
 
   val downloadPdfLinkText        = "download a PDF"
-  val downloadPdfLinkUrl: String =
-    s"/senior-accounting-officer/submission/notification/download?notificationReference=$testReferenceNumber&isWelsh=false"
+  val downloadPdfLinkEnglishText = "download a PDF (English)"
+  val downloadPdfLinkWelshText   = "download a PDF (Welsh)"
+
+  def downloadPdfLinkUrl(isWelsh: Boolean): String =
+    s"/senior-accounting-officer/submission/notification/download?notificationReference=$testReferenceNumber&isWelsh=$isWelsh"
 
   val printPageLinkText = "print this page"
 

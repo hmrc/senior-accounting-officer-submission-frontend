@@ -57,13 +57,13 @@ class CombinedNotificationConfirmationController @Inject() (
             request.saoSubscriptionId,
             notificationReference,
             SubmissionDocumentType.Notification,
-            languageCode = request.lang.code
+            isWelsh = request.lang.code == "cy"
           )
-          .map { isPdfAvailable =>
+          .map { pdfStatus =>
             Ok(
               view(
                 notificationReference = notificationReference,
-                displayPdfLink = isPdfAvailable
+                pdfStatus = pdfStatus
               )
             )
           }

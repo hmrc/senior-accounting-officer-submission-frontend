@@ -23,6 +23,7 @@ import controllers.combined.submitNotification.routes as submitNotificationRoute
 import controllers.routes
 import models.FeatureToggle.CombinedJourney
 import models.JourneySection
+import models.pdf.PDFStatus.{EnglishAndWelsh, NoLanguagesAvailable}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.scalatest.BeforeAndAfterEach
@@ -64,7 +65,7 @@ class CombinedNotificationConfirmationControllerSpec
         when(
           mockPDFAccessService.checkPDFStatus(any(), any(), any(), any())(using any())
         )
-          .thenReturn(Future.successful(false))
+          .thenReturn(Future.successful(NoLanguagesAvailable))
 
         val application = applicationBuilder(userAnswers = Some(completedNotificationReviewAnswers))
           .overrides(bind[PDFAccessService].toInstance(mockPDFAccessService))
@@ -82,7 +83,7 @@ class CombinedNotificationConfirmationControllerSpec
           val view = application.injector.instanceOf[CombinedNotificationConfirmationView]
 
           status(result) mustEqual OK
-          contentAsString(result) mustEqual view(hardCodedNotRef, false)(using
+          contentAsString(result) mustEqual view(hardCodedNotRef, NoLanguagesAvailable)(using
             request,
             messages(application)
           ).toString
@@ -95,7 +96,7 @@ class CombinedNotificationConfirmationControllerSpec
         when(
           mockPDFAccessService.checkPDFStatus(any(), any(), any(), any())(using any())
         )
-          .thenReturn(Future.successful(true))
+          .thenReturn(Future.successful(EnglishAndWelsh))
 
         val application = applicationBuilder(userAnswers = Some(completedNotificationReviewAnswers))
           .overrides(bind[PDFAccessService].toInstance(mockPDFAccessService))
@@ -113,7 +114,7 @@ class CombinedNotificationConfirmationControllerSpec
           val view = application.injector.instanceOf[CombinedNotificationConfirmationView]
 
           status(result) mustEqual OK
-          contentAsString(result) mustEqual view(hardCodedNotRef, true)(using
+          contentAsString(result) mustEqual view(hardCodedNotRef, EnglishAndWelsh)(using
             request,
             messages(application)
           ).toString

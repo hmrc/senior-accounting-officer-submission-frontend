@@ -47,13 +47,13 @@ class CertificateConfirmationController @Inject() (
           request.saoSubscriptionId,
           certificateReference,
           SubmissionDocumentType.Certificate,
-          languageCode = "en"
+          isWelsh = false
         )
-        .map { isPdfAvailable =>
+        .map { pdfStatus =>
           Ok(
             view(
               certificateReference = certificateReference,
-              displayPdfLink = isPdfAvailable
+              pdfStatus = pdfStatus
             )
           )
         }

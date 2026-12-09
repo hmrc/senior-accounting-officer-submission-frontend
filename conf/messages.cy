@@ -168,7 +168,9 @@ notificationConfirmation.paragraph1 = Mae’ch hysbysiad wedi dod i law. Rydym w
 notificationConfirmation.paragraph2 = I gadw cofnod o’ch cyflwyniad, gallwch wneud y canlynol:
 notificationConfirmation.paragraph3 = Efallai y bydd rhywun o CThEF yn cysylltu â chi os bydd angen rhagor o wybodaeth gennych.
 notificationConfirmation.paragraph4WithLink = Gallwch gyflwyno tystysgrif neu hysbysiad arall o <a href="{0}" class="govuk-link" id="account-homepage-link">hafan eich cyfrif</a>.
-notificationConfirmation.list1.item1WithLink = <a href="{1}" class="govuk-link" id="download-pdf-link-cy">lawrlwytho PDF (Cymraeg)</a> neu <a href="{0}" class="govuk-link" id="download-pdf-link">download PDF (English)</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
+notificationConfirmation.list1.item1WithLink.englishOnly = <a href="{0}" class="govuk-link" id="download-pdf-link">download PDF (English)</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
+notificationConfirmation.list1.item1WithLink.welshOnly = <a href="{0}" class="govuk-link" id="download-pdf-link-cy">lawrlwytho PDF</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
+notificationConfirmation.list1.item1WithLink.bothLanguages = <a href="{1}" class="govuk-link" id="download-pdf-link-cy">lawrlwytho PDF (Cymraeg)</a> neu <a href="{0}" class="govuk-link" id="download-pdf-link">download PDF (English)</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
 notificationConfirmation.list1.item2WithLink = <a href="{0}" class="govuk-link" id="print-page-link">argraffu’r dudalen hon</a> i gadw copi papur o’ch cadarnhad
 notificationConfirmation.subheading = Beth sy’n digwydd nesaf
 notificationConfirmation.inset.text = Os byddwch chi’n sylweddoli’n nes ymlaen fod yr wybodaeth yn anghywir, cysylltwch â’ch Rheolwr Cydymffurfiad Cwsmeriaid (CCM) os oes gennych un, neu e-bostiwch wmbc.saomailbox@hmrc.gov.uk am gymorth.

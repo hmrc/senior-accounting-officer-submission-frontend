@@ -19,6 +19,7 @@ package services
 import base.SpecBase
 import connectors.PDFAccessConnector
 import models.SubmissionDocumentType
+import models.pdf.PDFStatus.*
 import org.apache.pekko.stream.Materializer
 import org.apache.pekko.stream.scaladsl.Source
 import org.apache.pekko.util.ByteString
@@ -113,23 +114,91 @@ class PDFAccessServiceSpec extends SpecBase {
   }
 
   "PDFAccessService.checkPDFStatus" - {
-    "must return true when the notification PDF exists" in {
+    "must return EnglishOnly when the notification English PDF exists and it's not requesting welsh" in {
       val application = configureApplication(
         notificationResponse = HttpResponse(OK),
         certificateResponse = HttpResponse(NOT_FOUND),
-        notificationStatusResponse = HttpResponse(OK)
+        notificationStatusResponseEnglish = HttpResponse(OK)
       )
 
       running(application) {
         val service = application.injector.instanceOf[PDFAccessService]
 
         service
-          .checkPDFStatus(subscriptionId, notificationReference, SubmissionDocumentType.Notification, "cy")
-          .futureValue mustBe true
+          .checkPDFStatus(subscriptionId, notificationReference, SubmissionDocumentType.Notification, isWelsh = false)
+          .futureValue mustBe EnglishOnly
       }
     }
 
-    "must return false when the certificate PDF is not found" in {
+    "must return EnglishAndWelsh when the English and Welsh notification PDF exists" in {
+      val application = configureApplication(
+        notificationResponse = HttpResponse(OK),
+        certificateResponse = HttpResponse(NOT_FOUND),
+        notificationStatusResponseEnglish = HttpResponse(OK),
+        notificationStatusResponseWelsh = HttpResponse(OK)
+      )
+
+      running(application) {
+        val service = application.injector.instanceOf[PDFAccessService]
+
+        service
+          .checkPDFStatus(subscriptionId, notificationReference, SubmissionDocumentType.Notification, isWelsh = true)
+          .futureValue mustBe EnglishAndWelsh
+      }
+    }
+
+    "must return EnglishOnly when the notification English PDF exists but the welsh PDF doesn't exist" in {
+      val application = configureApplication(
+        notificationResponse = HttpResponse(OK),
+        certificateResponse = HttpResponse(NOT_FOUND),
+        notificationStatusResponseEnglish = HttpResponse(OK),
+        notificationStatusResponseWelsh = HttpResponse(NOT_FOUND)
+      )
+
+      running(application) {
+        val service = application.injector.instanceOf[PDFAccessService]
+
+        service
+          .checkPDFStatus(subscriptionId, notificationReference, SubmissionDocumentType.Notification, isWelsh = true)
+          .futureValue mustBe EnglishOnly
+      }
+    }
+
+    "must return WelshOnly when the English notification PDF doesn't exist but the welsh PDF exists" in {
+      val application = configureApplication(
+        notificationResponse = HttpResponse(OK),
+        certificateResponse = HttpResponse(NOT_FOUND),
+        notificationStatusResponseEnglish = HttpResponse(NOT_FOUND),
+        notificationStatusResponseWelsh = HttpResponse(OK)
+      )
+
+      running(application) {
+        val service = application.injector.instanceOf[PDFAccessService]
+
+        service
+          .checkPDFStatus(subscriptionId, notificationReference, SubmissionDocumentType.Notification, isWelsh = true)
+          .futureValue mustBe WelshOnly
+      }
+    }
+
+    "must return NoLanguagesAvailable when neither notification PDF exists" in {
+      val application = configureApplication(
+        notificationResponse = HttpResponse(OK),
+        certificateResponse = HttpResponse(NOT_FOUND),
+        notificationStatusResponseEnglish = HttpResponse(NOT_FOUND),
+        notificationStatusResponseWelsh = HttpResponse(NOT_FOUND)
+      )
+
+      running(application) {
+        val service = application.injector.instanceOf[PDFAccessService]
+
+        service
+          .checkPDFStatus(subscriptionId, notificationReference, SubmissionDocumentType.Notification, isWelsh = true)
+          .futureValue mustBe NoLanguagesAvailable
+      }
+    }
+
+    "must return NoLanguagesAvailable when the certificate PDF is not found" in {
       val application = configureApplication(
         notificationResponse = HttpResponse(NOT_FOUND),
         certificateResponse = HttpResponse(NOT_FOUND),
@@ -140,8 +209,8 @@ class PDFAccessServiceSpec extends SpecBase {
         val service = application.injector.instanceOf[PDFAccessService]
 
         service
-          .checkPDFStatus(subscriptionId, certificateReference, SubmissionDocumentType.Certificate, "cy")
-          .futureValue mustBe false
+          .checkPDFStatus(subscriptionId, certificateReference, SubmissionDocumentType.Certificate, isWelsh = true)
+          .futureValue mustBe NoLanguagesAvailable
       }
     }
   }
@@ -149,8 +218,9 @@ class PDFAccessServiceSpec extends SpecBase {
   private def configureApplication(
       notificationResponse: HttpResponse,
       certificateResponse: HttpResponse,
-      notificationStatusResponse: HttpResponse = HttpResponse(OK),
-      certificateStatusResponse: HttpResponse = HttpResponse(OK)
+      notificationStatusResponseEnglish: HttpResponse = HttpResponse(OK),
+      certificateStatusResponse: HttpResponse = HttpResponse(OK),
+      notificationStatusResponseWelsh: HttpResponse = HttpResponse(OK)
   ): Application = {
     val connector = mock[PDFAccessConnector]
 
@@ -173,9 +243,17 @@ class PDFAccessServiceSpec extends SpecBase {
       connector.headNotificationPDFStatus(
         meq(subscriptionId),
         meq(notificationReference),
-        meq("cy")
+        meq(false)
       )(using any[HeaderCarrier]())
-    ).thenReturn(Future.successful(notificationStatusResponse))
+    ).thenReturn(Future.successful(notificationStatusResponseEnglish))
+
+    when(
+      connector.headNotificationPDFStatus(
+        meq(subscriptionId),
+        meq(notificationReference),
+        meq(true)
+      )(using any[HeaderCarrier]())
+    ).thenReturn(Future.successful(notificationStatusResponseWelsh))
 
     when(
       connector.headCertificatePDFStatus(
