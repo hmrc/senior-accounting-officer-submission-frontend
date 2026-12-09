@@ -291,7 +291,7 @@ uploadTemplateTableError.paragraph1WithLink = Cywirwch y gwallau yn eich templed
 uploadTemplateTableError.problems.heading = Problemau gyda’ch ffeil
 uploadTemplateTableError.problems.summary = Mae {0} o wallau yn eich ffeil. Mae gwybodaeth ar goll ar gyfer o leiaf un cwmni, neu nid yw yn y fformat cywir.
 uploadTemplateTableError.fileFormat.error.paragraph1WithLink = Nid y ffeil a uwchlwythwyd gennych yw templed cyflwyno hysbysiad a thystysgrif yr Uwch-swyddog Cyfrifyddu.<br/><a id="file-format-error-link" {0}>Lawrlwythwch dempled cyflwyno a darllenwch yr arweiniad ar sut i’w gwblhau (yn agor mewn tab newydd)</a>
-uploadTemplateTableError.empty.error.paragraph1WithLink = Your template does not contain any information.<br/><a id="empty-error-link" {0}>Download a submission template and read guidance on how to complete it (opens in new tab)</a>
+uploadTemplateTableError.empty.error.paragraph1WithLink = Your template does not contain any information.<br/><a id="empty-error-link" {0}>Lawrlwythwch dempled cyflwyno a darllenwch yr arweiniad ar sut i’w gwblhau (yn agor mewn tab newydd)</a>
 uploadTemplateTableError.fileFormat.error.paragraph2 = Unwaith y byddwch wedi cwblhau’r templed, uwchlwythwch ef eto.
 uploadTemplateTableError.errors.none = No parse errors
 uploadTemplateTableError.errors.line = Taenlen
