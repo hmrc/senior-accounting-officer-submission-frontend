@@ -632,7 +632,7 @@ pageNotFound.paragraph3WithLink = If the web address is correct or you selected 
 unexpectedError.title = Error: Sorry, there is a problem with the service
 unexpectedError.heading = Sorry, there is a problem with the service
 unexpectedError.paragraph1 = Try again later.
-unexpectedError.paragraph2WithLink = Contact your Customer Compliance Manager (CCM) if you have one, or email <a href="mailto:wmbc.saomailbox@hmrc.gov.uk" class="govuk-link">wmbc.saomailbox@hmrc.gov.uk</a> for support.
+unexpectedError.paragraph2WithLink = If the problem continues, you can contact support using the link below.
 
 survey.subheading = Before you go
 survey.paragraph1 = As a private beta user, you are using the first version of this service. Your feedback will help us improve it for future users.
