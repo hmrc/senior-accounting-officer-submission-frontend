@@ -96,9 +96,30 @@ class CombinedNavigator @Inject() () extends Navigator {
     case CertificateSaoFullNamePage =>
       _ => submitCertificateRoutes.CombinedCertificateSaoEmailController.onPageLoad(NormalMode)
     case CertificateSaoEmailPage =>
-      _ => submitCertificateRoutes.CombinedCertificateReviewQualifiedController.onPageLoad(page = 0)
+      userAnswers =>
+        userAnswers.get(UploadTemplateTablePage) match {
+          case Some(tableData) =>
+            val hasQualifiedCompanies   = tableData.rows.exists(_.toQualifiedCompany.isDefined)
+            val hasUnqualifiedCompanies = tableData.rows.exists(_.toUnqualifiedCompany.isDefined)
+
+            if hasQualifiedCompanies then
+              submitCertificateRoutes.CombinedCertificateReviewQualifiedController.onPageLoad(0)
+            else if hasUnqualifiedCompanies then
+              submitCertificateRoutes.CombinedCertificateReviewUnqualifiedController.onPageLoad(0)
+            else routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Combined))
+          case None => routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Combined))
+        }
     case CertificateReviewQualifiedPage =>
-      _ => submitCertificateRoutes.CombinedCertificateReviewUnqualifiedController.onPageLoad(page = 0)
+      userAnswers =>
+        userAnswers.get(UploadTemplateTablePage) match {
+          case Some(tableData) =>
+            val hasUnqualifiedCompanies = tableData.rows.exists(_.toUnqualifiedCompany.isDefined)
+
+            if hasUnqualifiedCompanies then
+              submitCertificateRoutes.CombinedCertificateReviewUnqualifiedController.onPageLoad(0)
+            else submitCertificateRoutes.CombinedCertificateAdditionalInformationController.onPageLoad(NormalMode)
+          case None => routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Certificate))
+        }
     case CertificateReviewUnqualifiedPage =>
       _ => submitCertificateRoutes.CombinedCertificateAdditionalInformationController.onPageLoad(NormalMode)
     case CertificateAdditionalInformationPage =>

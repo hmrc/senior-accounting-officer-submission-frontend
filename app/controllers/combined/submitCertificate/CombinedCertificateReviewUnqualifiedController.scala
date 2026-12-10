@@ -17,11 +17,12 @@
 package controllers.combined.submitCertificate
 
 import controllers.actions.*
+import controllers.combined.uploadTemplate.routes as uploadTemplateRoutes
 import controllers.routes
 import models.upload.*
 import models.{CompanyPagination, JourneySection, NormalMode}
 import navigation.CombinedNavigator
-import pages.certificate.{CertificateReviewUnqualifiedPage, CertificateSaoFullNamePage}
+import pages.certificate.{CertificateReviewQualifiedPage, CertificateReviewUnqualifiedPage, CertificateSaoFullNamePage}
 import pages.notification.UploadTemplateTablePage
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -78,9 +79,28 @@ class CombinedCertificateReviewUnqualifiedController @Inject() (
   def onSubmit(): Action[AnyContent] =
     (identify andThen getData andThen requireData andThen combinedJourneyCheck andThen requireSubmitCertificateStageUnlocked)
       .async { implicit request =>
-        for {
-          updatedAnswers <- Future.fromTry(request.userAnswers.set(CertificateReviewUnqualifiedPage, true))
-          _              <- sessionRepository.set(updatedAnswers)
-        } yield Redirect(navigator.nextPage(CertificateReviewUnqualifiedPage, NormalMode, request.userAnswers))
+        request.userAnswers
+          .get(UploadTemplateTablePage)
+          .fold(
+            Future
+              .successful(
+                Redirect(
+                  routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Certificate))
+                )
+              )
+          ) {
+            case tableData if tableData.hasErrors =>
+              Future.successful(Redirect(uploadTemplateRoutes.CombinedUploadFormController.onPageLoad()))
+            case tableData =>
+              val hasNoQualifiedCompanies = tableData.rows.forall(_.toQualifiedCompany.isEmpty)
+              for {
+                updatedAnswers <- Future.fromTry(request.userAnswers.set(CertificateReviewUnqualifiedPage, true))
+                finalAnswers   <-
+                  if hasNoQualifiedCompanies then
+                    Future.fromTry(updatedAnswers.set(CertificateReviewQualifiedPage, true))
+                  else Future.successful(updatedAnswers)
+                _ <- sessionRepository.set(finalAnswers)
+              } yield Redirect(navigator.nextPage(CertificateReviewUnqualifiedPage, NormalMode, finalAnswers))
+          }
       }
 }

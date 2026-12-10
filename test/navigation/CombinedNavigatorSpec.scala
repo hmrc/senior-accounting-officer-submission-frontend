@@ -25,7 +25,7 @@ import controllers.combined.uploadTemplate.routes as uploadTemplateRoutes
 import controllers.routes
 import models.*
 import models.certificate.CertificateWhoIsSubmitting
-import models.upload.UploadTemplateTableData
+import models.upload.*
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import pages.*
 import pages.certificate.*
@@ -34,7 +34,11 @@ import pages.notification.*
 import play.api.mvc.Call
 import services.csvparser.UploadTemplateCsvSchema.{Column, TemplateError}
 
+import scala.util.Random
+
 import java.time.LocalDate
+
+import CombinedNavigatorSpec.*
 
 class CombinedNavigatorSpec extends SpecBase with GuiceOneAppPerSuite {
 
@@ -161,20 +165,49 @@ class CombinedNavigatorSpec extends SpecBase with GuiceOneAppPerSuite {
         ) mustBe submitCertificateRoutes.CombinedCertificateSaoEmailController.onPageLoad(NormalMode)
       }
 
-      "must navigate from CertificateSaoEmailPage to ReviewQualified" in {
+      "must navigate from CertificateSaoEmailPage to ReviewQualified when there are qualified and unqualified companies" in {
         navigator.nextPage(
           CertificateSaoEmailPage,
           NormalMode,
           emptyUserAnswers
+            .add(UploadTemplateTablePage, testTemplateData(hasQualifiedCompany = true, hasUnqualifiedCompany = true))
         ) mustBe submitCertificateRoutes.CombinedCertificateReviewQualifiedController.onPageLoad(page = 0)
       }
 
-      "must navigate from CertificateReviewQualifiedPage to ReviewUnqualified" in {
+      "must navigate from CertificateSaoEmailPage to ReviewQualified when there is only qualified companies" in {
+        navigator.nextPage(
+          CertificateSaoEmailPage,
+          NormalMode,
+          emptyUserAnswers
+            .add(UploadTemplateTablePage, testTemplateData(hasQualifiedCompany = true, hasUnqualifiedCompany = false))
+        ) mustBe submitCertificateRoutes.CombinedCertificateReviewQualifiedController.onPageLoad(page = 0)
+      }
+
+      "must navigate from CertificateSaoEmailPage to CertificateReviewUnqualified when there is only unqualified companies" in {
+        navigator.nextPage(
+          CertificateSaoEmailPage,
+          NormalMode,
+          emptyUserAnswers
+            .add(UploadTemplateTablePage, testTemplateData(hasQualifiedCompany = false, hasUnqualifiedCompany = true))
+        ) mustBe submitCertificateRoutes.CombinedCertificateReviewUnqualifiedController.onPageLoad(page = 0)
+      }
+
+      "when on CertificateReviewQualified, must go to CertificateReviewUnqualified page when there is unqualified companies" in {
         navigator.nextPage(
           CertificateReviewQualifiedPage,
           NormalMode,
           emptyUserAnswers
-        ) mustBe submitCertificateRoutes.CombinedCertificateReviewUnqualifiedController.onPageLoad(page = 0)
+            .add(UploadTemplateTablePage, testTemplateData(hasQualifiedCompany = true, hasUnqualifiedCompany = true))
+        ) mustBe submitCertificateRoutes.CombinedCertificateReviewUnqualifiedController.onPageLoad(0)
+      }
+
+      "when on CertificateReviewQualified, must go to AdditionalInformation page when there are no unqualified companies" in {
+        navigator.nextPage(
+          CertificateReviewQualifiedPage,
+          NormalMode,
+          emptyUserAnswers
+            .add(UploadTemplateTablePage, testTemplateData(hasQualifiedCompany = true, hasUnqualifiedCompany = false))
+        ) mustBe submitCertificateRoutes.CombinedCertificateAdditionalInformationController.onPageLoad(NormalMode)
       }
 
       "must navigate from CertificateReviewUnqualifiedPage to AdditionalInformation" in {
@@ -592,5 +625,82 @@ class CombinedNavigatorSpec extends SpecBase with GuiceOneAppPerSuite {
         }
       }
     }
+  }
+}
+
+object CombinedNavigatorSpec {
+  def utr(seed: Int): String = f"${Random(seed).nextLong(10000000000L)}%09d"
+
+  def crn(seed: Int): String = f"${Random(seed).nextLong(100000000L)}%08d"
+
+  LocalDate.now()
+  private val testDate2 = LocalDate.now().minusDays(1)
+
+  def testTemplateData(hasQualifiedCompany: Boolean, hasUnqualifiedCompany: Boolean): UploadTemplateTableData = {
+
+    val qualifiedCompany = ParsedSubmissionRow(
+      notification = NotificationFields(
+        companyName = "example company name 2",
+        companyUtr = CompanyUtr(utr(2)),
+        companyCrn = None,
+        companyType = CompanyType.PLC,
+        companyStatus = CompanyStatus.Dormant,
+        financialYearEndDate = testDate2
+      ),
+      certificate = Some(
+        CertificateFields(
+          corporationTax = false,
+          valueAddedTax = true,
+          paye = false,
+          insurancePremiumTax = true,
+          stampDutyLandTax = false,
+          stampDutyReserveTax = true,
+          petroleumRevenueTax = false,
+          customsDuties = false,
+          exciseDuties = true,
+          bankLevy = false,
+          certificateType = Some(CertificateType.Qualified),
+          qualificationStatement = Some("example additional information 2")
+        )
+      )
+    )
+
+    val unqualifiedCompany = ParsedSubmissionRow(
+      notification = NotificationFields(
+        companyName = "example company name 3",
+        companyUtr = CompanyUtr(utr(3)),
+        companyCrn = Some(CompanyCrn(crn(3))),
+        companyType = CompanyType.LTD,
+        companyStatus = CompanyStatus.Dormant,
+        financialYearEndDate = LocalDate.now()
+      ),
+      certificate = Some(
+        CertificateFields(
+          corporationTax = false,
+          valueAddedTax = false,
+          paye = false,
+          insurancePremiumTax = false,
+          stampDutyLandTax = false,
+          stampDutyReserveTax = false,
+          petroleumRevenueTax = false,
+          customsDuties = false,
+          exciseDuties = false,
+          bankLevy = false,
+          certificateType = Some(CertificateType.Unqualified),
+          qualificationStatement = None
+        )
+      )
+    )
+
+    val companyRows =
+      Seq(
+        Option.when(hasQualifiedCompany)(qualifiedCompany),
+        Option.when(hasUnqualifiedCompany)(unqualifiedCompany)
+      ).flatten
+
+    UploadTemplateTableData(
+      rows = companyRows,
+      errors = Seq.empty
+    )
   }
 }

@@ -21,14 +21,16 @@ import controllers.certificate.CertificateUploadSuccessControllerSpec.*
 import controllers.certificate.routes as certificateRoutes
 import controllers.routes
 import models.*
-import models.upload.{ParsedSubmissionRow, TemplateParseError}
+import models.upload.*
 import models.upscan.UploadJourney
+import navigation.{CertificateNavigator, FakeCertificateNavigator}
 import org.mockito.ArgumentMatchers.{eq as meq, *}
 import org.mockito.Mockito.*
 import org.scalatest.BeforeAndAfterEach
 import org.scalatestplus.mockito.MockitoSugar.mock
 import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
+import play.api.mvc.Call
 import play.api.test.FakeRequest
 import play.api.test.Helpers.{status, *}
 import repositories.SessionRepository
@@ -44,6 +46,8 @@ import scala.util.Random
 class CertificateUploadSuccessControllerSpec extends SpecBase with BeforeAndAfterEach {
   val mockUpscanService: UpscanService         = mock[UpscanService]
   val mockSessionRepository: SessionRepository = mock[SessionRepository]
+
+  def onwardRoute: Call = Call("GET", "/foo")
 
   override def beforeEach(): Unit = {
     reset(mockUpscanService)
@@ -246,8 +250,12 @@ class CertificateUploadSuccessControllerSpec extends SpecBase with BeforeAndAfte
     }
 
     "when UpscanService returns State.ValidationFailed" - {
-      "must redirect to upload table error page" in {
-        val application = applicationBuilder(userAnswers = Some(completedSaoDetailsAnswers)).build()
+      "must redirect to next page" in {
+        val application = applicationBuilder(userAnswers = Some(completedSaoDetailsAnswers))
+          .overrides(
+            bind[CertificateNavigator].toInstance(new FakeCertificateNavigator(onwardRoute))
+          )
+          .build()
 
         when(
           mockUpscanService.fileUploadState(
@@ -279,9 +287,7 @@ class CertificateUploadSuccessControllerSpec extends SpecBase with BeforeAndAfte
           val result = route(application, request).value
 
           status(result) mustEqual SEE_OTHER
-          redirectLocation(result).value mustBe certificateRoutes.CertificateReviewQualifiedController
-            .onPageLoad(0)
-            .url
+          redirectLocation(result).value mustEqual onwardRoute.url
 
           verify(mockUpscanService, times(1)).fileUploadState(
             meq(UploadJourney.Certificate),
@@ -294,8 +300,12 @@ class CertificateUploadSuccessControllerSpec extends SpecBase with BeforeAndAfte
     }
 
     "when UpscanService returns State.Result" - {
-      "must redirect to upload table page" in {
-        val application = applicationBuilder(userAnswers = Some(completedSaoDetailsAnswers)).build()
+      "must redirect to next page" in {
+        val application = applicationBuilder(userAnswers = Some(completedSaoDetailsAnswers))
+          .overrides(
+            bind[CertificateNavigator].toInstance(new FakeCertificateNavigator(onwardRoute))
+          )
+          .build()
 
         when(
           mockUpscanService.fileUploadState(meq(UploadJourney.Certificate), any[UserAnswers], any[Option[String]])(using
@@ -317,9 +327,7 @@ class CertificateUploadSuccessControllerSpec extends SpecBase with BeforeAndAfte
           application.injector.instanceOf[CertificateUploadSuccessView]
 
           status(result) mustEqual SEE_OTHER
-          redirectLocation(result).get mustBe certificateRoutes.CertificateReviewQualifiedController
-            .onPageLoad(0)
-            .url
+          redirectLocation(result).value mustEqual onwardRoute.url
 
           verify(mockUpscanService, times(1)).fileUploadState(
             meq(UploadJourney.Certificate),

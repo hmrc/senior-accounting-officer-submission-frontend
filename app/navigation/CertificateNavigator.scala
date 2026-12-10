@@ -17,6 +17,7 @@
 package navigation
 
 import controllers.certificate.routes as certificateRoutes
+import controllers.routes
 import models.*
 import models.certificate.CertificateWhoIsSubmitting.*
 import pages.*
@@ -40,10 +41,32 @@ class CertificateNavigator @Inject() () extends Navigator {
   override protected val normalRoutes: Page => UserAnswers => Call = {
     case CertificateSaoFullNamePage =>
       _ => certificateRoutes.CertificateSaoEmailController.onPageLoad(NormalMode)
+    case CertificateUploadTemplateTablePage =>
+      userAnswers =>
+        userAnswers.get(CertificateUploadTemplateTablePage) match {
+          case Some(tableData) if tableData.hasErrors =>
+            certificateRoutes.CertificateReviewQualifiedController.onPageLoad(0)
+          case Some(tableData) =>
+            val hasQualifiedCompanies   = tableData.rows.exists(_.toQualifiedCompany.isDefined)
+            val hasUnqualifiedCompanies = tableData.rows.exists(_.toUnqualifiedCompany.isDefined)
+
+            if hasQualifiedCompanies then certificateRoutes.CertificateReviewQualifiedController.onPageLoad(0)
+            else if hasUnqualifiedCompanies then certificateRoutes.CertificateReviewUnqualifiedController.onPageLoad(0)
+            else routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Certificate))
+          case None => routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Certificate))
+        }
     case CertificateSaoEmailPage | CertificateReviewUnqualifiedPage =>
       _ => certificateRoutes.CertificateTaskListController.onPageLoad
     case CertificateReviewQualifiedPage =>
-      _ => certificateRoutes.CertificateReviewUnqualifiedController.onPageLoad(0)
+      userAnswers =>
+        userAnswers.get(CertificateUploadTemplateTablePage) match {
+          case Some(tableData) =>
+            val hasUnqualifiedCompanies = tableData.rows.exists(_.toUnqualifiedCompany.isDefined)
+
+            if hasUnqualifiedCompanies then certificateRoutes.CertificateReviewUnqualifiedController.onPageLoad(0)
+            else certificateRoutes.CertificateTaskListController.onPageLoad
+          case None => routes.JourneyRecoveryController.onPageLoad(section = Some(JourneySection.Certificate))
+        }
     case CertificateAdditionalInformationPage =>
       _ => certificateRoutes.CertificateWhoIsSubmittingController.onPageLoad(NormalMode)
     case CertificateWhoIsSubmittingPage(_) =>

@@ -17,12 +17,12 @@
 package controllers.combined.submitCertificate
 
 import controllers.actions.*
-import controllers.certificate.routes as certificateRoutes
+import controllers.combined.uploadTemplate.routes as uploadTemplateRoutes
 import controllers.routes
 import models.upload.*
 import models.{CompanyPagination, JourneySection, NormalMode}
 import navigation.CombinedNavigator
-import pages.certificate.{CertificateReviewQualifiedPage, CertificateSaoFullNamePage}
+import pages.certificate.{CertificateReviewQualifiedPage, CertificateReviewUnqualifiedPage, CertificateSaoFullNamePage}
 import pages.notification.UploadTemplateTablePage
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -104,12 +104,18 @@ class CombinedCertificateReviewQualifiedController @Inject() (
               )
           ) {
             case tableData if tableData.hasErrors =>
-              Future.successful(Redirect(certificateRoutes.CertificateUploadFormController.onPageLoad()))
-            case _ =>
+              Future.successful(Redirect(uploadTemplateRoutes.CombinedUploadFormController.onPageLoad()))
+            case tableData =>
+              val hasNoUnqualifiedCompanies = tableData.rows.forall(_.toUnqualifiedCompany.isEmpty)
+
               for {
                 updatedAnswers <- Future.fromTry(request.userAnswers.set(CertificateReviewQualifiedPage, true))
-                _              <- sessionRepository.set(updatedAnswers)
-              } yield Redirect(navigator.nextPage(CertificateReviewQualifiedPage, NormalMode, updatedAnswers))
+                finalAnswers   <-
+                  if hasNoUnqualifiedCompanies then
+                    Future.fromTry(updatedAnswers.set(CertificateReviewUnqualifiedPage, true))
+                  else Future.successful(updatedAnswers)
+                _ <- sessionRepository.set(finalAnswers)
+              } yield Redirect(navigator.nextPage(CertificateReviewQualifiedPage, NormalMode, finalAnswers))
           }
       }
 }
