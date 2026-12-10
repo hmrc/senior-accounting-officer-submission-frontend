@@ -570,7 +570,7 @@ certificateDeclarationStandIn.paragraph3 = Os byddwch yn rhoi gwybodaeth anghywi
 certificateDeclarationStandIn.subheading = Rwy’n cadarnhau bod gen i’r awdurdod i gyflwyno’r dystysgrif hon.
 certificateDeclarationStandIn.input1Label = Nodwch eich enw llawn
 certificateDeclarationStandIn.input2Label = Nodwch enw llawn yr SAO a wnaeth eich awdurdodi
-certificateDeclarationStandIn.confirmButtonText = Confirm
+certificateDeclarationStandIn.confirmButtonText = Cadarnhau
 
 certificateDeclarationStandIn.standInName = StandInName
 certificateDeclarationStandIn.saoName = SaoName
