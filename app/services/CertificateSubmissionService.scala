@@ -43,40 +43,6 @@ class CertificateSubmissionService @Inject() (
 
   import CertificateSubmissionService.*
 
-  def submit(
-      userId: String,
-      userAnswers: UserAnswers,
-      token: String,
-      isCombinedJourney: Boolean
-  )(using HeaderCarrier): Future[CertificateSubmissionResult] =
-    buildRequest(userAnswers, None, isCombinedJourney) match {
-      case Left(error) =>
-        logger.warn(s"Certificate submission could not be built: $error")
-        Future.successful(CertificateSubmissionResult.MissingData)
-      case Right(request) =>
-        sessionRepository.claimCertificateSubmissionToken(userId, token).flatMap {
-          case false =>
-            logger.warn("Certificate submission token was missing or already used")
-            Future.successful(CertificateSubmissionResult.Duplicate)
-          case true =>
-            connector
-              .submit(request)
-              .flatMap { response =>
-                sessionRepository
-                  .set(userAnswers.copy(data = Json.obj()))
-                  .recover { case e =>
-                    logger.warn(s"Certificate ${response.certificateRef} submitted but wiping journey data failed", e)
-                    true
-                  }
-                  .map(_ => CertificateSubmissionResult.Submitted(response.certificateRef))
-              }
-              .recover { case e =>
-                logger.error("Certificate submission failed", e)
-                CertificateSubmissionResult.Failed
-              }
-        }
-    }
-
   def submitWithFaultTolerance(
       userId: String,
       userAnswers: UserAnswers,

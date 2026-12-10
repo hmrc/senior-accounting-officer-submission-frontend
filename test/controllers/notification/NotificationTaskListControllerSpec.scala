@@ -22,7 +22,6 @@ import controllers.notification.NotificationCheckYourAnswersControllerSpec.*
 import controllers.notification.routes as notificationRoutes
 import controllers.routes
 import models.*
-import models.FeatureToggle.FaultTolerance
 import models.notification.NotificationStage
 import models.notification.NotificationSubmissionError
 import org.mockito.ArgumentMatchers.any
@@ -44,16 +43,6 @@ import scala.concurrent.Future
 import java.time.LocalDate
 
 class NotificationTaskListControllerSpec extends SpecBase with FeatureToggleSupport with BeforeAndAfterEach {
-
-  override def beforeEach(): Unit = {
-    super.beforeEach()
-    disable(FaultTolerance)
-  }
-
-  override def afterEach(): Unit = {
-    super.afterEach()
-    disable(FaultTolerance)
-  }
 
   "NotificationTaskList Controller" - {
 
@@ -197,39 +186,8 @@ class NotificationTaskListControllerSpec extends SpecBase with FeatureToggleSupp
       }
     }
     "onSubmit" - {
-      "when submission successful, must redirect to the notification confirmation page with the notification reference - fault tolerance disabled" in {
-        disable(FaultTolerance)
 
-        val mockNotificationSubmitService = mock[NotificationSubmitService]
-
-        when(mockNotificationSubmitService.submit(any(), any())(using any[HeaderCarrier]()))
-          .thenReturn(Future.successful(Right(exampleNotificationReference)))
-
-        val application =
-          applicationBuilder(userAnswers = Some(completedNotificationReviewAnswers))
-            .overrides(
-              bind[NotificationSubmitService].toInstance(mockNotificationSubmitService)
-            )
-            .build()
-
-        running(application) {
-          val request =
-            FakeRequest(
-              POST,
-              notificationRoutes.NotificationTaskListController.onCompleteSubmit().url
-            )
-
-          val result = route(application, request).value
-
-          status(result) mustEqual SEE_OTHER
-          redirectLocation(result).value mustEqual notificationRoutes.NotificationConfirmationController
-            .onPageLoad(exampleNotificationReference)
-            .url
-        }
-      }
-
-      "when submission successful, must redirect to the notification confirmation page with the notification reference - fault tolerance enabled" in {
-        enable(FaultTolerance)
+      "when submission successful, must redirect to the notification confirmation page with the notification reference" in {
 
         val mockNotificationSubmitService = mock[NotificationSubmitService]
 
@@ -281,42 +239,7 @@ class NotificationTaskListControllerSpec extends SpecBase with FeatureToggleSupp
         }
       }
 
-      "when submission unsuccessful, must throw an InternalServerException with an error message - fault tolerance disabled" in {
-        disable(FaultTolerance)
-
-        val mockNotificationSubmitService = mock[NotificationSubmitService]
-
-        when(mockNotificationSubmitService.submit(any(), any())(using any[HeaderCarrier]()))
-          .thenReturn(
-            Future.successful(
-              Left(NotificationSubmissionError.HttpError(HttpResponse(INTERNAL_SERVER_ERROR)))
-            )
-          )
-
-        val application =
-          applicationBuilder(userAnswers = Some(completedNotificationReviewAnswers))
-            .overrides(
-              bind[NotificationSubmitService].toInstance(mockNotificationSubmitService)
-            )
-            .build()
-
-        running(application) {
-          val request =
-            FakeRequest(
-              POST,
-              notificationRoutes.NotificationTaskListController.onCompleteSubmit().url
-            )
-
-          val exception = intercept[InternalServerException] {
-            val result = route(application, request).value
-            status(result)
-          }
-          exception.message mustEqual expectedHttpFailureMessage
-        }
-      }
-
-      "when submission unsuccessful, must throw an InternalServerException with an error message - fault tolerance enabled" in {
-        enable(FaultTolerance)
+      "when submission unsuccessful, must throw an InternalServerException with an error message" in {
 
         val mockNotificationSubmitService = mock[NotificationSubmitService]
 

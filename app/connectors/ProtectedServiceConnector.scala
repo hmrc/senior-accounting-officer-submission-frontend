@@ -35,14 +35,6 @@ import javax.inject.Inject
 class ProtectedServiceConnector @Inject() (appConfig: AppConfig, httpClient: HttpClientV2)(using
     ec: ExecutionContext
 ) {
-  def postNotification(request: NotificationRequest)(using hc: HeaderCarrier): Future[HttpResponse] = {
-    httpClient
-      .post(url"${appConfig.protectedServiceUrl}/senior-accounting-officer/notification")
-      .withBody(Json.toJson(request))
-      .setHeader("correlationId" -> UUID.randomUUID().toString)
-      .execute[HttpResponse]
-  }
-
   def postNotificationWithFaultTolerance(
       request: NotificationRequest
   )(using hc: HeaderCarrier): Future[HttpResponse] = {

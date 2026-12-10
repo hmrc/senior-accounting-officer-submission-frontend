@@ -39,8 +39,7 @@ class NotificationTaskListController @Inject() (
     val controllerComponents: MessagesControllerComponents,
     view: NotificationTaskListView,
     notificationSubmitService: NotificationSubmitService,
-    requireSubmitNotificationUnlocked: RequireSubmitNotificationUnlockedAction,
-    appConfig: AppConfig
+    requireSubmitNotificationUnlocked: RequireSubmitNotificationUnlockedAction
 )(using ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -55,25 +54,13 @@ class NotificationTaskListController @Inject() (
 
   def onCompleteSubmit: Action[AnyContent] =
     (identify andThen getData andThen requireData andThen requireSubmitNotificationUnlocked).async { implicit request =>
-      if appConfig.faultToleranceEnabled then {
-        notificationSubmitService
-          .submitWithFaultTolerance(request.userAnswers)
-          .map {
-            _.fold(
-              error => throw new InternalServerException(error.message),
-              idempotencyKey => Redirect(notificationRoutes.NotificationSubmittingController.onPageLoad(idempotencyKey))
-            )
-          }
-      } else {
-        notificationSubmitService
-          .submit(request.userAnswers, wipeNotificationData = true)
-          .map {
-            _.fold(
-              error => throw new InternalServerException(error.message),
-              notificationReference =>
-                Redirect(notificationRoutes.NotificationConfirmationController.onPageLoad(notificationReference))
-            )
-          }
-      }
+      notificationSubmitService
+        .submitWithFaultTolerance(request.userAnswers)
+        .map {
+          _.fold(
+            error => throw new InternalServerException(error.message),
+            idempotencyKey => Redirect(notificationRoutes.NotificationSubmittingController.onPageLoad(idempotencyKey))
+          )
+        }
     }
 }
