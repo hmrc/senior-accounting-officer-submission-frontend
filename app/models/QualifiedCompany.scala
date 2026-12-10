@@ -57,4 +57,10 @@ extension (qualifiedCompany: QualifiedCompany) {
       messages(messageKey)
     }.mkString(", ")
   }
+
+  def displayStatus(using messages: Messages) : String = {
+    qualifiedCompany.companyType match {
+      case "PLC":
+    }
+  }
 }
