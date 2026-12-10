@@ -57,4 +57,22 @@ extension (qualifiedCompany: QualifiedCompany) {
       messages(messageKey)
     }.mkString(", ")
   }
+
+  def displayQualifiedType(using messages: Messages): String = {
+    qualifiedCompany.companyType match {
+      case "PLC" => messages("certificateReviewQualified.type.PLC")
+      case "LTD" => messages("certificateReviewQualified.type.LTD")
+      case _     => qualifiedCompany.companyType
+    }
+  }
+
+  def displayQualifiedStatus(using messages: Messages): String = {
+    qualifiedCompany.status match {
+      case "Active"         => messages("certificateReviewQualified.status.Active")
+      case "Administration" => messages("certificateReviewQualified.status.Administration")
+      case "Dormant"        => messages("certificateReviewQualified.status.Dormant")
+      case "Liquidation"    => messages("certificateReviewQualified.status.Liquidation")
+      case _                => qualifiedCompany.status
+    }
+  }
 }

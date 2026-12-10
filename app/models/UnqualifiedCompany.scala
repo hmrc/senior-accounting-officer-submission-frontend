@@ -17,6 +17,9 @@
 package models
 
 import models.upload.*
+import models.upload.CompanyStatus.*
+import models.upload.CompanyType.{LTD, PLC}
+import play.api.i18n.Messages
 
 import java.time.LocalDate
 
@@ -28,3 +31,24 @@ final case class UnqualifiedCompany(
     companyStatus: CompanyStatus,
     financialYearEndDate: LocalDate
 )
+
+extension (unqualifiedCompany: UnqualifiedCompany) {
+
+  def displayUnqualifiedType(using messages: Messages): String = {
+    unqualifiedCompany.companyType match {
+      case PLC => messages("certificateReviewQualified.type.PLC")
+      case LTD => messages("certificateReviewQualified.type.LTD")
+      case _   => unqualifiedCompany.companyType.toString
+    }
+  }
+
+  def displayUnqualifiedStatus(using messages: Messages): String = {
+    unqualifiedCompany.companyStatus match {
+      case Active         => messages("certificateReviewQualified.status.Active")
+      case Administration => messages("certificateReviewQualified.status.Administration")
+      case Dormant        => messages("certificateReviewQualified.status.Dormant")
+      case Liquidation    => messages("certificateReviewQualified.status.Liquidation")
+      case _              => unqualifiedCompany.companyStatus.toString
+    }
+  }
+}
