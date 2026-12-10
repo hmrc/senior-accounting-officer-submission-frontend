@@ -381,7 +381,7 @@ object CertificateNavigatorSpec {
 
   val errorTemplateData: UploadTemplateTableData = UploadTemplateTableData(
     rows = Seq.empty,
-    errors = Seq(TemplateParseError(9, Some(Column.Utr), TemplateError.UtrError))
+    errors = Seq(TemplateParseError(line = 9, column = Some(Column.Utr), error = TemplateError.UtrError))
   )
 
   def testTemplateData(hasQualifiedCompany: Boolean, hasUnqualifiedCompany: Boolean): UploadTemplateTableData = {
