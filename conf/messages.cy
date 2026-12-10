@@ -157,8 +157,8 @@ notificationCheckYourAnswers.card.title = Financial year end {0}
 
 
 
-notificationSubmitting.title = Cyflwyno’ch cais
-notificationSubmitting.heading = Cyflwyno’ch cais
+notificationSubmitting.title = Cyflwyno’ch hysbysiad
+notificationSubmitting.heading = Cyflwyno’ch hysbysiad
 notificationSubmitting.paragraph1 = Gall hyn gymryd rhai munudau – peidiwch a chau nac adnewyddu’r dudalen.
 
 notificationConfirmation.title = Hysbysiad wedi’i gyflwyno
