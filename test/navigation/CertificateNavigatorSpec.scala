@@ -24,6 +24,7 @@ import models.upload.*
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import pages.*
 import pages.certificate.*
+import services.csvparser.UploadTemplateCsvSchema.{Column, TemplateError}
 
 import scala.util.Random
 
@@ -94,6 +95,18 @@ class CertificateNavigatorSpec extends SpecBase with GuiceOneAppPerSuite {
             .add(
               CertificateUploadTemplateTablePage,
               testTemplateData(hasQualifiedCompany = true, hasUnqualifiedCompany = true)
+            )
+        ) mustBe certificateRoutes.CertificateReviewQualifiedController.onPageLoad(0)
+      }
+
+      "when on CertificateUploadTemplateTable, must go to CertificateReviewQualified page when the table has errors" in {
+        navigator.nextPage(
+          CertificateUploadTemplateTablePage,
+          NormalMode,
+          emptyUserAnswers
+            .add(
+              CertificateUploadTemplateTablePage,
+              errorTemplateData
             )
         ) mustBe certificateRoutes.CertificateReviewQualifiedController.onPageLoad(0)
       }
@@ -365,6 +378,11 @@ object CertificateNavigatorSpec {
 
   LocalDate.now()
   private val testDate2 = LocalDate.now().minusDays(1)
+
+  val errorTemplateData: UploadTemplateTableData = UploadTemplateTableData(
+    rows = Seq.empty,
+    errors = Seq(TemplateParseError(9, Some(Column.Utr), TemplateError.UtrError))
+  )
 
   def testTemplateData(hasQualifiedCompany: Boolean, hasUnqualifiedCompany: Boolean): UploadTemplateTableData = {
 

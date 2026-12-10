@@ -44,6 +44,8 @@ class CertificateNavigator @Inject() () extends Navigator {
     case CertificateUploadTemplateTablePage =>
       userAnswers =>
         userAnswers.get(CertificateUploadTemplateTablePage) match {
+          case Some(tableData) if tableData.hasErrors =>
+            certificateRoutes.CertificateReviewQualifiedController.onPageLoad(0)
           case Some(tableData) =>
             val hasQualifiedCompanies   = tableData.rows.exists(_.toQualifiedCompany.isDefined)
             val hasUnqualifiedCompanies = tableData.rows.exists(_.toUnqualifiedCompany.isDefined)
