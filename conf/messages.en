@@ -460,6 +460,12 @@ certificateReviewUnqualified.rows.crn = CRN
 certificateReviewUnqualified.rows.type = Type
 certificateReviewUnqualified.rows.status = Status
 certificateReviewUnqualified.rows.financialYearEndDate = Financial year end
+certificateReviewUnqualified.type.PLC = PLC
+certificateReviewUnqualified.type.LTD = LTD
+certificateReviewUnqualified.status.Active = Active
+certificateReviewUnqualified.status.Administration = Administration
+certificateReviewUnqualified.status.Dormant = Dormant
+certificateReviewUnqualified.status.Liquidation = Liquidation
 
 certificateAdditionalInformation.title = Additional information about your certificate
 certificateAdditionalInformation.caption = Submit a certificate
