@@ -287,7 +287,7 @@ uploadTemplateTable.table.emptyField = Heb ddarparu
 uploadTemplateTableError.title = Mae problem gyda’ch ffeil templed cyflwyno
 uploadTemplateTableError.caption = Cyflwynwch hysbysiad
 uploadTemplateTableError.heading = Mae problem gyda’ch ffeil templed cyflwyno
-uploadTemplateTableError.paragraph1WithLink = Adolygwch a chywirwch y gwallau yn eich templed cyn i chi uwchlwytho ffeil arall. Dim ond y 50 rhes gyntaf lle mae gwall rydym yn eu arddangos. <a id="correct-errors-link" {0}>Darllenwch y canllawiau ar sut i gwblhau'r templed cyflwyno (yn agor mewn tab newydd)</a>
+uploadTemplateTableError.paragraph1WithLink = Adolygwch a chywirwch y gwallau yn eich templed cyn i chi uwchlwytho ffeil arall. Dim ond y 50 rhes gyntaf lle mae gwall rydym yn eu arddangos. <a id="correct-errors-link" {0}>Darllenwch y canllawiau ar sut i gwblhau’r templed cyflwyno (yn agor mewn tab newydd)</a>
 uploadTemplateTableError.problems.heading = Problemau gyda’ch ffeil
 uploadTemplateTableError.problems.summary = Mae {0} o wallau yn eich ffeil. Mae gwybodaeth ar goll ar gyfer o leiaf un cwmni, neu nid yw yn y fformat cywir.
 uploadTemplateTableError.fileFormat.error.paragraph1WithLink = Nid y ffeil a uwchlwythwyd gennych yw templed cyflwyno hysbysiad a thystysgrif yr Uwch-swyddog Cyfrifyddu.<br/><a id="file-format-error-link" {0}>Lawrlwythwch dempled cyflwyno a darllenwch yr arweiniad ar sut i’w gwblhau (yn agor mewn tab newydd)</a>
@@ -302,7 +302,7 @@ uploadTemplateTableError.emptyField = Not provided
 uploadTemplateCsvParser.error.templateFile = The selected file must use the template
 uploadTemplateCsvParser.error.tooManyRows = The selected file must have {0} rows or less. Remove the extra rows and try again.
 uploadTemplateCsvParser.error.companyName = Nodwch enw cwmni. Mae’n rhaid iddo fod yn 160 o gymeriadau neu lai.
-uploadTemplateCsvParser.error.companyCrn = Rhowch CRN sy'n 8 nod o hyd. Gall y rhain fod yn 8 digid, neu'n 2 lythyren wedi'u dilyn gan 6 digid.
+uploadTemplateCsvParser.error.companyCrn = Rhowch CRN sy’n 8 nod o hyd. Gall y rhain fod yn 8 digid, neu’n 2 lythyren wedi’u dilyn gan 6 digid.
 uploadTemplateCsvParser.error.companyUtr = Nodwch UTR cwmni. Mae’n rhaid iddo fod yn 10 digid o hyd
 uploadTemplateCsvParser.error.companyType = Dewiswch y math o gwmni, er enghraifft PLC neu CYF
 uploadTemplateCsvParser.error.companyStatus = Dewiswch neu nodwch statws y cwmni, er enghraifft Gweithredol, Yn nwylo’r gweinyddwyr, Segur, Wedi’i ddatod
