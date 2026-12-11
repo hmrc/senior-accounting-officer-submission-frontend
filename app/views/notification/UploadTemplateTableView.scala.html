@@ -67,8 +67,8 @@
                         <td class="govuk-table__cell">@row.notification.companyName</td>
                         <td class="govuk-table__cell">@asDisplayCrn(row.notification.companyCrn)</td>
                         <td class="govuk-table__cell">@row.notification.companyUtr.value</td>
-                        <td class="govuk-table__cell">@row.notification.companyType</td>
-                        <td class="govuk-table__cell">@row.notification.companyStatus</td>
+                        <td class="govuk-table__cell">@row.notification.displayCompanyType</td>
+                        <td class="govuk-table__cell">@row.notification.displayCompanyStatus</td>
                         <td class="govuk-table__cell">@row.notification.financialYearEndDate.format(dateTimeFormat()(using messages.lang))</td>
                     </tr>
                 }

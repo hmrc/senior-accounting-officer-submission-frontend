@@ -18,6 +18,9 @@ package models.upload
 
 import models.QualifiedCompany
 import models.UnqualifiedCompany
+import models.upload.CompanyStatus.*
+import models.upload.CompanyType.{LTD, PLC}
+import play.api.i18n.Messages
 import play.api.libs.json.*
 
 import scala.util.Try
@@ -108,6 +111,25 @@ object NotificationFields {
   )
 
   given OFormat[NotificationFields] = Json.format[NotificationFields]
+
+  extension (notificationFields: NotificationFields) {
+
+    def displayCompanyType(using messages: Messages): String = {
+      notificationFields.companyType match {
+        case PLC => messages("uploadTemplateTable.type.PLC")
+        case LTD => messages("uploadTemplateTable.type.LTD")
+      }
+    }
+
+    def displayCompanyStatus(using messages: Messages): String = {
+      notificationFields.companyStatus match {
+        case Active         => messages("uploadTemplateTable.status.Active")
+        case Administration => messages("uploadTemplateTable.status.Administration")
+        case Dormant        => messages("uploadTemplateTable.status.Dormant")
+        case Liquidation    => messages("uploadTemplateTable.status.Liquidation")
+      }
+    }
+  }
 }
 
 final case class CompanyUtr(value: String)
