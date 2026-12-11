@@ -285,6 +285,12 @@ uploadTemplateTable.table.companyType = Type
 uploadTemplateTable.table.companyStatus = Status
 uploadTemplateTable.table.financialYearEndDate = Financial year end
 uploadTemplateTable.table.emptyField = Not provided
+uploadTemplateTable.type.PLC = PLC
+uploadTemplateTable.type.LTD = LTD
+uploadTemplateTable.status.Active = Active
+uploadTemplateTable.status.Administration = Administration
+uploadTemplateTable.status.Dormant = Dormant
+uploadTemplateTable.status.Liquidation = Liquidation
 
 uploadTemplateTableError.title = There is a problem with your submission template file
 uploadTemplateTableError.caption = Submit a notification

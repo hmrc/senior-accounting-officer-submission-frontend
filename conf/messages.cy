@@ -282,6 +282,12 @@ uploadTemplateTable.table.companyType = Math
 uploadTemplateTable.table.companyStatus = Statws
 uploadTemplateTable.table.financialYearEndDate = Diwedd y flwyddyn ariannol
 uploadTemplateTable.table.emptyField = Heb ddarparu
+uploadTemplateTable.type.PLC = Cwmni Cyfyngedig Cyhoeddus (PLC)
+uploadTemplateTable.type.LTD = CYF (LTD)
+uploadTemplateTable.status.Active = Gweithredol
+uploadTemplateTable.status.Administration = Yn nwylo’r gweinyddwyr
+uploadTemplateTable.status.Dormant = Segur
+uploadTemplateTable.status.Liquidation = Wedi’i ddatod
 
 
 uploadTemplateTableError.title = Mae problem gyda’ch ffeil templed cyflwyno

@@ -20,6 +20,8 @@ import base.ViewSpecBase
 import base.ViewSpecBase.excludeHelpLinkAndErrorMessageParagraphsSelector
 import controllers.combined.submitCertificate.routes as submitCertificateRoutes
 import controllers.combined.uploadTemplate.routes as uploadTemplateRoutes
+import models.upload.CompanyStatus.Active
+import models.upload.CompanyType.{LTD, PLC}
 import models.{QualifiedCompany, displayRegimes}
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
@@ -268,8 +270,8 @@ class CombinedCertificateReviewQualifiedViewSpec extends ViewSpecBase[CombinedCe
           descriptionDetails.get(i * 8).text() mustBe qualifiedCompanies(i).name
           descriptionDetails.get(i * 8 + 1).text() mustBe qualifiedCompanies(i).utr
           descriptionDetails.get(i * 8 + 2).text() mustBe qualifiedCompanies(i).crn.fold("Not provided")(identity)
-          descriptionDetails.get(i * 8 + 3).text() mustBe qualifiedCompanies(i).companyType
-          descriptionDetails.get(i * 8 + 4).text() mustBe qualifiedCompanies(i).status
+          descriptionDetails.get(i * 8 + 3).text() mustBe qualifiedCompanies(i).companyType.toString
+          descriptionDetails.get(i * 8 + 4).text() mustBe qualifiedCompanies(i).companyStatus.toString
           descriptionDetails.get(i * 8 + 5).text() mustBe testDateAsString(qualifiedCompanies(i).financialYearEndDate)
           descriptionDetails.get(i * 8 + 6).text() mustBe qualifiedCompanies(i).displayRegimes
           descriptionDetails.get(i * 8 + 7).text() mustBe qualifiedCompanies(i).additionalInformation
@@ -321,8 +323,8 @@ object CombinedCertificateReviewQualifiedViewSpec {
       name = "example company name",
       utr = "example company utr",
       crn = Some("example company crn"),
-      companyType = "LTD",
-      status = "Active",
+      companyType = LTD,
+      companyStatus = Active,
       financialYearEndDate = testDate1,
       corporationTax = false,
       valueAddedTax = true,
@@ -340,8 +342,8 @@ object CombinedCertificateReviewQualifiedViewSpec {
       name = "example company name 2",
       utr = "example company utr 2",
       crn = None,
-      companyType = "PLC",
-      status = "Active",
+      companyType = PLC,
+      companyStatus = Active,
       financialYearEndDate = testDate2,
       corporationTax = false,
       valueAddedTax = true,
