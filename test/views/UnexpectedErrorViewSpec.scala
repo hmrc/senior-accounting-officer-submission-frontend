@@ -38,15 +38,6 @@ class UnexpectedErrorViewSpec extends ViewSpecBase[UnexpectedErrorView] {
     )
 
     doc.createTestsWithParagraphs(pageParagraphs)
-    doc.getMainContent
-      .select("p a")
-      .get(0)
-      .createTestWithLink(
-        linkTestDescription = "email",
-        linkText = email,
-        destinationUrl = destinationEmail,
-        isExternalLink = false
-      )
     doc.createTestsWithOrWithoutError(hasError = false)
   }
 }
@@ -56,8 +47,6 @@ object UnexpectedErrorViewSpec {
   val pageTitle                   = "Sorry, there is a problem with the service"
   val pageParagraphs: Seq[String] = Seq(
     "Try again later.",
-    "Contact your Customer Compliance Manager (CCM) if you have one, or email wmbc.saomailbox@hmrc.gov.uk for support."
+    "If the problem continues, you can contact support using the link below."
   )
-  val email            = "wmbc.saomailbox@hmrc.gov.uk"
-  val destinationEmail = "mailto:wmbc.saomailbox@hmrc.gov.uk"
 }
