@@ -26,12 +26,12 @@ import java.util.UUID
 import javax.inject.Inject
 
 class PDFAccessConnector @Inject() (appConfig: AppConfig, httpClient: HttpClientV2)(using ec: ExecutionContext) {
-  def headNotificationPDFStatus(saoSubscriptionId: String, notificationReference: String)(using
+  def headNotificationPDFStatus(saoSubscriptionId: String, notificationReference: String, isWelsh: Boolean)(using
       hc: HeaderCarrier
   ): Future[HttpResponse] = {
     httpClient
       .head(
-        url"${appConfig.protectedServiceUrl}/senior-accounting-officer/notificationPdf/$saoSubscriptionId/$notificationReference"
+        url"${appConfig.protectedServiceUrl}/senior-accounting-officer/notificationPdf/$saoSubscriptionId/$notificationReference/$isWelsh"
       )
       .setHeader("correlationId" -> UUID.randomUUID().toString)
       .execute[HttpResponse]
@@ -59,7 +59,7 @@ class PDFAccessConnector @Inject() (appConfig: AppConfig, httpClient: HttpClient
       .stream[HttpResponse]
   }
 
-  def getNotificationPDF(saoSubscriptionId: String, notificationReference: String)(using
+  def getNotificationPDF(saoSubscriptionId: String, notificationReference: String, languageCode: String)(using
       hc: HeaderCarrier
   ): Future[HttpResponse] = {
     httpClient
@@ -67,6 +67,7 @@ class PDFAccessConnector @Inject() (appConfig: AppConfig, httpClient: HttpClient
         url"${appConfig.protectedServiceUrl}/senior-accounting-officer/notificationPdf/$saoSubscriptionId/$notificationReference"
       )
       .setHeader("correlationId" -> UUID.randomUUID().toString)
+      .setHeader("Accept-Language" -> languageCode)
       .stream[HttpResponse]
   }
 

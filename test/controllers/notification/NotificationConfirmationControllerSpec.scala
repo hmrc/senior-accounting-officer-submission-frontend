@@ -20,6 +20,7 @@ import base.SpecBase
 import controllers.notification.routes as notificationRoutes
 import controllers.routes
 import models.JourneySection
+import models.pdf.PDFStatus.{EnglishAndWelsh, NoLanguagesAvailable}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.scalatestplus.mockito.MockitoSugar.mock
@@ -45,9 +46,9 @@ class NotificationConfirmationControllerSpec extends SpecBase {
 
         val mockPDFAccessService = mock[PDFAccessService]
         when(
-          mockPDFAccessService.checkPDFStatus(any(), any(), any())(using any())
+          mockPDFAccessService.checkPDFStatus(any(), any(), any(), any())(using any())
         )
-          .thenReturn(Future.successful(false))
+          .thenReturn(Future.successful(NoLanguagesAvailable))
 
         val application = applicationBuilder(userAnswers = Some(completedNotificationReviewAnswers))
           .overrides(bind[PDFAccessService].toInstance(mockPDFAccessService))
@@ -62,7 +63,7 @@ class NotificationConfirmationControllerSpec extends SpecBase {
           val view = application.injector.instanceOf[NotificationConfirmationView]
 
           status(result) mustEqual OK
-          contentAsString(result) mustEqual view(hardCodedNotRef, false)(using
+          contentAsString(result) mustEqual view(hardCodedNotRef, NoLanguagesAvailable)(using
             request,
             messages(application)
           ).toString
@@ -73,9 +74,9 @@ class NotificationConfirmationControllerSpec extends SpecBase {
 
         val mockPDFAccessService = mock[PDFAccessService]
         when(
-          mockPDFAccessService.checkPDFStatus(any(), any(), any())(using any())
+          mockPDFAccessService.checkPDFStatus(any(), any(), any(), any())(using any())
         )
-          .thenReturn(Future.successful(true))
+          .thenReturn(Future.successful(EnglishAndWelsh))
 
         val application = applicationBuilder(userAnswers = Some(completedNotificationReviewAnswers))
           .overrides(bind[PDFAccessService].toInstance(mockPDFAccessService))
@@ -90,7 +91,7 @@ class NotificationConfirmationControllerSpec extends SpecBase {
           val view = application.injector.instanceOf[NotificationConfirmationView]
 
           status(result) mustEqual OK
-          contentAsString(result) mustEqual view(hardCodedNotRef, true)(using
+          contentAsString(result) mustEqual view(hardCodedNotRef, EnglishAndWelsh)(using
             request,
             messages(application)
           ).toString

@@ -17,6 +17,8 @@
 @import config.AppConfig
 @import views.html.helper.CSPNonce
 @import controllers.combined.submitCertificate.{ routes => submitCertificateRoutes }
+@import models.pdf.PDFStatus
+@import models.pdf.PDFStatus.{EnglishAndWelsh, EnglishOnly, NoLanguagesAvailable, WelshOnly}
 
 @this(
     layout: templates.Layout,
@@ -25,7 +27,7 @@
     formHelper: FormWithCSRF
 )
 
-@(certificateReference: String, displayPdfLink: Boolean)(using request: Request[?], messages: Messages)
+@(certificateReference: String, pdfStatus: PDFStatus)(using request: Request[?], messages: Messages)
 
 @layout(showBackLink = false, pageTitle = titleNoForm(messages("certificateConfirmation.title"))) {
 
@@ -44,7 +46,7 @@
         <p class="govuk-body">@messages("certificateConfirmation.paragraph2")</p>
 
         <ul class="govuk-list govuk-list--bullet">
-            @if(displayPdfLink) {
+            @if(pdfStatus == EnglishOnly) {
                 <li>
                     <span>
                         <a class="govuk-link" id="download-pdf-link" href="@controllers.routes.DownloadPdfController.certificate(certificateReference)">

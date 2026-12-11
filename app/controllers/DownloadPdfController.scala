@@ -40,15 +40,17 @@ class DownloadPdfController @Inject() (
     with I18nSupport
     with Logging {
 
-  def notification(notificationReference: String): Action[AnyContent] =
-    download(notificationReference, SubmissionDocumentType.Notification)
+  def notification(notificationReference: String, isWelsh: Boolean): Action[AnyContent] =
+    download(notificationReference, SubmissionDocumentType.Notification, isWelsh)
 
   def certificate(certificateReference: String): Action[AnyContent] =
-    download(certificateReference, SubmissionDocumentType.Certificate)
+    download(certificateReference, SubmissionDocumentType.Certificate, isWelsh = false)
 
-  private def download(reference: String, documentType: SubmissionDocumentType): Action[AnyContent] =
+  private def download(reference: String, documentType: SubmissionDocumentType, isWelsh: Boolean): Action[AnyContent] =
     identify.async { implicit request =>
-      pdfAccessService.getPDF(request.saoSubscriptionId, reference, documentType).flatMap {
+      val languageCode = if isWelsh then "cy" else "en"
+
+      pdfAccessService.getPDF(request.saoSubscriptionId, reference, documentType, languageCode).flatMap {
         case Some(pdf) =>
           Future.successful(
             Ok.streamed(

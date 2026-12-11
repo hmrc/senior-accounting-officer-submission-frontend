@@ -23,6 +23,7 @@ import controllers.combined.submitCertificate.routes as submitCertificateRoutes
 import controllers.routes
 import models.FeatureToggle.CombinedJourney
 import models.JourneySection
+import models.pdf.PDFStatus.{EnglishOnly, NoLanguagesAvailable}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.scalatest.BeforeAndAfterEach
@@ -58,9 +59,9 @@ class CombinedCertificateConfirmationControllerSpec extends SpecBase with Before
 
         val mockPDFAccessService = mock[PDFAccessService]
         when(
-          mockPDFAccessService.checkPDFStatus(any(), any(), any())(using any())
+          mockPDFAccessService.checkPDFStatus(any(), any(), any(), any())(using any())
         )
-          .thenReturn(Future.successful(false))
+          .thenReturn(Future.successful(NoLanguagesAvailable))
 
         val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
           .overrides(bind[PDFAccessService].toInstance(mockPDFAccessService))
@@ -78,7 +79,10 @@ class CombinedCertificateConfirmationControllerSpec extends SpecBase with Before
           val view = application.injector.instanceOf[CombinedCertificateConfirmationView]
 
           status(result) mustEqual OK
-          contentAsString(result) mustEqual view(certificateRef, false)(using request, messages(application)).toString
+          contentAsString(result) mustEqual view(certificateRef, NoLanguagesAvailable)(using
+            request,
+            messages(application)
+          ).toString
         }
       }
 
@@ -86,9 +90,9 @@ class CombinedCertificateConfirmationControllerSpec extends SpecBase with Before
 
         val mockPDFAccessService = mock[PDFAccessService]
         when(
-          mockPDFAccessService.checkPDFStatus(any(), any(), any())(using any())
+          mockPDFAccessService.checkPDFStatus(any(), any(), any(), any())(using any())
         )
-          .thenReturn(Future.successful(true))
+          .thenReturn(Future.successful(EnglishOnly))
 
         val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
           .overrides(bind[PDFAccessService].toInstance(mockPDFAccessService))
@@ -106,7 +110,10 @@ class CombinedCertificateConfirmationControllerSpec extends SpecBase with Before
           val view = application.injector.instanceOf[CombinedCertificateConfirmationView]
 
           status(result) mustEqual OK
-          contentAsString(result) mustEqual view(certificateRef, true)(using request, messages(application)).toString
+          contentAsString(result) mustEqual view(certificateRef, EnglishOnly)(using
+            request,
+            messages(application)
+          ).toString
         }
       }
 

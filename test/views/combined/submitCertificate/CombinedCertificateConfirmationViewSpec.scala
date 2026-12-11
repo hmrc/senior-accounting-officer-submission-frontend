@@ -19,6 +19,7 @@ package views.combined.submitCertificate
 import base.ViewSpecBase
 import config.AppConfig
 import controllers.combined.submitCertificate.routes as submitCertificateRoutes
+import models.pdf.PDFStatus.{EnglishOnly, NoLanguagesAvailable}
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import views.combined.submitCertificate.CombinedCertificateConfirmationViewSpec.*
@@ -26,11 +27,15 @@ import views.html.combined.submitCertificate.CombinedCertificateConfirmationView
 
 class CombinedCertificateConfirmationViewSpec extends ViewSpecBase[CombinedCertificateConfirmationView] {
 
-  private def generateView(displayLink: Boolean): Document = Jsoup.parse(SUT(certificateRef, displayLink).toString)
-  private val appConfig                                    = app.injector.instanceOf[AppConfig]
+  private def generateView(displayLink: Boolean): Document = {
+    val pdfStatus = if displayLink then EnglishOnly else NoLanguagesAvailable
+    Jsoup.parse(SUT(certificateRef, pdfStatus).toString)
+  }
+
+  private val appConfig = app.injector.instanceOf[AppConfig]
   "CombinedCertificateConfirmationView" - {
 
-    "when displayLink is true" - {
+    "when pdfStatus is EnglishOnly" - {
       val doc: Document = generateView(displayLink = true)
 
       doc.createTestsWithStandardPageElements(
@@ -108,7 +113,7 @@ class CombinedCertificateConfirmationViewSpec extends ViewSpecBase[CombinedCerti
       doc.createTestsWithOrWithoutError(hasError = false)
     }
 
-    "when displayLink is false" - {
+    "when pdfStatus is NoLanguagesAvailable" - {
       val doc: Document = generateView(displayLink = false)
 
       doc.createTestsWithStandardPageElements(

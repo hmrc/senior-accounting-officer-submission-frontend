@@ -79,7 +79,8 @@ class ProtectedServiceConnectorISpec extends ISpecBase {
               ),
               remarks = None,
               idempotencyKey = None
-            )
+            ),
+            languageCode = "cy"
           )
           .futureValue
 
@@ -129,7 +130,8 @@ class ProtectedServiceConnectorISpec extends ISpecBase {
               ),
               remarks = None,
               idempotencyKey = Some("key")
-            )
+            ),
+            languageCode = "cy"
           )
           .futureValue
 
