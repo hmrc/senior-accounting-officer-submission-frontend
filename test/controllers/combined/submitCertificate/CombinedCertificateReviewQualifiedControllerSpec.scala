@@ -24,6 +24,8 @@ import controllers.combined.submitCertificate.routes as submitCertificateRoutes
 import models.FeatureToggle.CombinedJourney
 import models.QualifiedCompany
 import models.upload.*
+import models.upload.CompanyStatus.{Active, Dormant}
+import models.upload.CompanyType.{LTD, PLC}
 import navigation.{CombinedNavigator, FakeCombinedNavigator}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{verify, when}
@@ -258,8 +260,8 @@ object CombinedCertificateReviewQualifiedControllerSpec {
       name = "example company name",
       utr = utr(1),
       crn = Some(crn(1)),
-      companyType = "LTD",
-      status = "Active",
+      companyType = LTD,
+      companyStatus = Active,
       financialYearEndDate = testDate1,
       corporationTax = false,
       valueAddedTax = true,
@@ -277,8 +279,8 @@ object CombinedCertificateReviewQualifiedControllerSpec {
       name = "example company name 2",
       utr = utr(2),
       crn = None,
-      companyType = "PLC",
-      status = "Dormant",
+      companyType = PLC,
+      companyStatus = Dormant,
       financialYearEndDate = testDate2,
       corporationTax = false,
       valueAddedTax = true,

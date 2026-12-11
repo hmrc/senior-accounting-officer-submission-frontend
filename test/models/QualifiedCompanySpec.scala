@@ -18,6 +18,8 @@ package models
 
 import models.QualifiedCompanySpec.*
 import models.displayRegimes
+import models.upload.CompanyStatus.Active
+import models.upload.CompanyType.LTD
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
@@ -35,8 +37,8 @@ class QualifiedCompanySpec extends AnyFreeSpec with Matchers with GuiceOneAppPer
         name = "",
         utr = "",
         crn = None,
-        companyType = "LTD",
-        status = "Active",
+        companyType = LTD,
+        companyStatus = Active,
         financialYearEndDate = LocalDate.now(),
         corporationTax = false,
         valueAddedTax = false,
@@ -59,8 +61,8 @@ class QualifiedCompanySpec extends AnyFreeSpec with Matchers with GuiceOneAppPer
         name = "",
         utr = "",
         crn = None,
-        companyType = "LTD",
-        status = "Active",
+        companyType = LTD,
+        companyStatus = Active,
         financialYearEndDate = LocalDate.now(),
         corporationTax = true,
         valueAddedTax = false,
@@ -83,8 +85,8 @@ class QualifiedCompanySpec extends AnyFreeSpec with Matchers with GuiceOneAppPer
         name = "",
         utr = "",
         crn = None,
-        companyType = "LTD",
-        status = "Active",
+        companyType = LTD,
+        companyStatus = Active,
         financialYearEndDate = LocalDate.now(),
         corporationTax = true,
         valueAddedTax = true,
@@ -107,8 +109,8 @@ class QualifiedCompanySpec extends AnyFreeSpec with Matchers with GuiceOneAppPer
         name = "",
         utr = "",
         crn = None,
-        companyType = "LTD",
-        status = "Active",
+        companyType = LTD,
+        companyStatus = Active,
         financialYearEndDate = LocalDate.now(),
         corporationTax = true,
         valueAddedTax = true,

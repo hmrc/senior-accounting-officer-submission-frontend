@@ -20,6 +20,8 @@ import base.SpecBase
 import controllers.certificate.routes as certificateRoutes
 import controllers.routes
 import models.upload.*
+import models.upload.CompanyStatus.{Active, Dormant}
+import models.upload.CompanyType.{LTD, PLC}
 import models.{JourneySection, QualifiedCompany}
 import navigation.{CertificateNavigator, FakeCertificateNavigator}
 import org.mockito.ArgumentMatchers.any
@@ -315,8 +317,8 @@ object CertificateReviewQualifiedControllerSpec {
       name = "example company name",
       utr = utr(1),
       crn = Some(crn(1)),
-      companyType = "LTD",
-      status = "Active",
+      companyType = LTD,
+      companyStatus = Active,
       financialYearEndDate = testDate1,
       corporationTax = false,
       valueAddedTax = true,
@@ -334,8 +336,8 @@ object CertificateReviewQualifiedControllerSpec {
       name = "example company name 2",
       utr = utr(2),
       crn = None,
-      companyType = "PLC",
-      status = "Dormant",
+      companyType = PLC,
+      companyStatus = Dormant,
       financialYearEndDate = testDate2,
       corporationTax = false,
       valueAddedTax = true,

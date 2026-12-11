@@ -19,6 +19,8 @@ package models.upload
 import base.SpecBase
 import models.QualifiedCompany
 import models.UnqualifiedCompany
+import models.upload.CompanyStatus.Dormant
+import models.upload.CompanyType.LTD
 import models.upload.ParsedSubmissionRowSpec.*
 import play.api.libs.json.{JsError, JsString, Json}
 import utils.TestDataGenerator.*
@@ -137,8 +139,8 @@ class ParsedSubmissionRowSpec extends SpecBase {
           name = testCompanyName,
           utr = testCompanyUtr,
           crn = Some(testCompanyCrn),
-          companyType = "LTD",
-          status = "Dormant",
+          companyType = LTD,
+          companyStatus = Dormant,
           financialYearEndDate = testDate,
           corporationTax = true,
           valueAddedTax = false,
