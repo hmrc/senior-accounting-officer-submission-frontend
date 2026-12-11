@@ -25,15 +25,20 @@ import models.*
 import models.FeatureToggle.CombinedJourney
 import models.upload.*
 import navigation.{CombinedNavigator, FakeCombinedNavigator}
+import org.mockito.ArgumentMatchers.any
+import org.mockito.Mockito.{verify, when}
 import org.scalatest.BeforeAndAfterEach
+import org.scalatestplus.mockito.MockitoSugar.mock
 import pages.certificate.{CertificateSaoEmailPage, CertificateSaoFullNamePage}
 import pages.notification.UploadTemplateTablePage
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
+import repositories.SessionRepository
 import views.html.combined.submitCertificate.CombinedCertificateReviewUnqualifiedView
 
+import scala.concurrent.Future
 import scala.util.Random
 
 import java.time.LocalDate
@@ -89,11 +94,20 @@ class CombinedCertificateReviewUnqualifiedControllerSpec
     }
 
     "must redirect to the next page for a POST" in {
+      val mockSessionRepository = mock[SessionRepository]
+      when(mockSessionRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
-        applicationBuilder(userAnswers = Some(completedSubmittedNotificationAnswers))
+        applicationBuilder(userAnswers =
+          Some(
+            completedSubmittedNotificationAnswers
+              .add(UploadTemplateTablePage, testTemplateData)
+              .add(CertificateSaoFullNamePage, "Firstname Lastname")
+          )
+        )
           .overrides(
-            bind[CombinedNavigator].toInstance(new FakeCombinedNavigator(onwardRoute))
+            bind[CombinedNavigator].toInstance(new FakeCombinedNavigator(onwardRoute)),
+            bind[SessionRepository].toInstance(mockSessionRepository)
           )
           .build()
 
@@ -105,6 +119,7 @@ class CombinedCertificateReviewUnqualifiedControllerSpec
 
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual onwardRoute.url
+        verify(mockSessionRepository).set(any())
       }
     }
 
