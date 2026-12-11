@@ -60,7 +60,7 @@ notificationTaskList.paragraph1 = Cyflwynwch un hysbysiad ar gyfer pob SAO yn ei
 notificationTaskList.provideSaoDetailsLinkText = Nodwch fanylion yr SAO
 notificationTaskList.uploadNotificationLinkText = Uwchlwythwch y templed cyflwyno
 notificationTaskList.submitNotificationLinkText = Cyflwynwch yr hysbysiad
-notificationTaskList.notificationConfirmationButton = Bwrw golwg dros eich cadarnhad
+notificationTaskList.notificationConfirmationButton = Cyflwynwch
 
 notificationTaskList.row.status.cannotStartYet = Methu dechrau ar y funud
 notificationTaskList.row.status.completed = Wedi’i gwblhau
@@ -563,7 +563,7 @@ certificateTaskList.submitCertificateLinkText = Cyflwynwch y dystysgrif
 certificateTaskList.row.status.notStarted = Heb ddechrau
 certificateTaskList.row.status.cannotStartYet = Methu dechrau ar y funud
 certificateTaskList.row.status.completed = Wedi’i gwblhau
-certificateTaskList.certificateConfirmationButton = Bwrw golwg dros eich cadarnhad
+certificateTaskList.certificateConfirmationButton = Cyflwynwch
 
 certificateDeclarationStandIn.title = Declaration – Submit a certificate
 certificateDeclarationStandIn.caption = Cyflwynwch dystysgrif
