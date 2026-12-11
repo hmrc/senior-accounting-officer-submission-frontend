@@ -30,8 +30,8 @@ betaBanner.paragraph = Gwasanaeth newydd yw hwn. Rydym yn dal i fod yn gweithio 
 upload.label = Uwchlwythwch ffeil
 upload.error.quarantine = The selected file contains a virus
 upload.error.rejected = The selected file must be a CSV
-upload.error.unknown = The selected file could not be uploaded. Check it is a CSV, smaller than 10MB and try again
-upload.error.EntityTooLarge = The selected file could not be uploaded. Check it is a CSV, smaller than 10MB and try again
+upload.error.unknown = Nid oedd modd uwchlwytho’r ffeil dan sylw. Gwnewch yn siŵr ei bod hi’n ffeil CSV, ei bod hi’n llai na 10MB a rhowch gynnig arall arni
+upload.error.EntityTooLarge = Nid oedd modd uwchlwytho’r ffeil dan sylw. Gwnewch yn siŵr ei bod hi’n ffeil CSV, ei bod hi’n llai na 10MB a rhowch gynnig arall arni
 
 upload.success.title.notification = Uwchlwythwch y templed cyflwyno hysbysiad
 upload.success.title.certificate = Uwchlwythwch y templed cyflwyno dystysgrif
@@ -306,7 +306,7 @@ uploadTemplateTableError.errors.message = Gwallau i’w cywiro
 uploadTemplateTableError.emptyField = Not provided
 
 uploadTemplateCsvParser.error.templateFile = The selected file must use the template
-uploadTemplateCsvParser.error.tooManyRows = The selected file must have {0} rows or less. Remove the extra rows and try again.
+uploadTemplateCsvParser.error.tooManyRows = Mae’n rhaid i’r ffeil gynnwys {0} o resi neu’n llai. Ewch ati i ddileu’r rhesi ychwanegol a rhoi cynnig arall arni.
 uploadTemplateCsvParser.error.companyName = Nodwch enw cwmni. Mae’n rhaid iddo fod yn 160 o gymeriadau neu lai.
 uploadTemplateCsvParser.error.companyCrn = Rhowch CRN sy’n 8 nod o hyd. Gall y rhain fod yn 8 digid, neu’n 2 lythyren wedi’u dilyn gan 6 digid.
 uploadTemplateCsvParser.error.companyUtr = Nodwch UTR cwmni. Mae’n rhaid iddo fod yn 10 digid o hyd
