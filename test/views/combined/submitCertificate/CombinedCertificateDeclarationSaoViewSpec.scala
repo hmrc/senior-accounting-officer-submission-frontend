@@ -151,7 +151,7 @@ class CombinedCertificateDeclarationSaoViewSpec extends ViewSpecBase[CombinedCer
 object CombinedCertificateDeclarationSaoViewSpec {
   val pageHeading                           = "Declaration"
   val pageCaption                           = "Submit a certificate"
-  val pageTitle: String                     = "Declaration - Submit a notification and certificate"
+  val pageTitle: String                     = "Declaration - Submit a certificate"
   val inputLabel                            = "Enter your full name"
   val pageSubHeadings: Seq[String]          = Seq("Declaration")
   val pageSubHeadingsWithError: Seq[String] = Seq("There is a problem", "Declaration")

@@ -282,10 +282,10 @@ class CombinedCertificateReviewQualifiedViewSpec extends ViewSpecBase[CombinedCe
 }
 
 object CombinedCertificateReviewQualifiedViewSpec {
-  val pageHeading       = "Review the companies with a qualified certificate"
-  val pageCaption       = "Submit a certificate"
-  val pageTitle: String = "Review the companies with a qualified certificate - Submit a notification and certificate"
-  val hrStyle           = "border: 0; border-top: 1px solid; color: var(--govuk-border-colour,#cecece);"
+  val pageHeading                 = "Review the companies with a qualified certificate"
+  val pageCaption                 = "Submit a certificate"
+  val pageTitle: String           = "Review the companies with a qualified certificate - Submit a certificate"
+  val hrStyle                     = "border: 0; border-top: 1px solid; color: var(--govuk-border-colour,#cecece);"
   val firstParagraphZeroCompanies =
     "This list is from the certificate details in your submission template. There were 0 companies the SAO was responsible for in a previous financial year."
   val firstParagraphTwoCompanies =

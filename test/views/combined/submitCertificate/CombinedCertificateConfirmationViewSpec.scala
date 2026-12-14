@@ -187,7 +187,7 @@ class CombinedCertificateConfirmationViewSpec extends ViewSpecBase[CombinedCerti
 
 object CombinedCertificateConfirmationViewSpec {
   val pageHeading       = "Certificate submitted"
-  val pageTitle: String = "Certificate submitted - Submit a notification and certificate"
+  val pageTitle: String = "Certificate submitted"
 
   val certificateRef          = "SAOCRT0123456789"
   val pageDownloadUrl: String =

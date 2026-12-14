@@ -29,7 +29,7 @@
 @paragraph1Key = @{if companyCount == 1 then "certificateReviewUnqualified.paragraph1.singular" else "certificateReviewUnqualified.paragraph1.plural"}
 @paragraph3Key = @{if totalUnqualifiedCompanies == 1 then "certificateReviewUnqualified.paragraph3.singular" else "certificateReviewUnqualified.paragraph3.plural"}
 
-@layout(pageTitle = titleNoForm(messages("certificateReviewUnqualified.title"), Some("section.combined"))) {
+@layout(pageTitle = titleNoForm(messages("certificateReviewUnqualified.title"), Some(messages("certificateReviewUnqualified.caption")))) {
 
     <span class="govuk-caption-l">@messages("certificateReviewUnqualified.caption")</span>
 

@@ -245,7 +245,7 @@ class CombinedCertificateCheckYourAnswersViewSpec extends ViewSpecBase[CombinedC
 
 object CombinedCertificateCheckYourAnswersViewSpec {
   val pageHeading                = "Check your answers"
-  val pageTitle                  = "Check your answers - Submit a notification and certificate"
+  val pageTitle                  = "Check your answers – Submit a certificate"
   val pageCaption                = "Submit a certificate"
   val pageButtonText             = "Continue"
   val certificateSubmissionToken = "test-token"

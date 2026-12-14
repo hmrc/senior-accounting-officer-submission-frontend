@@ -137,7 +137,7 @@ class CombinedMultiSaoPreviousOfficerStartDateViewSpec
 
 object CombinedMultiSaoPreviousOfficerStartDateViewSpec {
   val pageHeading = "When did Firstname Lastname become the SAO?"
-  val pageTitle   = "When did the previous SAO become the SAO? - Submit a notification and certificate"
+  val pageTitle   = "What date did the previous SAO responsibility start? - Submit a notification and certificate"
   val pageCaption = "Provide the SAO’s details"
   val pageHint    = "For example 01 6 2024"
 

@@ -172,7 +172,7 @@ class CombinedCertificateAdditionalInformationViewSpec
 object CombinedCertificateAdditionalInformationViewSpec {
   val pageCaption             = "Submit a certificate"
   val pageHeading             = "Additional information about your certificate"
-  val pageTitle: String       = s"$pageHeading - Submit a notification and certificate"
+  val pageTitle: String       = s"$pageHeading - $pageCaption"
   val testInputValue          = "myTestInputValue"
   val textAreaLabel           = "Is there anything else we should know about your certificate?"
   val paragraphs: Seq[String] = Seq(
