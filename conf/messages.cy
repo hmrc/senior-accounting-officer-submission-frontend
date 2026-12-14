@@ -537,7 +537,7 @@ certificateSaoEmail.caption = Cyflwynwch dystysgrif
 certificateSaoEmail.heading = Beth yw’r cyfeiriad e-bost ar gyfer {0}?
 certificateSaoEmail.hint = Byddwn ond yn defnyddio hwn i gysylltu â’r SAO ynghylch y dystysgrif
 certificateSaoEmail.checkYourAnswersLabel = Cyfeiriad e-bost yr SAO
-certificateSaoEmail.error.required = Enter the email address of the SAO
+certificateSaoEmail.error.required = Nodwch gyfeiriad e-bost yr SAO 
 certificateSaoEmail.error.format = Email address must be in the correct format, like name@example.com
 certificateSaoEmail.error.length = Email address must be 254 characters or less
 certificateSaoEmail.change.hidden = cyfeiriad e-bost yr SAO
@@ -546,9 +546,9 @@ certificateSaoFullName.title = Beth yw enw’r SAO sy’n gyfrifol am y dystysgr
 certificateSaoFullName.heading = Beth yw enw’r SAO sy’n gyfrifol am y dystysgrif?
 certificateSaoFullName.caption = Cyflwynwch dystysgrif
 certificateSaoFullName.checkYourAnswersLabel = Enw’r SAO
-certificateSaoFullName.error.required = Enter the name of the SAO responsible for the certificate
-certificateSaoFullName.error.length = Name of the SAO must be 105 characters or less
-certificateSaoFullName.error.invalidSymbols = Name of the SAO must not include <, > or "
+certificateSaoFullName.error.required = Nodwch enw’r SAO sy’n gyfrifol am y dystysgrif
+certificateSaoFullName.error.length = Mae’n rhaid i’ch enw fod yn 105 o gymeriadau neu lai
+certificateSaoFullName.error.invalidSymbols = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
 certificateSaoFullName.change.hidden = enw’r SAO
 
 
