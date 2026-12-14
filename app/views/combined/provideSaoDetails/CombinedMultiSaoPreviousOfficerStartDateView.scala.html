@@ -26,7 +26,7 @@
 
 @(saoName: String, form: Form[?], mode: Mode, saoIndex: Int)(using request: Request[?], messages: Messages)
 
-@layout(pageTitle = title(form, messages("notificationMultiSaoPreviousOfficerStartDate.title"), Some("section.combined"))) {
+@layout(pageTitle = title(form, messages("combinedMultiSaoPreviousOfficerStartDate.title"), Some("section.combined"))) {
 
     @formHelper(action = provideSaoDetailsRoutes.CombinedMultiSaoPreviousOfficerStartDateController.onSubmit(mode, saoIndex), Symbol("autoComplete") -> "off") {
 

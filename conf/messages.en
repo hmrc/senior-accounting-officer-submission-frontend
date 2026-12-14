@@ -664,3 +664,8 @@ pagination.next = Next
 pagination.currentPage = Page {0}
 pagination.goToPage = Go to page {0}
 pagination.hidden = Page {0}
+
+combinedMultiSaoPreviousOfficerStartDate.title = When did the previous SAO become the SAO?
+combinedMultiSaoPreviousOfficerEndDate.title = When did the previous SAO stop being the SAO?
+combinedCertificateDeclarationStandIn.title = Declaration
+combinedCertificateCheckYourAnswers.title = Check your answers

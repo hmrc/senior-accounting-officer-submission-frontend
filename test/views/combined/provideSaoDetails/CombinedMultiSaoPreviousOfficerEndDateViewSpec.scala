@@ -132,10 +132,10 @@ class CombinedMultiSaoPreviousOfficerEndDateViewSpec extends ViewSpecBase[Combin
 }
 
 object CombinedMultiSaoPreviousOfficerEndDateViewSpec {
-  val pageHeading = "When did Firstname Lastname stop being the SAO?"
-  val pageTitle   = "What date did the previous SAO responsibility stop? - Submit a notification and certificate"
-  val saoIndex    = 3
-  val saoName     = "Firstname Lastname"
+  val pageHeading             = "When did Firstname Lastname stop being the SAO?"
+  val pageTitle               = "When did the previous SAO stop being the SAO? - Submit a notification and certificate"
+  val saoIndex                = 3
+  val saoName                 = "Firstname Lastname"
   val saoStartDate: LocalDate = LocalDate.of(1999, 1, 1)
   val pageCaption             = "Provide the SAO’s details"
   val pageHint                = "For example 01 6 2024"

@@ -30,7 +30,7 @@
 
 <link href='@controllers.routes.Assets.versioned("stylesheets/application.css")' media="all" rel="stylesheet" type="text/css" />
 
-@layout(pageTitle = titleNoForm(messages("certificateSubmitting.title")), additionalHeadBlock = Some(refreshScript)) {
+@layout(pageTitle = titleNoForm(messages("certificateSubmitting.title"), Some("section.combined")), additionalHeadBlock = Some(refreshScript)) {
 
     <div class="loader"></div>
 

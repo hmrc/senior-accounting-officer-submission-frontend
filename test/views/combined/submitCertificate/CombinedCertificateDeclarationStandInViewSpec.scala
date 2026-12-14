@@ -171,7 +171,7 @@ class CombinedCertificateDeclarationStandInViewSpec extends ViewSpecBase[Combine
 }
 
 object CombinedCertificateDeclarationStandInViewSpec {
-  val pageTitle   = "Declaration – Submit a certificate"
+  val pageTitle   = "Declaration - Submit a notification and certificate"
   val pageCaption = "Submit a certificate"
   val pageHeading = "Declaration"
 

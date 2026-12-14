@@ -20,7 +20,7 @@ import base.ViewSpecBase
 import config.AppConfig
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
-import views.certificate.CertificateSubmittingViewSpec.{panelHeading, panelTitle, waitText}
+import views.combined.submitCertificate.CombinedCertificateSubmittingViewSpec.{panelHeading, panelTitle, waitText}
 import views.html.combined.submitCertificate.CombinedCertificateSubmittingView
 
 class CombinedCertificateSubmittingViewSpec extends ViewSpecBase[CombinedCertificateSubmittingView] {
@@ -52,7 +52,7 @@ class CombinedCertificateSubmittingViewSpec extends ViewSpecBase[CombinedCertifi
 }
 
 object CombinedCertificateSubmittingViewSpec {
-  val panelTitle: String   = "Submitting your certificate"
+  val panelTitle: String   = "Submitting your certificate - Submit a notification and certificate"
   val panelHeading: String = "Submitting your certificate"
   val waitText: String     = "This may take a few minutes - do not close or refresh the page."
 }
