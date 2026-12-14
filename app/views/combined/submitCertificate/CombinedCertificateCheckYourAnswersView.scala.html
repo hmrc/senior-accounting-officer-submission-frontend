@@ -25,7 +25,7 @@
 
 @(summaryList: SummaryList, certificateSubmissionToken: String)(using request: Request[?], messages: Messages)
 
-@layout(pageTitle = titleNoForm(messages("certificateCheckYourAnswers.title"))) {
+@layout(pageTitle = titleNoForm(messages("combinedCertificateCheckYourAnswers.title"), Some("section.combined"))) {
 
     <span class="govuk-caption-l">@messages("certificateCheckYourAnswers.caption")</span>
     <h1 class="govuk-heading-l">@messages("certificateCheckYourAnswers.heading")</h1>

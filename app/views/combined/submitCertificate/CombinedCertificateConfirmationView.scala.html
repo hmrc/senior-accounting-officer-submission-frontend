@@ -29,7 +29,7 @@
 
 @(certificateReference: String, pdfStatus: PDFStatus)(using request: Request[?], messages: Messages)
 
-@layout(showBackLink = false, pageTitle = titleNoForm(messages("certificateConfirmation.title"))) {
+@layout(showBackLink = false, pageTitle = titleNoForm(messages("certificateConfirmation.title"), Some("section.combined"))) {
 
         <div class="govuk-panel govuk-panel--confirmation">
             <h1 class="govuk-panel__title">
