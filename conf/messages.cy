@@ -30,8 +30,8 @@ betaBanner.paragraph = Gwasanaeth newydd yw hwn. Rydym yn dal i fod yn gweithio 
 upload.label = Uwchlwythwch ffeil
 upload.error.quarantine = The selected file contains a virus
 upload.error.rejected = The selected file must be a CSV
-upload.error.unknown = The selected file could not be uploaded. Check it is a CSV, smaller than 10MB and try again
-upload.error.EntityTooLarge = The selected file could not be uploaded. Check it is a CSV, smaller than 10MB and try again
+upload.error.unknown = Nid oedd modd uwchlwytho’r ffeil dan sylw. Gwnewch yn siŵr ei bod hi’n ffeil CSV, ei bod hi’n llai na 10MB a rhowch gynnig arall arni
+upload.error.EntityTooLarge = Nid oedd modd uwchlwytho’r ffeil dan sylw. Gwnewch yn siŵr ei bod hi’n ffeil CSV, ei bod hi’n llai na 10MB a rhowch gynnig arall arni
 
 upload.success.title.notification = Uwchlwythwch y templed cyflwyno hysbysiad
 upload.success.title.certificate = Uwchlwythwch y templed cyflwyno dystysgrif
@@ -168,7 +168,9 @@ notificationConfirmation.paragraph1 = Mae’ch hysbysiad wedi dod i law. Rydym w
 notificationConfirmation.paragraph2 = I gadw cofnod o’ch cyflwyniad, gallwch wneud y canlynol:
 notificationConfirmation.paragraph3 = Efallai y bydd rhywun o CThEF yn cysylltu â chi os bydd angen rhagor o wybodaeth gennych.
 notificationConfirmation.paragraph4WithLink = Gallwch gyflwyno tystysgrif neu hysbysiad arall o <a href="{0}" class="govuk-link" id="account-homepage-link">hafan eich cyfrif</a>.
-notificationConfirmation.list1.item1WithLink = <a href="{0}" class="govuk-link" id="download-pdf-link">lawrlwytho PDF</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
+notificationConfirmation.list1.item1WithLink.englishOnly = <a href="{0}" class="govuk-link" id="download-pdf-link">download PDF (English)</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
+notificationConfirmation.list1.item1WithLink.welshOnly = <a href="{0}" class="govuk-link" id="download-pdf-link-cy">lawrlwytho PDF</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
+notificationConfirmation.list1.item1WithLink.bothLanguages = <a href="{1}" class="govuk-link" id="download-pdf-link-cy">lawrlwytho PDF (Cymraeg)</a> neu <a href="{0}" class="govuk-link" id="download-pdf-link">download PDF (English)</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
 notificationConfirmation.list1.item2WithLink = <a href="{0}" class="govuk-link" id="print-page-link">argraffu’r dudalen hon</a> i gadw copi papur o’ch cadarnhad
 notificationConfirmation.subheading = Beth sy’n digwydd nesaf
 notificationConfirmation.inset.text = Os byddwch chi’n sylweddoli’n nes ymlaen fod yr wybodaeth yn anghywir, cysylltwch â’ch Rheolwr Cydymffurfiad Cwsmeriaid (CCM) os oes gennych un, neu e-bostiwch wmbc.saomailbox@hmrc.gov.uk am gymorth.
@@ -306,7 +308,7 @@ uploadTemplateTableError.errors.message = Gwallau i’w cywiro
 uploadTemplateTableError.emptyField = Not provided
 
 uploadTemplateCsvParser.error.templateFile = The selected file must use the template
-uploadTemplateCsvParser.error.tooManyRows = The selected file must have {0} rows or less. Remove the extra rows and try again.
+uploadTemplateCsvParser.error.tooManyRows = Mae’n rhaid i’r ffeil gynnwys {0} o resi neu’n llai. Ewch ati i ddileu’r rhesi ychwanegol a rhoi cynnig arall arni.
 uploadTemplateCsvParser.error.companyName = Nodwch enw cwmni. Mae’n rhaid iddo fod yn 160 o gymeriadau neu lai.
 uploadTemplateCsvParser.error.companyCrn = Rhowch CRN sy’n 8 nod o hyd. Gall y rhain fod yn 8 digid, neu’n 2 lythyren wedi’u dilyn gan 6 digid.
 uploadTemplateCsvParser.error.companyUtr = Nodwch UTR cwmni. Mae’n rhaid iddo fod yn 10 digid o hyd

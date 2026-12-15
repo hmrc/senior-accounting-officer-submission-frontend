@@ -18,6 +18,8 @@ package services
 
 import connectors.PDFAccessConnector
 import models.SubmissionDocumentType
+import models.pdf.PDFStatus
+import models.pdf.PDFStatus.*
 import org.apache.pekko.stream.scaladsl.Source
 import org.apache.pekko.util.ByteString
 import play.api.http.Status.{NOT_FOUND, OK}
@@ -40,37 +42,76 @@ class PDFAccessService @Inject (
 )(using
     ec: ExecutionContext
 ) {
-  def checkPDFStatus(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType)(using
+  def checkPDFStatus(
+      saoSubscriptionId: String,
+      reference: String,
+      documentType: SubmissionDocumentType,
+      isWelsh: Boolean
+  )(using
       HeaderCarrier
-  ): Future[Boolean] = {
-    val availabilityCheck = documentType match {
+  ): Future[PDFStatus] = {
+    for {
+      englishAvailabilityCheck <- getPdfStatus(
+        saoSubscriptionId,
+        reference,
+        documentType,
+        isWelsh = false
+      ).map(Some(_)).recover { case NonFatal(_) =>
+        None
+      }
+
+      welshAvailabilityCheck <-
+        if isWelsh then
+          getPdfStatus(
+            saoSubscriptionId,
+            reference,
+            documentType,
+            isWelsh = true
+          ).map(Some(_)).recover { case NonFatal(_) =>
+            None
+          }
+        else Future.successful(None)
+
+    } yield {
+      (englishAvailabilityCheck.map(_.status), welshAvailabilityCheck.map(_.status)) match {
+        case (Some(OK), Some(OK)) => EnglishAndWelsh
+        case (Some(OK), _)        => EnglishOnly
+        case (_, Some(OK))        => WelshOnly
+        case _                    => NoLanguagesAvailable
+      }
+    }
+  }
+
+  private def getPdfStatus(
+      saoSubscriptionId: String,
+      reference: String,
+      documentType: SubmissionDocumentType,
+      isWelsh: Boolean
+  )(using HeaderCarrier) = {
+    documentType match {
       case models.SubmissionDocumentType.Notification =>
         pdfAccessConnector
-          .headNotificationPDFStatus(saoSubscriptionId = saoSubscriptionId, notificationReference = reference)
+          .headNotificationPDFStatus(
+            saoSubscriptionId = saoSubscriptionId,
+            notificationReference = reference,
+            isWelsh = isWelsh
+          )
       case models.SubmissionDocumentType.Certificate =>
         pdfAccessConnector
           .headCertificatePDFStatus(saoSubscriptionId = saoSubscriptionId, certificateReference = reference)
     }
-    availabilityCheck
-      .map { response =>
-        response.status match {
-          case OK        => true
-          case NOT_FOUND => false
-          case _         => false
-        }
-      }
-      .recover { case NonFatal(_) => false }
   }
 
-  def getPDF(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType)(using
-      HeaderCarrier
+  def getPDF(saoSubscriptionId: String, reference: String, documentType: SubmissionDocumentType, languageCode: String)(
+      using HeaderCarrier
   ): Future[Option[DownloadedPDF]] = {
 
     val response = documentType match {
       case SubmissionDocumentType.Notification =>
         pdfAccessConnector.getNotificationPDF(
           saoSubscriptionId = saoSubscriptionId,
-          notificationReference = reference
+          notificationReference = reference,
+          languageCode = languageCode
         )
 
       case SubmissionDocumentType.Certificate =>

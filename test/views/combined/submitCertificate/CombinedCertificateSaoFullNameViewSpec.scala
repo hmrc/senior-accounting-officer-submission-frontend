@@ -150,6 +150,7 @@ class CombinedCertificateSaoFullNameViewSpec extends ViewSpecBase[CombinedCertif
 object CombinedCertificateSaoFullNameViewSpec {
   val pageHeading       = "What is the name of the SAO responsible for the certificate?"
   val pageCaption       = "Submit a certificate"
-  val pageTitle: String = "What is the name of the SAO responsible for the certificate? - Submit a certificate"
-  val testInputValue    = "myTestInputValue"
+  val pageTitle: String =
+    "What is the name of the SAO responsible for the certificate? - Submit a notification and certificate"
+  val testInputValue = "myTestInputValue"
 }
