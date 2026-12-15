@@ -40,25 +40,28 @@ object UploadTemplateCsvSchema {
   val NotificationSectionExpected = "Notification"
   val CertificateSectionExpected  = "Certificate"
 
-  val ExpectedHeaders: Seq[String] = Seq(
-    "Company name",
-    "CRN",
-    "UTR",
-    "Company type (select one)",
-    "Company status (select one)",
-    "Financial year end (DD/MM/YYYY)",
-    "Corporation tax",
-    "VAT\n(Value added tax)",
-    "PAYE\n(Pay As You Earn)",
-    "Insurance premium tax",
-    "Stamp duty land tax",
-    "Stamp duty reserve tax",
-    "Petroleum revenue tax",
-    "Customs Duties",
-    "Excise Duties",
-    "Bank Levy",
-    "Certificate type",
-    "Your explanation should include:\n- why the SAO provided a qualified certificate\n- what went wrong with the tax accounting arrangements and why, not just a list of errors"
+  val ExpectedHeaders: Seq[(String, String)] = Seq(
+    ("Company name", "Enw’r cwmni"),
+    ("CRN", "CRN"),
+    ("UTR", "UTR"),
+    ("Company type (select one)", "Y math o gwmni (dewiswch un)"),
+    ("Company status (select one)", "Statws y cwmni (dewiswch un)"),
+    ("Financial year end (DD/MM/YYYY)", "Diwedd y flwyddyn ariannol (DD/MM/BBBB)"),
+    ("Corporation tax", "Treth Gorfforaeth"),
+    ("VAT\n(Value added tax)", "TAW \n(Treth Ar Werth)"),
+    ("PAYE\n(Pay As You Earn)", "TWE (Talu Wrth Ennill)"),
+    ("Insurance premium tax", "Treth premiwm yswiriant"),
+    ("Stamp duty land tax", "Treth dir y tollau stamp"),
+    ("Stamp duty reserve tax", "Treth tollau stamp wrth gefn"),
+    ("Petroleum revenue tax", "Treth refeniw petroliwm"),
+    ("Customs Duties", "Tollau Tramor"),
+    ("Excise Duties", "Tollau Ecséis"),
+    ("Bank Levy", "Ardoll Banc"),
+    ("Certificate type", "Certificate type"),
+    (
+      "Your explanation should include:\n- why the SAO provided a qualified certificate\n- what went wrong with the tax accounting arrangements and why, not just a list of errors",
+      "Your explanation should include:\n- why the SAO provided a qualified certificate\n- what went wrong with the tax accounting arrangements and why, not just a list of errors"
+    )
   )
 
   enum Column(val columnIndex: Int, val messageKey: String) {
