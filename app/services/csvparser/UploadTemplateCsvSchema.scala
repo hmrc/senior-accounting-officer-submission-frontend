@@ -60,7 +60,7 @@ object UploadTemplateCsvSchema {
     ("Certificate type", "Certificate type"),
     (
       "Your explanation should include:\n- why the SAO provided a qualified certificate\n- what went wrong with the tax accounting arrangements and why, not just a list of errors",
-      "Your explanation should include:\n- why the SAO provided a qualified certificate\n- what went wrong with the tax accounting arrangements and why, not just a list of errors"
+      "Dylai’ch esboniad gynnwys y canlynol:\n- pam y darparodd yr SAO dystysgrif gymwysedig\n- beth aeth o’i le gyda’r trefniadau cyfrifyddu treth a pham, nid dim ond rhestr o wallau"
     )
   )
 
