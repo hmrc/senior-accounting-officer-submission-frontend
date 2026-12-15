@@ -18,6 +18,7 @@ package views.certificate
 
 import base.ViewSpecBase
 import config.AppConfig
+import models.pdf.PDFStatus.{EnglishOnly, NoLanguagesAvailable}
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import views.html.certificate.CertificateConfirmationView
@@ -26,11 +27,13 @@ import CertificateConfirmationViewSpec.*
 
 class CertificateConfirmationViewSpec extends ViewSpecBase[CertificateConfirmationView] {
 
-  private def generateView(displayLink: Boolean): Document = Jsoup.parse(SUT(certificateRef, displayLink).toString)
-  private val appConfig                                    = app.injector.instanceOf[AppConfig]
+  private def generateView(displayLink: Boolean): Document =
+    val pdfStatus = if displayLink then EnglishOnly else NoLanguagesAvailable
+    Jsoup.parse(SUT(certificateRef, pdfStatus).toString)
+  private val appConfig = app.injector.instanceOf[AppConfig]
   "CertificateConfirmationView" - {
 
-    "when displayLink is true" - {
+    "when pdfStatus is EnglishOnly" - {
       val doc: Document = generateView(displayLink = true)
 
       doc.createTestsWithStandardPageElements(
@@ -108,7 +111,7 @@ class CertificateConfirmationViewSpec extends ViewSpecBase[CertificateConfirmati
       doc.createTestsWithOrWithoutError(hasError = false)
     }
 
-    "when displayLink is false" - {
+    "when pdfStatus is NoLanguagesAvailable" - {
       val doc: Document = generateView(displayLink = false)
 
       doc.createTestsWithStandardPageElements(

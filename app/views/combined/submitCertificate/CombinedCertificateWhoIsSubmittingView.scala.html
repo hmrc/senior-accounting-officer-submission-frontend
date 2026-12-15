@@ -27,7 +27,7 @@
 
 @(form: Form[?], mode: Mode)(using request: Request[?], messages: Messages)
 
-@layout(pageTitle = title(form, messages("certificateWhoIsSubmitting.title"), Some(messages("certificateWhoIsSubmitting.caption")))) {
+@layout(pageTitle = title(form, messages("certificateWhoIsSubmitting.title"), Some("section.combined"))) {
 
     @formHelper(action = submitCertificateRoutes.CombinedCertificateWhoIsSubmittingController.onSubmit(mode), Symbol("autoComplete") -> "off") {
 

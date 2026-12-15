@@ -27,7 +27,7 @@
 
 @(form: Form[?], mode: Mode)(using request: Request[?], messages: Messages)
 
-@layout(pageTitle = title(form, messages("certificateSaoFullName.title"), Some(messages("certificateSaoFullName.caption")))) {
+@layout(pageTitle = title(form, messages("certificateSaoFullName.title"), Some("section.combined"))) {
 
     @formHelper(action = submitCertificateRoutes.CombinedCertificateSaoFullNameController.onSubmit(mode)) {
 

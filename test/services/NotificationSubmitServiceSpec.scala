@@ -60,7 +60,7 @@ class NotificationSubmitServiceSpec extends SpecBase with GuiceOneAppPerSuite {
 
       running(application) {
         val SUT    = application.injector.instanceOf[NotificationSubmitService]
-        val result = SUT.submit(userAnswers, wipeNotificationData = true).futureValue
+        val result = SUT.submit(userAnswers, wipeNotificationData = true, languageCode = "cy").futureValue
         result mustBe Right(exampleNotificationReference)
       }
     }
@@ -73,7 +73,7 @@ class NotificationSubmitServiceSpec extends SpecBase with GuiceOneAppPerSuite {
 
       running(application) {
         val SUT    = application.injector.instanceOf[NotificationSubmitService]
-        val result = SUT.submit(userAnswers, wipeNotificationData = true).futureValue
+        val result = SUT.submit(userAnswers, wipeNotificationData = true, languageCode = "cy").futureValue
         result.isLeft mustBe true
         result.left.map(error => error.message mustBe expectedHttpFailureMessage)
       }
@@ -82,7 +82,7 @@ class NotificationSubmitServiceSpec extends SpecBase with GuiceOneAppPerSuite {
     def configureApplication(mockConnectorResponse: HttpResponse, mockRepositoryResponse: Boolean): Application = {
       val mockConnector = mock[ProtectedServiceConnector]
 
-      when(mockConnector.postNotification(any())(using any[HeaderCarrier]())) thenReturn Future.successful(
+      when(mockConnector.postNotification(any(), any())(using any[HeaderCarrier]())) thenReturn Future.successful(
         mockConnectorResponse
       )
 
@@ -120,7 +120,7 @@ class NotificationSubmitServiceSpec extends SpecBase with GuiceOneAppPerSuite {
 
       running(application) {
         val SUT    = application.injector.instanceOf[NotificationSubmitService]
-        val result = SUT.submitWithFaultTolerance(userAnswers).futureValue
+        val result = SUT.submitWithFaultTolerance(userAnswers, languageCode = "cy").futureValue
         result mustBe Right(exampleNotificationReference)
       }
     }
@@ -133,7 +133,7 @@ class NotificationSubmitServiceSpec extends SpecBase with GuiceOneAppPerSuite {
 
       running(application) {
         val SUT    = application.injector.instanceOf[NotificationSubmitService]
-        val result = SUT.submitWithFaultTolerance(userAnswers).futureValue
+        val result = SUT.submitWithFaultTolerance(userAnswers, languageCode = "cy").futureValue
         result.isLeft mustBe true
         result.left.map(error => error.message mustBe expectedHttpFailureMessage)
       }
@@ -142,7 +142,7 @@ class NotificationSubmitServiceSpec extends SpecBase with GuiceOneAppPerSuite {
     def configureApplication(mockConnectorResponse: HttpResponse, mockRepositoryResponse: Boolean): Application = {
       val mockConnector = mock[ProtectedServiceConnector]
 
-      when(mockConnector.postNotificationWithFaultTolerance(any())(using any[HeaderCarrier]())) thenReturn Future
+      when(mockConnector.postNotificationWithFaultTolerance(any(), any())(using any[HeaderCarrier]())) thenReturn Future
         .successful(
           mockConnectorResponse
         )

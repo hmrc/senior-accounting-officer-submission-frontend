@@ -154,7 +154,7 @@ class CombinedCertificateWhoIsSubmittingViewSpec extends ViewSpecBase[CombinedCe
 object CombinedCertificateWhoIsSubmittingViewSpec {
   val pageCaption             = "Submit a certificate"
   val pageHeading             = "Certificate submission and authorisation"
-  val pageTitle: String       = "Certificate submission and authorisation - Submit a certificate"
+  val pageTitle: String       = "Certificate submission and authorisation - Submit a notification and certificate"
   val paragraphs: Seq[String] = Seq(
     "HMRC needs to know if the certificate will be submitted by the SAO or by someone authorised to act on their behalf.",
     "The SAO must review and approve the certificate and authorise anyone submitting on their behalf."
