@@ -40,7 +40,9 @@ class UploadTemplateCsvParser @Inject() (
       notificationOnly: Boolean
   ): TemplateParseResult = {
     Try(parseCsvRows(csv)) match {
-      case Failure(err) =>
+      case Failure(err) => {
+        println("welsh template error")
+        println(err.toString)
         Invalid(
           Seq(
             TemplateParseError(
@@ -50,6 +52,7 @@ class UploadTemplateCsvParser @Inject() (
             )
           )
         )
+      }
 
       case Success(rows) =>
         val errors =
@@ -68,7 +71,12 @@ class UploadTemplateCsvParser @Inject() (
               given FutureDateHelper = dateHelper.futureDateHelper
               rowParser.parseDataRows(rows, notificationOnly)
             }
-          case nonEmpty => Invalid(nonEmpty)
+          case nonEmpty => {
+            println("welsh template error (non empty) - 1")
+            println(nonEmpty.toString())
+            Invalid(nonEmpty)
+          }
+
         }
     }
   }
