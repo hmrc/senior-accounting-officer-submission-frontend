@@ -212,9 +212,12 @@ enum CompanyType {
 object CompanyType {
   def fromString(value: String): Option[CompanyType] =
     value.trim match {
-      case normalized if normalized.equalsIgnoreCase("LTD") => Some(CompanyType.LTD)
-      case normalized if normalized.equalsIgnoreCase("PLC") => Some(CompanyType.PLC)
-      case _                                                => None
+      case normalized if normalized.equalsIgnoreCase("LTD") || normalized.equalsIgnoreCase("CYF (LTD)") =>
+        Some(CompanyType.LTD)
+      case normalized
+          if normalized.equalsIgnoreCase("PLC") || normalized.equalsIgnoreCase("Cwmni Cyfyngedig Cyhoeddus (PLC)") =>
+        Some(CompanyType.PLC)
+      case _ => None
     }
 
   given Format[CompanyType] = enumFormat(fromString)
@@ -230,11 +233,16 @@ enum CompanyStatus {
 object CompanyStatus {
   def fromString(value: String): Option[CompanyStatus] =
     value.trim match {
-      case normalized if normalized.equalsIgnoreCase("Active")         => Some(CompanyStatus.Active)
-      case normalized if normalized.equalsIgnoreCase("Dormant")        => Some(CompanyStatus.Dormant)
-      case normalized if normalized.equalsIgnoreCase("Administration") => Some(CompanyStatus.Administration)
-      case normalized if normalized.equalsIgnoreCase("Liquidation")    => Some(CompanyStatus.Liquidation)
-      case _                                                           => None
+      case normalized if normalized.equalsIgnoreCase("Active") || normalized.equalsIgnoreCase("Gweithredol") =>
+        Some(CompanyStatus.Active)
+      case normalized if normalized.equalsIgnoreCase("Dormant") || normalized.equalsIgnoreCase("Segur") =>
+        Some(CompanyStatus.Dormant)
+      case normalized
+          if normalized.equalsIgnoreCase("Administration") || normalized.equalsIgnoreCase("Yn nwylo’r gweinyddwyr") =>
+        Some(CompanyStatus.Administration)
+      case normalized if normalized.equalsIgnoreCase("Liquidation") || normalized.equalsIgnoreCase("Wedi’i ddatod") =>
+        Some(CompanyStatus.Liquidation)
+      case _ => None
     }
 
   given Format[CompanyStatus] = enumFormat(fromString)

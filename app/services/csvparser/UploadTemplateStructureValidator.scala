@@ -38,14 +38,14 @@ class UploadTemplateStructureValidator @Inject() () {
         val certificateSection  = cellValue(row, CertificateSectionIndex)
 
         Seq(
-          Option.when(notificationSection != NotificationSectionExpected)(
+          Option.when(!Set(NotificationSectionExpected, "Hysbysiad").contains(notificationSection))(
             TemplateParseError(
               line = SectionLineNumber,
               column = None,
               error = TemplateError.InvalidTemplateError
             )
           ),
-          Option.when(certificateSection != CertificateSectionExpected)(
+          Option.when(!Set(CertificateSectionExpected, "Tystysgrif").contains(certificateSection))(
             TemplateParseError(
               line = SectionLineNumber,
               column = None,
@@ -78,7 +78,7 @@ class UploadTemplateStructureValidator @Inject() () {
         )
 
         val headerErrors = ExpectedHeaders.zipWithIndex.collect {
-          case (expectedHeader, idx) if normaliseLineEnding(cellValue(row, idx)) != expectedHeader =>
+          case ((english, welsh), idx) if !Set(english, welsh).contains(normaliseLineEnding(cellValue(row, idx))) =>
 
             TemplateParseError(
               line = HeaderLineNumber,

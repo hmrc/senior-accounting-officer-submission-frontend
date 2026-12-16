@@ -83,5 +83,5 @@ class UploadTemplateCsvParser @Inject() (
 }
 
 object UploadTemplateCsvParser {
-  val ExpectedHeaders: Seq[String] = UploadTemplateCsvSchema.ExpectedHeaders
+  val ExpectedHeaders: Seq[(String, String)] = UploadTemplateCsvSchema.ExpectedHeaders
 }

@@ -97,6 +97,32 @@ class ParsedSubmissionRowSpec extends SpecBase {
       CertificateType.fromString("unQUALified").value mustBe CertificateType.Unqualified
     }
 
+    "must read Welsh company types and preserve canonical JSON output" in {
+      Seq("CYF (LTD)" -> CompanyType.LTD, "Cwmni Cyfyngedig Cyhoeddus (PLC)" -> CompanyType.PLC)
+        .foreach { case (label, expected) =>
+          Seq(label, s" $label ", label.toUpperCase(java.util.Locale.forLanguageTag("cy"))).foreach { input =>
+            CompanyType.fromString(input) mustBe Some(expected)
+            JsString(input).as[CompanyType] mustBe expected
+          }
+          Json.toJson(expected) mustBe JsString(expected.toString)
+        }
+    }
+
+    "must read Welsh company statuses and preserve canonical JSON output" in {
+      Seq(
+        "Gweithredol"            -> CompanyStatus.Active,
+        "Segur"                  -> CompanyStatus.Dormant,
+        "Yn nwylo’r gweinyddwyr" -> CompanyStatus.Administration,
+        "Wedi’i ddatod"          -> CompanyStatus.Liquidation
+      ).foreach { case (label, expected) =>
+        Seq(label, s" $label ", label.toUpperCase(java.util.Locale.forLanguageTag("cy"))).foreach { input =>
+          CompanyStatus.fromString(input) mustBe Some(expected)
+          JsString(input).as[CompanyStatus] mustBe expected
+        }
+        Json.toJson(expected) mustBe JsString(expected.toString)
+      }
+    }
+
     "must reject unknown enum values" in {
       JsString("OTHER").validate[CompanyType] mustBe JsError("Unknown enum value: OTHER")
       JsString("OTHER").validate[CompanyStatus] mustBe JsError("Unknown enum value: OTHER")
