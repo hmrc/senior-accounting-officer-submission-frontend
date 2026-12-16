@@ -100,7 +100,7 @@ class ParsedSubmissionRowSpec extends SpecBase {
     "must read Welsh company types and preserve canonical JSON output" in {
       Seq("CYF (LTD)" -> CompanyType.LTD, "Cwmni Cyfyngedig Cyhoeddus (PLC)" -> CompanyType.PLC)
         .foreach { case (label, expected) =>
-          Seq(label, s" $label ", label.toUpperCase(java.util.Locale.ROOT)).foreach { input =>
+          Seq(label, s" $label ", label.toUpperCase(java.util.Locale.forLanguageTag("cy"))).foreach { input =>
             CompanyType.fromString(input) mustBe Some(expected)
             JsString(input).as[CompanyType] mustBe expected
           }
@@ -115,7 +115,7 @@ class ParsedSubmissionRowSpec extends SpecBase {
         "Yn nwylo’r gweinyddwyr" -> CompanyStatus.Administration,
         "Wedi’i ddatod"          -> CompanyStatus.Liquidation
       ).foreach { case (label, expected) =>
-        Seq(label, s" $label ", label.toUpperCase(java.util.Locale.ROOT)).foreach { input =>
+        Seq(label, s" $label ", label.toUpperCase(java.util.Locale.forLanguageTag("cy"))).foreach { input =>
           CompanyStatus.fromString(input) mustBe Some(expected)
           JsString(input).as[CompanyStatus] mustBe expected
         }
