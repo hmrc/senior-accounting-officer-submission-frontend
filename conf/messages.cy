@@ -539,8 +539,8 @@ certificateSaoEmail.caption = Cyflwynwch dystysgrif
 certificateSaoEmail.heading = Beth yw’r cyfeiriad e-bost ar gyfer {0}?
 certificateSaoEmail.hint = Byddwn ond yn defnyddio hwn i gysylltu â’r SAO ynghylch y dystysgrif
 certificateSaoEmail.checkYourAnswersLabel = Cyfeiriad e-bost yr SAO
-certificateSaoEmail.error.required = Nodwch gyfeiriad e-bost yr SAO 
-certificateSaoEmail.error.format = Mae’n rhaid i’r cyfeiriad e-bost fod yn y fformat cywir, er enghraifft enw@enghraifft.com
+certificateSaoEmail.error.required = Nodwch gyfeiriad e-bost yr SAO
+certificateSaoEmail.error.format = Mae’n rhaid i’r cyfeiriad e-bost fod yn y fformat cywir, er enghraifft enw@enghraifft.com
 certificateSaoEmail.error.length = Mae’n rhaid i’r cyfeiriad e-bost fod yn 254 o gymeriadau neu lai
 certificateSaoEmail.change.hidden = cyfeiriad e-bost yr SAO
 
@@ -549,7 +549,7 @@ certificateSaoFullName.heading = Beth yw enw’r SAO sy’n gyfrifol am y dystys
 certificateSaoFullName.caption = Cyflwynwch dystysgrif
 certificateSaoFullName.checkYourAnswersLabel = Enw’r SAO
 certificateSaoFullName.error.required = Nodwch enw’r SAO sy’n gyfrifol am y dystysgrif
-certificateSaoFullName.error.length = Mae’n rhaid i’ch enw fod yn 105 o gymeriadau neu lai
+certificateSaoFullName.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
 certificateSaoFullName.error.invalidSymbols = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
 certificateSaoFullName.change.hidden = enw’r SAO
 
@@ -609,7 +609,7 @@ certificateWhoIsSubmitting.sao = Yr SAO
 certificateWhoIsSubmitting.label = Pwy sy’n cyflwyno’r dystysgrif?
 certificateWhoIsSubmitting.standIn = Person sydd wedi’i awdurdodi i gyflwyno ar ran yr SAO
 certificateWhoIsSubmitting.checkYourAnswersLabel = Pwy sy’n cyflwyno’r dystysgrif?
-certificateWhoIsSubmitting.error.required = Select who is submitting the certificate
+certificateWhoIsSubmitting.error.required = Dewiswch pwy sy’n cyflwyno’r dystysgrif
 certificateWhoIsSubmitting.change.hidden = pwy sy’n cyflwyno’r dystysgrif
 
 certificateCheckYourAnswers.title = Gwiriwch eich atebion – Cyflwynwch dystysgrif
@@ -633,7 +633,7 @@ certificateDeclarationSao.list1.item2 = chi yw’r SAO sy’n cyflwyno’r dysty
 certificateDeclarationSao.inset.text = If you realise the information you submitted is incorrect, contact HMRC using your usual compliance contact or existing support channels.
 certificateDeclarationSao.button = Cadarnhau
 certificateDeclarationSao.checkYourAnswersLabel = Enw’r SAO ar y datganiad
-certificateDeclarationSao.error.required = Enter the name of the SAO authorised to submit the certificate
+certificateDeclarationSao.error.required = Nodwch enw’r SAO sydd wedi’i awdurdodi i gyflwyno’r dystysgrif
 certificateDeclarationSao.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
 certificateDeclarationSao.error.invalidSymbols = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
 certificateDeclarationSao.change.hidden = enw’r SAO ar y datganiad
