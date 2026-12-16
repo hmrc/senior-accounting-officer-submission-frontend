@@ -457,7 +457,7 @@ notificationMultiSaoPreviousOfficerEndDate.error.required.two = The date must in
 notificationMultiSaoPreviousOfficerEndDate.error.required = The date must include a {0}
 notificationMultiSaoPreviousOfficerEndDate.error.invalid = End date of the SAO must be a real date
 notificationMultiSaoPreviousOfficerEndDate.error.notPastDate = End date of the SAO must be in the past
-notificationMultiSaoPreviousOfficerEndDate.error.endDateBeforeStartDate = The end date must be the same as or after the start date
+notificationMultiSaoPreviousOfficerEndDate.error.endDateBeforeStartDate = Mae’n rhaid i’r dyddiad dod i ben fod yr un peth â’r dyddiad dechrau neu ar ôl y dyddiad dechrau
 notificationMultiSaoPreviousOfficerEndDate.change.hidden = y dyddiad y gorffennodd yr SAO cyn yr un olaf ohonynt
 
 confirmYourNotification.title = Cadarnhewch eich hysbysiad
@@ -530,8 +530,8 @@ certificateAdditionalInformation.list1.item1 = statws cwmni yn newid, fel mynd y
 certificateAdditionalInformation.list1.item2 = unrhyw beth arall sy’n berthnasol i’r SAO neu’r cwmnïau ar y rhestr
 certificateAdditionalInformation.label = Oes unrhyw beth arall y dylen ni ei wybod am eich tystysgrif?
 certificateAdditionalInformation.checkYourAnswersLabel = Gwybodaeth ychwanegol am eich tystysgrif
-certificateAdditionalInformation.error.required = Enter information about your certificate, or select skip if there’s nothing to add
-certificateAdditionalInformation.error.length = Additional information about your certificate must be 5000 characters or less
+certificateAdditionalInformation.error.required = Nodwch wybodaeth am eich tystysgrif, neu dewiswch ‘Neidio ymlaen’ os nad oes gennych ddim byd i’w ychwanegu
+certificateAdditionalInformation.error.length = Mae’n rhaid i wybodaeth ychwanegol am eich tystysgrif fod yn 5,000 o gymeriadau neu lai
 certificateAdditionalInformation.change.hidden = yr wybodaeth ychwanegol am eich tystysgrif
 
 certificateSaoEmail.title = What is the email address for the SAO?
@@ -540,8 +540,8 @@ certificateSaoEmail.heading = Beth yw’r cyfeiriad e-bost ar gyfer {0}?
 certificateSaoEmail.hint = Byddwn ond yn defnyddio hwn i gysylltu â’r SAO ynghylch y dystysgrif
 certificateSaoEmail.checkYourAnswersLabel = Cyfeiriad e-bost yr SAO
 certificateSaoEmail.error.required = Nodwch gyfeiriad e-bost yr SAO 
-certificateSaoEmail.error.format = Email address must be in the correct format, like name@example.com
-certificateSaoEmail.error.length = Email address must be 254 characters or less
+certificateSaoEmail.error.format = Mae’n rhaid i’r cyfeiriad e-bost fod yn y fformat cywir, er enghraifft enw@enghraifft.com
+certificateSaoEmail.error.length = Mae’n rhaid i’r cyfeiriad e-bost fod yn 254 o gymeriadau neu lai
 certificateSaoEmail.change.hidden = cyfeiriad e-bost yr SAO
 
 certificateSaoFullName.title = Beth yw enw’r SAO sy’n gyfrifol am y dystysgrif?
@@ -584,7 +584,14 @@ certificateDeclarationStandIn.standInName = StandInName
 certificateDeclarationStandIn.saoName = SaoName
 
 certificateDeclarationStandIn.checkYourAnswersLabel = Enw awdurdodedig ar y datganiad
-
+certificateDeclarationStandIn.error.standInName.required = Nodwch eich enw llawn
+certificateDeclarationStandIn.error.saoName.required = Nodwch enw’r SAO a wnaeth eich awdurdodi i gyflwyno’r dystysgrif
+certificateDeclarationStandIn.error.standInName.length = Mae’n rhaid i’ch enw fod yn 105 o gymeriadau neu lai
+certificateDeclarationStandIn.error.saoName.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
+certificateDeclarationStandIn.error.standInName.invalidChars = Mae’n rhaid i'ch enw beidio â chynnwys <, > na "
+certificateDeclarationStandIn.error.saoName.invalidChars = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
+certificateDeclarationStandIn.change.hidden.standInName = The authorised name of the SAO on the declaration
+certificateDeclarationStandIn.change.hidden.saoName = enw’r SAO ar y datganiad
 
 
 
@@ -627,8 +634,8 @@ certificateDeclarationSao.inset.text = If you realise the information you submit
 certificateDeclarationSao.button = Cadarnhau
 certificateDeclarationSao.checkYourAnswersLabel = Enw’r SAO ar y datganiad
 certificateDeclarationSao.error.required = Enter the name of the SAO authorised to submit the certificate
-certificateDeclarationSao.error.length = Name of the SAO must be 105 characters or less
-certificateDeclarationSao.error.invalidSymbols = Name of the SAO must not include <, > or "
+certificateDeclarationSao.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
+certificateDeclarationSao.error.invalidSymbols = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
 certificateDeclarationSao.change.hidden = enw’r SAO ar y datganiad
 
 submissionType.caption = Cyflwyniad newydd
