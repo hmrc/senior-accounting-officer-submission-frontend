@@ -33,6 +33,8 @@ import java.time.{Clock, LocalDate}
 
 class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
 
+  private val englishHeaders = UploadTemplateCsvParser.ExpectedHeaders.map(_._1)
+
   private val parser                           = app.injector.instanceOf[UploadTemplateCsvParser]
   private val dateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
@@ -141,7 +143,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
     ""
   )
 
-  private val blankDataRow: Seq[String] = Seq.fill(UploadTemplateCsvParser.ExpectedHeaders.length)("")
+  private val blankDataRow: Seq[String] = Seq.fill(englishHeaders.length)("")
 
   private def toCsv(rows: Seq[Seq[String]]): String =
     rows.map(row => row.map(escapeCsv).mkString(",")).mkString("\n")
@@ -152,10 +154,26 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
 
   "UploadTemplateCsvParser.parse" - {
 
+    "must parse Welsh headers and section labels like the English template" in {
+      val welshSections = sectionRows.map(_.map {
+        case "Notification" => "Hysbysiad"
+        case "Certificate"  => "Tystysgrif"
+        case value          => value
+      })
+      val english = toCsv(descriptiveRows ++ sectionRows ++ Seq(englishHeaders, validQualifiedDataRow))
+      val welsh   = toCsv(
+        descriptiveRows ++ welshSections ++ Seq(
+          UploadTemplateCsvParser.ExpectedHeaders.map(_._2),
+          validQualifiedDataRow
+        )
+      )
+      parser.parse(welsh, notificationOnly = false) mustBe parser.parse(english, notificationOnly = false)
+    }
+
     "must accept exactly the configured number of non-empty data rows" in {
       val csv = toCsv(
         descriptiveRows ++ sectionRows ++
-          Seq(UploadTemplateCsvParser.ExpectedHeaders) ++ Seq.fill(1000)(validQualifiedDataRow)
+          Seq(englishHeaders) ++ Seq.fill(1000)(validQualifiedDataRow)
       )
 
       parser.parse(csv, notificationOnly = false) match {
@@ -167,7 +185,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
     "must reject one non-empty data row over the configured limit" in {
       val csv = toCsv(
         descriptiveRows ++ sectionRows ++
-          Seq(UploadTemplateCsvParser.ExpectedHeaders) ++ Seq.fill(1001)(validQualifiedDataRow)
+          Seq(englishHeaders) ++ Seq.fill(1001)(validQualifiedDataRow)
       )
 
       parser.parse(csv, notificationOnly = true) mustBe
@@ -177,7 +195,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
     "must ignore blank data rows when enforcing the limit" in {
       val csv = toCsv(
         descriptiveRows ++ sectionRows ++
-          Seq(UploadTemplateCsvParser.ExpectedHeaders) ++ Seq.fill(1000)(validQualifiedDataRow) ++
+          Seq(englishHeaders) ++ Seq.fill(1000)(validQualifiedDataRow) ++
           Seq.fill(20)(blankDataRow)
       )
 
@@ -193,7 +211,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
         val configuredParser = configuredApp.injector.instanceOf[UploadTemplateCsvParser]
         val csv              = toCsv(
           descriptiveRows ++ sectionRows ++
-            Seq(UploadTemplateCsvParser.ExpectedHeaders) ++ Seq.fill(3)(validQualifiedDataRow)
+            Seq(englishHeaders) ++ Seq.fill(3)(validQualifiedDataRow)
         )
 
         configuredParser.parse(csv, notificationOnly = false) mustBe
@@ -205,7 +223,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
       val csv = toCsv(
         descriptiveRows ++
           sectionRows ++
-          Seq(UploadTemplateCsvParser.ExpectedHeaders, validQualifiedDataRow)
+          Seq(englishHeaders, validQualifiedDataRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -227,7 +245,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
       val csv = toCsv(
         descriptiveRows ++
           sectionRows ++
-          Seq(UploadTemplateCsvParser.ExpectedHeaders, blankDataRow, validQualifiedDataRow)
+          Seq(englishHeaders, blankDataRow, validQualifiedDataRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -249,7 +267,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
       val csv = toCsv(
         descriptiveRows ++
           sectionRows ++
-          Seq(UploadTemplateCsvParser.ExpectedHeaders, validUnqualifiedDataRow)
+          Seq(englishHeaders, validUnqualifiedDataRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -274,7 +292,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
       val csv = toCsv(
         descriptiveRows ++
           sectionRows ++
-          Seq(UploadTemplateCsvParser.ExpectedHeaders, rowWithBlankCrn)
+          Seq(englishHeaders, rowWithBlankCrn)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -298,7 +316,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
       val autoQualifiedRow = validQualifiedDataRow.updated(16, "")
 
       val csv = toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, autoQualifiedRow)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, autoQualifiedRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -322,7 +340,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
           Seq(
             Seq("", "Wrong", "", "", "", "", "AlsoWrong"),
             sectionRows(1),
-            UploadTemplateCsvParser.ExpectedHeaders,
+            englishHeaders,
             validQualifiedDataRow
           )
       )
@@ -341,7 +359,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
     "must return errors when a descriptive row is missing" in {
       val csv = toCsv(
         descriptiveRows.take(9) ++ sectionRows ++
-          Seq(UploadTemplateCsvParser.ExpectedHeaders, validQualifiedDataRow)
+          Seq(englishHeaders, validQualifiedDataRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -356,7 +374,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
     }
 
     "must return errors when headers do not exactly match" in {
-      val badHeaders = UploadTemplateCsvParser.ExpectedHeaders.updated(2, "Company UTR BAD")
+      val badHeaders = englishHeaders.updated(2, "Company UTR BAD")
 
       val csv = toCsv(
         descriptiveRows ++ sectionRows ++ Seq(badHeaders, validQualifiedDataRow)
@@ -376,7 +394,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
       val rowWithExtraColumn = validQualifiedDataRow :+ "unexpected"
 
       val csv = toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, rowWithExtraColumn)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, rowWithExtraColumn)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -410,7 +428,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
         .updated(17, "")
 
       val csv = toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, badRow)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, badRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -437,7 +455,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
         .updated(5, LocalDate.now(app.injector.instanceOf[Clock]).format(dateFormatter))
 
       val csv = toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, badRow)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, badRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -457,7 +475,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
         .updated(5, LocalDate.now(app.injector.instanceOf[Clock]).plusDays(1).format(dateFormatter))
 
       val csv = toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, badRow)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, badRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -477,7 +495,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
         .updated(17, generateAlphanumeric(5001))
 
       val csv = toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, badRow)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, badRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -497,7 +515,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
         .updated(17, generateAlphanumeric(1))
 
       val csv = toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, badRow)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, badRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -516,7 +534,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
       val badRow = validUnqualifiedDataRow.updated(16, "")
 
       val csv = toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, badRow)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, badRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -533,7 +551,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
       val badRow = validQualifiedDataRow.updated(16, "unqualified")
 
       val csv = toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, badRow)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, badRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -550,7 +568,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
       val badRow = validUnqualifiedDataRow.updated(16, "qualified")
 
       val csv = toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, badRow)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, badRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
@@ -567,7 +585,7 @@ class UploadTemplateCsvParserSpec extends SpecBase with GuiceOneAppPerSuite {
       val quotedRow = validQualifiedDataRow.updated(17, "Line1, with comma\nLine2")
 
       val csv = "\uFEFF" + toCsv(
-        descriptiveRows ++ sectionRows ++ Seq(UploadTemplateCsvParser.ExpectedHeaders, quotedRow)
+        descriptiveRows ++ sectionRows ++ Seq(englishHeaders, quotedRow)
       )
 
       val result = parser.parse(csv, notificationOnly = false)
