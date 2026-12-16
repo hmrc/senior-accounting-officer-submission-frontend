@@ -457,7 +457,7 @@ notificationMultiSaoPreviousOfficerEndDate.error.required.two = The date must in
 notificationMultiSaoPreviousOfficerEndDate.error.required = The date must include a {0}
 notificationMultiSaoPreviousOfficerEndDate.error.invalid = End date of the SAO must be a real date
 notificationMultiSaoPreviousOfficerEndDate.error.notPastDate = End date of the SAO must be in the past
-notificationMultiSaoPreviousOfficerEndDate.error.endDateBeforeStartDate = Mae’n rhaid i’r dyddiad dod i ben fod yr un peth â’r dyddiad dechrau neu ar ôl y dyddiad dechrau
+notificationMultiSaoPreviousOfficerEndDate.error.endDateBeforeStartDate = The end date must be the same as or after the start date
 notificationMultiSaoPreviousOfficerEndDate.change.hidden = y dyddiad y gorffennodd yr SAO cyn yr un olaf ohonynt
 
 confirmYourNotification.title = Cadarnhewch eich hysbysiad
