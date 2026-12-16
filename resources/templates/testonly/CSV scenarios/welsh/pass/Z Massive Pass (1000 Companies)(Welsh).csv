@@ -1,0 +1,1019 @@
+﻿"Templed cyflwyno’r SAO. Defnyddiwch y templed hwn i gyflwyno’ch hysbysiad neu eich tystysgrif. Rhestrwch yr holl gwmnïau yn eich grŵp. Cwblhewch un rhes fesul cwmni. Gallwch ychwanegu mwy nag un rhes, yn ôl angen.
+
+",,,,,,,,,,,,,,,,,
+Sut i lenwi’r templed hwn,,,,,,,,,,,,,,,,,
+1. Colofnau’r hysbysiad (A i F): Dechreuwch drwy nodi manylion eich cwmni. Defnyddiwch y gwymplen i ddewis y math o gwmni a’i statws.,,,,,,,,,,,,,,,,,
+2. Colofnau’r dystysgrif (G i P): Marciwch unrhyw gyfundrefnau treth gydag x pan nad oedd gan y cwmni drefniadau cyfrifyddu treth priodol. Gadewch bob un o golofnau’r cyfundrefnau treth eraill yn wag.,,,,,,,,,,,,,,,,,
+"3. Colofn y dystysgrif (Q): Bydd y math o dystysgrif yn dangos yn gymwysedig yn awtomatig os oes unrhyw gyfundrefn wedi’i marcio. Os na fydd unrhyw gyfundrefnau wedi’u marcio, bydd y math o dystysgrif yn dangos fel heb fod yn gymwysedig.",,,,,,,,,,,,,,,,,
+4. Colofn y dystysgrif (R): Mae’n rhaid i chi ychwanegu esboniad os yw’r dystysgrif yn gymwysedig ac mae cyfundrefn dreth wedi’i marcio gydag x. Rhowch gymaint o fanylion â phosibl.,,,,,,,,,,,,,,,,,
+5. Tystysgrif heb fod yn gymwysedig: Gallwch ychwanegu gwybodaeth ychwanegol am eich tystysgrif sydd heb fod yn gymwysedig yn y gwasanaeth ar ôl uwchlwytho’r templed.,,,,,,,,,,,,,,,,,
+"6. Pwysig: Cyn i chi uwchlwytho’r templed, mae’n rhaid i chi gadw’r templed fel ffeil CSV (‘comma delimited’) (.csv). Wrth ei chadw, dewiswch yr opsiwn i allforio’r llyfr gwaith cyfan fel CSV.",,,,,,,,,,,,,,,,,
+"7. Pwysig: Peidiwch â newid penawdau’r colofnau na strwythur y templed. Os gwnewch hynny, bydd y broses uwchlwytho’n methu.",,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,
+,Hysbysiad,,,,,Tystysgrif,,,,,,,,,,,
+,,,,,,Marciwch unrhyw gyfundrefnau treth gydag x pan nad oedd gan y cwmni drefniadau cyfrifyddu treth priodol.,,,,,,,,,,,Esboniwch pam mae’r dystysgrif yn un cymwysedig
+Enw’r cwmni,CRN,UTR,Y math o gwmni (dewiswch un),Statws y cwmni (dewiswch un),Diwedd y flwyddyn ariannol (DD/MM/BBBB),Treth Gorfforaeth,"TAW 
+(Treth Ar Werth)",TWE (Talu Wrth Ennill),Treth premiwm yswiriant,Treth dir y tollau stamp,Treth tollau stamp wrth gefn,Treth refeniw petroliwm,Tollau Tramor,Tollau Ecséis,Ardoll Banc,Certificate type,"
+Dylai’ch esboniad gynnwys y canlynol:
+- pam y darparodd yr SAO dystysgrif gymwysedig
+- beth aeth o’i le gyda’r trefniadau cyfrifyddu treth a pham, nid dim ond rhestr o wallau"
+Z Massive Valid Company 0001,1,1000000001,CYF (LTD),Segur,02/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0002,2,1000000002,CYF (LTD),Yn nwylo’r gweinyddwyr,03/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0003,3,1000000003,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0004,4,1000000004,CYF (LTD),Gweithredol,05/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0005,5,1000000005,CYF (LTD),Segur,06/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 5
+Z Massive Valid Company 0006,6,1000000006,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0007,7,1000000007,CYF (LTD),Wedi’i ddatod,08/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0008,8,1000000008,CYF (LTD),Gweithredol,09/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0009,9,1000000009,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0010,10,1000000010,CYF (LTD),Yn nwylo’r gweinyddwyr,11/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 10
+Z Massive Valid Company 0011,11,1000000011,CYF (LTD),Wedi’i ddatod,12/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0012,12,1000000012,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0013,13,1000000013,CYF (LTD),Segur,14/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0014,14,1000000014,CYF (LTD),Yn nwylo’r gweinyddwyr,15/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0015,15,1000000015,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 15
+Z Massive Valid Company 0016,16,1000000016,CYF (LTD),Gweithredol,17/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0017,17,1000000017,CYF (LTD),Segur,18/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0018,18,1000000018,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0019,19,1000000019,CYF (LTD),Wedi’i ddatod,20/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0020,20,1000000020,CYF (LTD),Gweithredol,21/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 20
+Z Massive Valid Company 0021,21,1000000021,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0022,22,1000000022,CYF (LTD),Yn nwylo’r gweinyddwyr,23/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0023,23,1000000023,CYF (LTD),Wedi’i ddatod,24/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0024,24,1000000024,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0025,25,1000000025,CYF (LTD),Segur,26/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 25
+Z Massive Valid Company 0026,26,1000000026,CYF (LTD),Yn nwylo’r gweinyddwyr,27/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0027,27,1000000027,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0028,28,1000000028,CYF (LTD),Gweithredol,01/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0029,29,1000000029,CYF (LTD),Segur,02/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0030,30,1000000030,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 30
+Z Massive Valid Company 0031,31,1000000031,CYF (LTD),Wedi’i ddatod,04/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0032,32,1000000032,CYF (LTD),Gweithredol,05/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0033,33,1000000033,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0034,34,1000000034,CYF (LTD),Yn nwylo’r gweinyddwyr,07/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0035,35,1000000035,CYF (LTD),Wedi’i ddatod,08/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 35
+Z Massive Valid Company 0036,36,1000000036,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0037,37,1000000037,CYF (LTD),Segur,10/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0038,38,1000000038,CYF (LTD),Yn nwylo’r gweinyddwyr,11/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0039,39,1000000039,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0040,40,1000000040,CYF (LTD),Gweithredol,13/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 40
+Z Massive Valid Company 0041,41,1000000041,CYF (LTD),Segur,14/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0042,42,1000000042,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0043,43,1000000043,CYF (LTD),Wedi’i ddatod,16/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0044,44,1000000044,CYF (LTD),Gweithredol,17/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0045,45,1000000045,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 45
+Z Massive Valid Company 0046,46,1000000046,CYF (LTD),Yn nwylo’r gweinyddwyr,19/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0047,47,1000000047,CYF (LTD),Wedi’i ddatod,20/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0048,48,1000000048,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0049,49,1000000049,CYF (LTD),Segur,22/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0050,50,1000000050,CYF (LTD),Yn nwylo’r gweinyddwyr,23/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 50
+Z Massive Valid Company 0051,51,1000000051,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0052,52,1000000052,CYF (LTD),Gweithredol,25/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0053,53,1000000053,CYF (LTD),Segur,26/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0054,54,1000000054,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0055,55,1000000055,CYF (LTD),Wedi’i ddatod,28/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 55
+Z Massive Valid Company 0056,56,1000000056,CYF (LTD),Gweithredol,01/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0057,57,1000000057,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0058,58,1000000058,CYF (LTD),Yn nwylo’r gweinyddwyr,03/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0059,59,1000000059,CYF (LTD),Wedi’i ddatod,04/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0060,60,1000000060,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 60
+Z Massive Valid Company 0061,61,1000000061,CYF (LTD),Segur,06/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0062,62,1000000062,CYF (LTD),Yn nwylo’r gweinyddwyr,07/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0063,63,1000000063,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0064,64,1000000064,CYF (LTD),Gweithredol,09/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0065,65,1000000065,CYF (LTD),Segur,10/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 65
+Z Massive Valid Company 0066,66,1000000066,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0067,67,1000000067,CYF (LTD),Wedi’i ddatod,12/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0068,68,1000000068,CYF (LTD),Gweithredol,13/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0069,69,1000000069,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0070,70,1000000070,CYF (LTD),Yn nwylo’r gweinyddwyr,15/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 70
+Z Massive Valid Company 0071,71,1000000071,CYF (LTD),Wedi’i ddatod,16/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0072,72,1000000072,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0073,73,1000000073,CYF (LTD),Segur,18/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0074,74,1000000074,CYF (LTD),Yn nwylo’r gweinyddwyr,19/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0075,75,1000000075,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 75
+Z Massive Valid Company 0076,76,1000000076,CYF (LTD),Gweithredol,21/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0077,77,1000000077,CYF (LTD),Segur,22/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0078,78,1000000078,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0079,79,1000000079,CYF (LTD),Wedi’i ddatod,24/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0080,80,1000000080,CYF (LTD),Gweithredol,25/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 80
+Z Massive Valid Company 0081,81,1000000081,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0082,82,1000000082,CYF (LTD),Yn nwylo’r gweinyddwyr,27/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0083,83,1000000083,CYF (LTD),Wedi’i ddatod,28/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0084,84,1000000084,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0085,85,1000000085,CYF (LTD),Segur,02/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 85
+Z Massive Valid Company 0086,86,1000000086,CYF (LTD),Yn nwylo’r gweinyddwyr,03/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0087,87,1000000087,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0088,88,1000000088,CYF (LTD),Gweithredol,05/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0089,89,1000000089,CYF (LTD),Segur,06/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0090,90,1000000090,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 90
+Z Massive Valid Company 0091,91,1000000091,CYF (LTD),Wedi’i ddatod,08/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0092,92,1000000092,CYF (LTD),Gweithredol,09/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0093,93,1000000093,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0094,94,1000000094,CYF (LTD),Yn nwylo’r gweinyddwyr,11/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0095,95,1000000095,CYF (LTD),Wedi’i ddatod,12/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 95
+Z Massive Valid Company 0096,96,1000000096,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0097,97,1000000097,CYF (LTD),Segur,14/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0098,98,1000000098,CYF (LTD),Yn nwylo’r gweinyddwyr,15/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0099,99,1000000099,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0100,100,1000000100,CYF (LTD),Gweithredol,17/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 100
+Z Massive Valid Company 0101,101,1000000101,CYF (LTD),Segur,18/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0102,102,1000000102,CYF (LTD),Yn nwylo’r gweinyddwyr,19/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0103,103,1000000103,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0104,104,1000000104,CYF (LTD),Gweithredol,21/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0105,105,1000000105,CYF (LTD),Segur,22/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 105
+Z Massive Valid Company 0106,106,1000000106,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0107,107,1000000107,CYF (LTD),Wedi’i ddatod,24/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0108,108,1000000108,CYF (LTD),Gweithredol,25/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0109,109,1000000109,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0110,110,1000000110,CYF (LTD),Yn nwylo’r gweinyddwyr,27/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 110
+Z Massive Valid Company 0111,111,1000000111,CYF (LTD),Wedi’i ddatod,28/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0112,112,1000000112,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0113,113,1000000113,CYF (LTD),Segur,02/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0114,114,1000000114,CYF (LTD),Yn nwylo’r gweinyddwyr,03/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0115,115,1000000115,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 115
+Z Massive Valid Company 0116,116,1000000116,CYF (LTD),Gweithredol,05/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0117,117,1000000117,CYF (LTD),Segur,06/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0118,118,1000000118,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0119,119,1000000119,CYF (LTD),Wedi’i ddatod,08/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0120,120,1000000120,CYF (LTD),Gweithredol,09/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 120
+Z Massive Valid Company 0121,121,1000000121,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0122,122,1000000122,CYF (LTD),Yn nwylo’r gweinyddwyr,11/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0123,123,1000000123,CYF (LTD),Wedi’i ddatod,12/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0124,124,1000000124,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0125,125,1000000125,CYF (LTD),Segur,14/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 125
+Z Massive Valid Company 0126,126,1000000126,CYF (LTD),Yn nwylo’r gweinyddwyr,15/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0127,127,1000000127,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0128,128,1000000128,CYF (LTD),Gweithredol,17/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0129,129,1000000129,CYF (LTD),Segur,18/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0130,130,1000000130,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 130
+Z Massive Valid Company 0131,131,1000000131,CYF (LTD),Wedi’i ddatod,20/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0132,132,1000000132,CYF (LTD),Gweithredol,21/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0133,133,1000000133,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0134,134,1000000134,CYF (LTD),Yn nwylo’r gweinyddwyr,23/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0135,135,1000000135,CYF (LTD),Wedi’i ddatod,24/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 135
+Z Massive Valid Company 0136,136,1000000136,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0137,137,1000000137,CYF (LTD),Segur,26/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0138,138,1000000138,CYF (LTD),Yn nwylo’r gweinyddwyr,27/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0139,139,1000000139,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0140,140,1000000140,CYF (LTD),Gweithredol,01/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 140
+Z Massive Valid Company 0141,141,1000000141,CYF (LTD),Segur,02/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0142,142,1000000142,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0143,143,1000000143,CYF (LTD),Wedi’i ddatod,04/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0144,144,1000000144,CYF (LTD),Gweithredol,05/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0145,145,1000000145,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 145
+Z Massive Valid Company 0146,146,1000000146,CYF (LTD),Yn nwylo’r gweinyddwyr,07/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0147,147,1000000147,CYF (LTD),Wedi’i ddatod,08/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0148,148,1000000148,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0149,149,1000000149,CYF (LTD),Segur,10/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0150,150,1000000150,CYF (LTD),Yn nwylo’r gweinyddwyr,11/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 150
+Z Massive Valid Company 0151,151,1000000151,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0152,152,1000000152,CYF (LTD),Gweithredol,13/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0153,153,1000000153,CYF (LTD),Segur,14/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0154,154,1000000154,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0155,155,1000000155,CYF (LTD),Wedi’i ddatod,16/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 155
+Z Massive Valid Company 0156,156,1000000156,CYF (LTD),Gweithredol,17/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0157,157,1000000157,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0158,158,1000000158,CYF (LTD),Yn nwylo’r gweinyddwyr,19/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0159,159,1000000159,CYF (LTD),Wedi’i ddatod,20/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0160,160,1000000160,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 160
+Z Massive Valid Company 0161,161,1000000161,CYF (LTD),Segur,22/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0162,162,1000000162,CYF (LTD),Yn nwylo’r gweinyddwyr,23/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0163,163,1000000163,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0164,164,1000000164,CYF (LTD),Gweithredol,25/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0165,165,1000000165,CYF (LTD),Segur,26/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 165
+Z Massive Valid Company 0166,166,1000000166,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0167,167,1000000167,CYF (LTD),Wedi’i ddatod,28/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0168,168,1000000168,CYF (LTD),Gweithredol,01/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0169,169,1000000169,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0170,170,1000000170,CYF (LTD),Yn nwylo’r gweinyddwyr,03/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 170
+Z Massive Valid Company 0171,171,1000000171,CYF (LTD),Wedi’i ddatod,04/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0172,172,1000000172,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0173,173,1000000173,CYF (LTD),Segur,06/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0174,174,1000000174,CYF (LTD),Yn nwylo’r gweinyddwyr,07/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0175,175,1000000175,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 175
+Z Massive Valid Company 0176,176,1000000176,CYF (LTD),Gweithredol,09/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0177,177,1000000177,CYF (LTD),Segur,10/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0178,178,1000000178,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0179,179,1000000179,CYF (LTD),Wedi’i ddatod,12/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0180,180,1000000180,CYF (LTD),Gweithredol,13/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 180
+Z Massive Valid Company 0181,181,1000000181,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0182,182,1000000182,CYF (LTD),Yn nwylo’r gweinyddwyr,15/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0183,183,1000000183,CYF (LTD),Wedi’i ddatod,16/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0184,184,1000000184,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0185,185,1000000185,CYF (LTD),Segur,18/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 185
+Z Massive Valid Company 0186,186,1000000186,CYF (LTD),Yn nwylo’r gweinyddwyr,19/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0187,187,1000000187,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0188,188,1000000188,CYF (LTD),Gweithredol,21/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0189,189,1000000189,CYF (LTD),Segur,22/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0190,190,1000000190,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 190
+Z Massive Valid Company 0191,191,1000000191,CYF (LTD),Wedi’i ddatod,24/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0192,192,1000000192,CYF (LTD),Gweithredol,25/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0193,193,1000000193,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0194,194,1000000194,CYF (LTD),Yn nwylo’r gweinyddwyr,27/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0195,195,1000000195,CYF (LTD),Wedi’i ddatod,28/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 195
+Z Massive Valid Company 0196,196,1000000196,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0197,197,1000000197,CYF (LTD),Segur,02/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0198,198,1000000198,CYF (LTD),Yn nwylo’r gweinyddwyr,03/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0199,199,1000000199,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0200,200,1000000200,CYF (LTD),Gweithredol,05/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 200
+Z Massive Valid Company 0201,201,1000000201,CYF (LTD),Segur,06/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0202,202,1000000202,CYF (LTD),Yn nwylo’r gweinyddwyr,07/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0203,203,1000000203,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0204,204,1000000204,CYF (LTD),Gweithredol,09/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0205,205,1000000205,CYF (LTD),Segur,10/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 205
+Z Massive Valid Company 0206,206,1000000206,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0207,207,1000000207,CYF (LTD),Wedi’i ddatod,12/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0208,208,1000000208,CYF (LTD),Gweithredol,13/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0209,209,1000000209,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0210,210,1000000210,CYF (LTD),Yn nwylo’r gweinyddwyr,15/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 210
+Z Massive Valid Company 0211,211,1000000211,CYF (LTD),Wedi’i ddatod,16/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0212,212,1000000212,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0213,213,1000000213,CYF (LTD),Segur,18/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0214,214,1000000214,CYF (LTD),Yn nwylo’r gweinyddwyr,19/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0215,215,1000000215,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 215
+Z Massive Valid Company 0216,216,1000000216,CYF (LTD),Gweithredol,21/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0217,217,1000000217,CYF (LTD),Segur,22/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0218,218,1000000218,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0219,219,1000000219,CYF (LTD),Wedi’i ddatod,24/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0220,220,1000000220,CYF (LTD),Gweithredol,25/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 220
+Z Massive Valid Company 0221,221,1000000221,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0222,222,1000000222,CYF (LTD),Yn nwylo’r gweinyddwyr,27/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0223,223,1000000223,CYF (LTD),Wedi’i ddatod,28/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0224,224,1000000224,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0225,225,1000000225,CYF (LTD),Segur,02/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 225
+Z Massive Valid Company 0226,226,1000000226,CYF (LTD),Yn nwylo’r gweinyddwyr,03/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0227,227,1000000227,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0228,228,1000000228,CYF (LTD),Gweithredol,05/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0229,229,1000000229,CYF (LTD),Segur,06/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0230,230,1000000230,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 230
+Z Massive Valid Company 0231,231,1000000231,CYF (LTD),Wedi’i ddatod,08/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0232,232,1000000232,CYF (LTD),Gweithredol,09/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0233,233,1000000233,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0234,234,1000000234,CYF (LTD),Yn nwylo’r gweinyddwyr,11/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0235,235,1000000235,CYF (LTD),Wedi’i ddatod,12/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 235
+Z Massive Valid Company 0236,236,1000000236,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0237,237,1000000237,CYF (LTD),Segur,14/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0238,238,1000000238,CYF (LTD),Yn nwylo’r gweinyddwyr,15/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0239,239,1000000239,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0240,240,1000000240,CYF (LTD),Gweithredol,17/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 240
+Z Massive Valid Company 0241,241,1000000241,CYF (LTD),Segur,18/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0242,242,1000000242,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0243,243,1000000243,CYF (LTD),Wedi’i ddatod,20/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0244,244,1000000244,CYF (LTD),Gweithredol,21/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0245,245,1000000245,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 245
+Z Massive Valid Company 0246,246,1000000246,CYF (LTD),Yn nwylo’r gweinyddwyr,23/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0247,247,1000000247,CYF (LTD),Wedi’i ddatod,24/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0248,248,1000000248,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0249,249,1000000249,CYF (LTD),Segur,26/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0250,250,1000000250,CYF (LTD),Yn nwylo’r gweinyddwyr,27/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 250
+Z Massive Valid Company 0251,251,1000000251,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0252,252,1000000252,CYF (LTD),Gweithredol,01/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0253,253,1000000253,CYF (LTD),Segur,02/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0254,254,1000000254,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0255,255,1000000255,CYF (LTD),Wedi’i ddatod,04/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 255
+Z Massive Valid Company 0256,256,1000000256,CYF (LTD),Gweithredol,05/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0257,257,1000000257,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0258,258,1000000258,CYF (LTD),Yn nwylo’r gweinyddwyr,07/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0259,259,1000000259,CYF (LTD),Wedi’i ddatod,08/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0260,260,1000000260,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 260
+Z Massive Valid Company 0261,261,1000000261,CYF (LTD),Segur,10/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0262,262,1000000262,CYF (LTD),Yn nwylo’r gweinyddwyr,11/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0263,263,1000000263,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0264,264,1000000264,CYF (LTD),Gweithredol,13/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0265,265,1000000265,CYF (LTD),Segur,14/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 265
+Z Massive Valid Company 0266,266,1000000266,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0267,267,1000000267,CYF (LTD),Wedi’i ddatod,16/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0268,268,1000000268,CYF (LTD),Gweithredol,17/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0269,269,1000000269,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0270,270,1000000270,CYF (LTD),Yn nwylo’r gweinyddwyr,19/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 270
+Z Massive Valid Company 0271,271,1000000271,CYF (LTD),Wedi’i ddatod,20/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0272,272,1000000272,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0273,273,1000000273,CYF (LTD),Segur,22/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0274,274,1000000274,CYF (LTD),Yn nwylo’r gweinyddwyr,23/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0275,275,1000000275,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 275
+Z Massive Valid Company 0276,276,1000000276,CYF (LTD),Gweithredol,25/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0277,277,1000000277,CYF (LTD),Segur,26/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0278,278,1000000278,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0279,279,1000000279,CYF (LTD),Wedi’i ddatod,28/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0280,280,1000000280,CYF (LTD),Gweithredol,01/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 280
+Z Massive Valid Company 0281,281,1000000281,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0282,282,1000000282,CYF (LTD),Yn nwylo’r gweinyddwyr,03/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0283,283,1000000283,CYF (LTD),Wedi’i ddatod,04/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0284,284,1000000284,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0285,285,1000000285,CYF (LTD),Segur,06/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 285
+Z Massive Valid Company 0286,286,1000000286,CYF (LTD),Yn nwylo’r gweinyddwyr,07/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0287,287,1000000287,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0288,288,1000000288,CYF (LTD),Gweithredol,09/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0289,289,1000000289,CYF (LTD),Segur,10/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0290,290,1000000290,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 290
+Z Massive Valid Company 0291,291,1000000291,CYF (LTD),Wedi’i ddatod,12/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0292,292,1000000292,CYF (LTD),Gweithredol,13/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0293,293,1000000293,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0294,294,1000000294,CYF (LTD),Yn nwylo’r gweinyddwyr,15/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0295,295,1000000295,CYF (LTD),Wedi’i ddatod,16/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 295
+Z Massive Valid Company 0296,296,1000000296,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0297,297,1000000297,CYF (LTD),Segur,18/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0298,298,1000000298,CYF (LTD),Yn nwylo’r gweinyddwyr,19/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0299,299,1000000299,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0300,300,1000000300,CYF (LTD),Gweithredol,21/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 300
+Z Massive Valid Company 0301,301,1000000301,CYF (LTD),Segur,22/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0302,302,1000000302,CYF (LTD),Yn nwylo’r gweinyddwyr,23/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0303,303,1000000303,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0304,304,1000000304,CYF (LTD),Gweithredol,25/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0305,305,1000000305,CYF (LTD),Segur,26/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 305
+Z Massive Valid Company 0306,306,1000000306,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0307,307,1000000307,CYF (LTD),Wedi’i ddatod,28/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0308,308,1000000308,CYF (LTD),Gweithredol,01/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0309,309,1000000309,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0310,310,1000000310,CYF (LTD),Yn nwylo’r gweinyddwyr,03/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 310
+Z Massive Valid Company 0311,311,1000000311,CYF (LTD),Wedi’i ddatod,04/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0312,312,1000000312,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0313,313,1000000313,CYF (LTD),Segur,06/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0314,314,1000000314,CYF (LTD),Yn nwylo’r gweinyddwyr,07/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0315,315,1000000315,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 315
+Z Massive Valid Company 0316,316,1000000316,CYF (LTD),Gweithredol,09/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0317,317,1000000317,CYF (LTD),Segur,10/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0318,318,1000000318,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0319,319,1000000319,CYF (LTD),Wedi’i ddatod,12/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0320,320,1000000320,CYF (LTD),Gweithredol,13/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 320
+Z Massive Valid Company 0321,321,1000000321,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0322,322,1000000322,CYF (LTD),Yn nwylo’r gweinyddwyr,15/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0323,323,1000000323,CYF (LTD),Wedi’i ddatod,16/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0324,324,1000000324,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0325,325,1000000325,CYF (LTD),Segur,18/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 325
+Z Massive Valid Company 0326,326,1000000326,CYF (LTD),Yn nwylo’r gweinyddwyr,19/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0327,327,1000000327,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0328,328,1000000328,CYF (LTD),Gweithredol,21/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0329,329,1000000329,CYF (LTD),Segur,22/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0330,330,1000000330,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 330
+Z Massive Valid Company 0331,331,1000000331,CYF (LTD),Wedi’i ddatod,24/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0332,332,1000000332,CYF (LTD),Gweithredol,25/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0333,333,1000000333,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0334,334,1000000334,CYF (LTD),Yn nwylo’r gweinyddwyr,27/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0335,335,1000000335,CYF (LTD),Wedi’i ddatod,28/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 335
+Z Massive Valid Company 0336,336,1000000336,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0337,337,1000000337,CYF (LTD),Segur,02/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0338,338,1000000338,CYF (LTD),Yn nwylo’r gweinyddwyr,03/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0339,339,1000000339,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0340,340,1000000340,CYF (LTD),Gweithredol,05/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 340
+Z Massive Valid Company 0341,341,1000000341,CYF (LTD),Segur,06/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0342,342,1000000342,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0343,343,1000000343,CYF (LTD),Wedi’i ddatod,08/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0344,344,1000000344,CYF (LTD),Gweithredol,09/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0345,345,1000000345,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 345
+Z Massive Valid Company 0346,346,1000000346,CYF (LTD),Yn nwylo’r gweinyddwyr,11/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0347,347,1000000347,CYF (LTD),Wedi’i ddatod,12/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0348,348,1000000348,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0349,349,1000000349,CYF (LTD),Segur,14/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0350,350,1000000350,CYF (LTD),Yn nwylo’r gweinyddwyr,15/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 350
+Z Massive Valid Company 0351,351,1000000351,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0352,352,1000000352,CYF (LTD),Gweithredol,17/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0353,353,1000000353,CYF (LTD),Segur,18/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0354,354,1000000354,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0355,355,1000000355,CYF (LTD),Wedi’i ddatod,20/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 355
+Z Massive Valid Company 0356,356,1000000356,CYF (LTD),Gweithredol,21/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0357,357,1000000357,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0358,358,1000000358,CYF (LTD),Yn nwylo’r gweinyddwyr,23/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0359,359,1000000359,CYF (LTD),Wedi’i ddatod,24/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0360,360,1000000360,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 360
+Z Massive Valid Company 0361,361,1000000361,CYF (LTD),Segur,26/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0362,362,1000000362,CYF (LTD),Yn nwylo’r gweinyddwyr,27/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0363,363,1000000363,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0364,364,1000000364,CYF (LTD),Gweithredol,01/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0365,365,1000000365,CYF (LTD),Segur,02/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 365
+Z Massive Valid Company 0366,366,1000000366,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0367,367,1000000367,CYF (LTD),Wedi’i ddatod,04/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0368,368,1000000368,CYF (LTD),Gweithredol,05/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0369,369,1000000369,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0370,370,1000000370,CYF (LTD),Yn nwylo’r gweinyddwyr,07/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 370
+Z Massive Valid Company 0371,371,1000000371,CYF (LTD),Wedi’i ddatod,08/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0372,372,1000000372,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0373,373,1000000373,CYF (LTD),Segur,10/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0374,374,1000000374,CYF (LTD),Yn nwylo’r gweinyddwyr,11/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0375,375,1000000375,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 375
+Z Massive Valid Company 0376,376,1000000376,CYF (LTD),Gweithredol,13/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0377,377,1000000377,CYF (LTD),Segur,14/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0378,378,1000000378,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0379,379,1000000379,CYF (LTD),Wedi’i ddatod,16/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0380,380,1000000380,CYF (LTD),Gweithredol,17/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 380
+Z Massive Valid Company 0381,381,1000000381,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0382,382,1000000382,CYF (LTD),Yn nwylo’r gweinyddwyr,19/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0383,383,1000000383,CYF (LTD),Wedi’i ddatod,20/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0384,384,1000000384,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0385,385,1000000385,CYF (LTD),Segur,22/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 385
+Z Massive Valid Company 0386,386,1000000386,CYF (LTD),Yn nwylo’r gweinyddwyr,23/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0387,387,1000000387,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0388,388,1000000388,CYF (LTD),Gweithredol,25/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0389,389,1000000389,CYF (LTD),Segur,26/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0390,390,1000000390,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 390
+Z Massive Valid Company 0391,391,1000000391,CYF (LTD),Wedi’i ddatod,28/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0392,392,1000000392,CYF (LTD),Gweithredol,01/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0393,393,1000000393,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0394,394,1000000394,CYF (LTD),Yn nwylo’r gweinyddwyr,03/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0395,395,1000000395,CYF (LTD),Wedi’i ddatod,04/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 395
+Z Massive Valid Company 0396,396,1000000396,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0397,397,1000000397,CYF (LTD),Segur,06/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0398,398,1000000398,CYF (LTD),Yn nwylo’r gweinyddwyr,07/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0399,399,1000000399,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0400,400,1000000400,CYF (LTD),Gweithredol,09/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 400
+Z Massive Valid Company 0401,401,1000000401,CYF (LTD),Segur,10/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0402,402,1000000402,CYF (LTD),Yn nwylo’r gweinyddwyr,11/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0403,403,1000000403,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0404,404,1000000404,CYF (LTD),Gweithredol,13/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0405,405,1000000405,CYF (LTD),Segur,14/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 405
+Z Massive Valid Company 0406,406,1000000406,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0407,407,1000000407,CYF (LTD),Wedi’i ddatod,16/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0408,408,1000000408,CYF (LTD),Gweithredol,17/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0409,409,1000000409,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0410,410,1000000410,CYF (LTD),Yn nwylo’r gweinyddwyr,19/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 410
+Z Massive Valid Company 0411,411,1000000411,CYF (LTD),Wedi’i ddatod,20/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0412,412,1000000412,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0413,413,1000000413,CYF (LTD),Segur,22/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0414,414,1000000414,CYF (LTD),Yn nwylo’r gweinyddwyr,23/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0415,415,1000000415,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 415
+Z Massive Valid Company 0416,416,1000000416,CYF (LTD),Gweithredol,25/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0417,417,1000000417,CYF (LTD),Segur,26/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0418,418,1000000418,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0419,419,1000000419,CYF (LTD),Wedi’i ddatod,28/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0420,420,1000000420,CYF (LTD),Gweithredol,01/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 420
+Z Massive Valid Company 0421,421,1000000421,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0422,422,1000000422,CYF (LTD),Yn nwylo’r gweinyddwyr,03/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0423,423,1000000423,CYF (LTD),Wedi’i ddatod,04/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0424,424,1000000424,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0425,425,1000000425,CYF (LTD),Segur,06/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 425
+Z Massive Valid Company 0426,426,1000000426,CYF (LTD),Yn nwylo’r gweinyddwyr,07/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0427,427,1000000427,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0428,428,1000000428,CYF (LTD),Gweithredol,09/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0429,429,1000000429,CYF (LTD),Segur,10/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0430,430,1000000430,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 430
+Z Massive Valid Company 0431,431,1000000431,CYF (LTD),Wedi’i ddatod,12/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0432,432,1000000432,CYF (LTD),Gweithredol,13/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0433,433,1000000433,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0434,434,1000000434,CYF (LTD),Yn nwylo’r gweinyddwyr,15/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0435,435,1000000435,CYF (LTD),Wedi’i ddatod,16/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 435
+Z Massive Valid Company 0436,436,1000000436,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0437,437,1000000437,CYF (LTD),Segur,18/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0438,438,1000000438,CYF (LTD),Yn nwylo’r gweinyddwyr,19/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0439,439,1000000439,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0440,440,1000000440,CYF (LTD),Gweithredol,21/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 440
+Z Massive Valid Company 0441,441,1000000441,CYF (LTD),Segur,22/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0442,442,1000000442,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0443,443,1000000443,CYF (LTD),Wedi’i ddatod,24/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0444,444,1000000444,CYF (LTD),Gweithredol,25/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0445,445,1000000445,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 445
+Z Massive Valid Company 0446,446,1000000446,CYF (LTD),Yn nwylo’r gweinyddwyr,27/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0447,447,1000000447,CYF (LTD),Wedi’i ddatod,28/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0448,448,1000000448,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0449,449,1000000449,CYF (LTD),Segur,02/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0450,450,1000000450,CYF (LTD),Yn nwylo’r gweinyddwyr,03/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 450
+Z Massive Valid Company 0451,451,1000000451,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0452,452,1000000452,CYF (LTD),Gweithredol,05/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0453,453,1000000453,CYF (LTD),Segur,06/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0454,454,1000000454,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0455,455,1000000455,CYF (LTD),Wedi’i ddatod,08/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 455
+Z Massive Valid Company 0456,456,1000000456,CYF (LTD),Gweithredol,09/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0457,457,1000000457,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0458,458,1000000458,CYF (LTD),Yn nwylo’r gweinyddwyr,11/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0459,459,1000000459,CYF (LTD),Wedi’i ddatod,12/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0460,460,1000000460,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 460
+Z Massive Valid Company 0461,461,1000000461,CYF (LTD),Segur,14/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0462,462,1000000462,CYF (LTD),Yn nwylo’r gweinyddwyr,15/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0463,463,1000000463,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0464,464,1000000464,CYF (LTD),Gweithredol,17/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0465,465,1000000465,CYF (LTD),Segur,18/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 465
+Z Massive Valid Company 0466,466,1000000466,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0467,467,1000000467,CYF (LTD),Wedi’i ddatod,20/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0468,468,1000000468,CYF (LTD),Gweithredol,21/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0469,469,1000000469,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0470,470,1000000470,CYF (LTD),Yn nwylo’r gweinyddwyr,23/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 470
+Z Massive Valid Company 0471,471,1000000471,CYF (LTD),Wedi’i ddatod,24/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0472,472,1000000472,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0473,473,1000000473,CYF (LTD),Segur,26/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0474,474,1000000474,CYF (LTD),Yn nwylo’r gweinyddwyr,27/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0475,475,1000000475,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 475
+Z Massive Valid Company 0476,476,1000000476,CYF (LTD),Gweithredol,01/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0477,477,1000000477,CYF (LTD),Segur,02/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0478,478,1000000478,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0479,479,1000000479,CYF (LTD),Wedi’i ddatod,04/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0480,480,1000000480,CYF (LTD),Gweithredol,05/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 480
+Z Massive Valid Company 0481,481,1000000481,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0482,482,1000000482,CYF (LTD),Yn nwylo’r gweinyddwyr,07/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0483,483,1000000483,CYF (LTD),Wedi’i ddatod,08/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0484,484,1000000484,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0485,485,1000000485,CYF (LTD),Segur,10/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 485
+Z Massive Valid Company 0486,486,1000000486,CYF (LTD),Yn nwylo’r gweinyddwyr,11/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0487,487,1000000487,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0488,488,1000000488,CYF (LTD),Gweithredol,13/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0489,489,1000000489,CYF (LTD),Segur,14/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0490,490,1000000490,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 490
+Z Massive Valid Company 0491,491,1000000491,CYF (LTD),Wedi’i ddatod,16/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0492,492,1000000492,CYF (LTD),Gweithredol,17/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0493,493,1000000493,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0494,494,1000000494,CYF (LTD),Yn nwylo’r gweinyddwyr,19/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0495,495,1000000495,CYF (LTD),Wedi’i ddatod,20/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 495
+Z Massive Valid Company 0496,496,1000000496,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0497,497,1000000497,CYF (LTD),Segur,22/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0498,498,1000000498,CYF (LTD),Yn nwylo’r gweinyddwyr,23/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0499,499,1000000499,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0500,500,1000000500,CYF (LTD),Gweithredol,25/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 500
+Z Massive Valid Company 0501,501,1000000501,CYF (LTD),Segur,26/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0502,502,1000000502,CYF (LTD),Yn nwylo’r gweinyddwyr,27/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0503,503,1000000503,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0504,504,1000000504,CYF (LTD),Gweithredol,01/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0505,505,1000000505,CYF (LTD),Segur,02/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 505
+Z Massive Valid Company 0506,506,1000000506,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0507,507,1000000507,CYF (LTD),Wedi’i ddatod,04/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0508,508,1000000508,CYF (LTD),Gweithredol,05/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0509,509,1000000509,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0510,510,1000000510,CYF (LTD),Yn nwylo’r gweinyddwyr,07/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 510
+Z Massive Valid Company 0511,511,1000000511,CYF (LTD),Wedi’i ddatod,08/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0512,512,1000000512,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0513,513,1000000513,CYF (LTD),Segur,10/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0514,514,1000000514,CYF (LTD),Yn nwylo’r gweinyddwyr,11/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0515,515,1000000515,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 515
+Z Massive Valid Company 0516,516,1000000516,CYF (LTD),Gweithredol,13/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0517,517,1000000517,CYF (LTD),Segur,14/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0518,518,1000000518,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0519,519,1000000519,CYF (LTD),Wedi’i ddatod,16/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0520,520,1000000520,CYF (LTD),Gweithredol,17/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 520
+Z Massive Valid Company 0521,521,1000000521,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0522,522,1000000522,CYF (LTD),Yn nwylo’r gweinyddwyr,19/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0523,523,1000000523,CYF (LTD),Wedi’i ddatod,20/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0524,524,1000000524,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0525,525,1000000525,CYF (LTD),Segur,22/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 525
+Z Massive Valid Company 0526,526,1000000526,CYF (LTD),Yn nwylo’r gweinyddwyr,23/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0527,527,1000000527,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0528,528,1000000528,CYF (LTD),Gweithredol,25/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0529,529,1000000529,CYF (LTD),Segur,26/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0530,530,1000000530,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 530
+Z Massive Valid Company 0531,531,1000000531,CYF (LTD),Wedi’i ddatod,28/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0532,532,1000000532,CYF (LTD),Gweithredol,01/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0533,533,1000000533,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0534,534,1000000534,CYF (LTD),Yn nwylo’r gweinyddwyr,03/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0535,535,1000000535,CYF (LTD),Wedi’i ddatod,04/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 535
+Z Massive Valid Company 0536,536,1000000536,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0537,537,1000000537,CYF (LTD),Segur,06/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0538,538,1000000538,CYF (LTD),Yn nwylo’r gweinyddwyr,07/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0539,539,1000000539,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0540,540,1000000540,CYF (LTD),Gweithredol,09/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 540
+Z Massive Valid Company 0541,541,1000000541,CYF (LTD),Segur,10/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0542,542,1000000542,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0543,543,1000000543,CYF (LTD),Wedi’i ddatod,12/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0544,544,1000000544,CYF (LTD),Gweithredol,13/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0545,545,1000000545,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 545
+Z Massive Valid Company 0546,546,1000000546,CYF (LTD),Yn nwylo’r gweinyddwyr,15/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0547,547,1000000547,CYF (LTD),Wedi’i ddatod,16/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0548,548,1000000548,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0549,549,1000000549,CYF (LTD),Segur,18/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0550,550,1000000550,CYF (LTD),Yn nwylo’r gweinyddwyr,19/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 550
+Z Massive Valid Company 0551,551,1000000551,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0552,552,1000000552,CYF (LTD),Gweithredol,21/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0553,553,1000000553,CYF (LTD),Segur,22/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0554,554,1000000554,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0555,555,1000000555,CYF (LTD),Wedi’i ddatod,24/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 555
+Z Massive Valid Company 0556,556,1000000556,CYF (LTD),Gweithredol,25/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0557,557,1000000557,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0558,558,1000000558,CYF (LTD),Yn nwylo’r gweinyddwyr,27/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0559,559,1000000559,CYF (LTD),Wedi’i ddatod,28/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0560,560,1000000560,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 560
+Z Massive Valid Company 0561,561,1000000561,CYF (LTD),Segur,02/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0562,562,1000000562,CYF (LTD),Yn nwylo’r gweinyddwyr,03/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0563,563,1000000563,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0564,564,1000000564,CYF (LTD),Gweithredol,05/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0565,565,1000000565,CYF (LTD),Segur,06/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 565
+Z Massive Valid Company 0566,566,1000000566,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0567,567,1000000567,CYF (LTD),Wedi’i ddatod,08/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0568,568,1000000568,CYF (LTD),Gweithredol,09/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0569,569,1000000569,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0570,570,1000000570,CYF (LTD),Yn nwylo’r gweinyddwyr,11/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 570
+Z Massive Valid Company 0571,571,1000000571,CYF (LTD),Wedi’i ddatod,12/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0572,572,1000000572,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0573,573,1000000573,CYF (LTD),Segur,14/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0574,574,1000000574,CYF (LTD),Yn nwylo’r gweinyddwyr,15/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0575,575,1000000575,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 575
+Z Massive Valid Company 0576,576,1000000576,CYF (LTD),Gweithredol,17/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0577,577,1000000577,CYF (LTD),Segur,18/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0578,578,1000000578,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0579,579,1000000579,CYF (LTD),Wedi’i ddatod,20/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0580,580,1000000580,CYF (LTD),Gweithredol,21/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 580
+Z Massive Valid Company 0581,581,1000000581,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0582,582,1000000582,CYF (LTD),Yn nwylo’r gweinyddwyr,23/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0583,583,1000000583,CYF (LTD),Wedi’i ddatod,24/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0584,584,1000000584,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0585,585,1000000585,CYF (LTD),Segur,26/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 585
+Z Massive Valid Company 0586,586,1000000586,CYF (LTD),Yn nwylo’r gweinyddwyr,27/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0587,587,1000000587,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0588,588,1000000588,CYF (LTD),Gweithredol,01/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0589,589,1000000589,CYF (LTD),Segur,02/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0590,590,1000000590,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 590
+Z Massive Valid Company 0591,591,1000000591,CYF (LTD),Wedi’i ddatod,04/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0592,592,1000000592,CYF (LTD),Gweithredol,05/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0593,593,1000000593,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0594,594,1000000594,CYF (LTD),Yn nwylo’r gweinyddwyr,07/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0595,595,1000000595,CYF (LTD),Wedi’i ddatod,08/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 595
+Z Massive Valid Company 0596,596,1000000596,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0597,597,1000000597,CYF (LTD),Segur,10/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0598,598,1000000598,CYF (LTD),Yn nwylo’r gweinyddwyr,11/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0599,599,1000000599,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0600,600,1000000600,CYF (LTD),Gweithredol,13/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 600
+Z Massive Valid Company 0601,601,1000000601,CYF (LTD),Segur,14/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0602,602,1000000602,CYF (LTD),Yn nwylo’r gweinyddwyr,15/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0603,603,1000000603,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0604,604,1000000604,CYF (LTD),Gweithredol,17/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0605,605,1000000605,CYF (LTD),Segur,18/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 605
+Z Massive Valid Company 0606,606,1000000606,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0607,607,1000000607,CYF (LTD),Wedi’i ddatod,20/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0608,608,1000000608,CYF (LTD),Gweithredol,21/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0609,609,1000000609,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0610,610,1000000610,CYF (LTD),Yn nwylo’r gweinyddwyr,23/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 610
+Z Massive Valid Company 0611,611,1000000611,CYF (LTD),Wedi’i ddatod,24/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0612,612,1000000612,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0613,613,1000000613,CYF (LTD),Segur,26/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0614,614,1000000614,CYF (LTD),Yn nwylo’r gweinyddwyr,27/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0615,615,1000000615,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 615
+Z Massive Valid Company 0616,616,1000000616,CYF (LTD),Gweithredol,01/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0617,617,1000000617,CYF (LTD),Segur,02/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0618,618,1000000618,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0619,619,1000000619,CYF (LTD),Wedi’i ddatod,04/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0620,620,1000000620,CYF (LTD),Gweithredol,05/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 620
+Z Massive Valid Company 0621,621,1000000621,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0622,622,1000000622,CYF (LTD),Yn nwylo’r gweinyddwyr,07/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0623,623,1000000623,CYF (LTD),Wedi’i ddatod,08/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0624,624,1000000624,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0625,625,1000000625,CYF (LTD),Segur,10/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 625
+Z Massive Valid Company 0626,626,1000000626,CYF (LTD),Yn nwylo’r gweinyddwyr,11/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0627,627,1000000627,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0628,628,1000000628,CYF (LTD),Gweithredol,13/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0629,629,1000000629,CYF (LTD),Segur,14/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0630,630,1000000630,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 630
+Z Massive Valid Company 0631,631,1000000631,CYF (LTD),Wedi’i ddatod,16/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0632,632,1000000632,CYF (LTD),Gweithredol,17/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0633,633,1000000633,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0634,634,1000000634,CYF (LTD),Yn nwylo’r gweinyddwyr,19/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0635,635,1000000635,CYF (LTD),Wedi’i ddatod,20/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 635
+Z Massive Valid Company 0636,636,1000000636,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0637,637,1000000637,CYF (LTD),Segur,22/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0638,638,1000000638,CYF (LTD),Yn nwylo’r gweinyddwyr,23/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0639,639,1000000639,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0640,640,1000000640,CYF (LTD),Gweithredol,25/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 640
+Z Massive Valid Company 0641,641,1000000641,CYF (LTD),Segur,26/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0642,642,1000000642,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0643,643,1000000643,CYF (LTD),Wedi’i ddatod,28/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0644,644,1000000644,CYF (LTD),Gweithredol,01/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0645,645,1000000645,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 645
+Z Massive Valid Company 0646,646,1000000646,CYF (LTD),Yn nwylo’r gweinyddwyr,03/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0647,647,1000000647,CYF (LTD),Wedi’i ddatod,04/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0648,648,1000000648,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0649,649,1000000649,CYF (LTD),Segur,06/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0650,650,1000000650,CYF (LTD),Yn nwylo’r gweinyddwyr,07/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 650
+Z Massive Valid Company 0651,651,1000000651,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0652,652,1000000652,CYF (LTD),Gweithredol,09/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0653,653,1000000653,CYF (LTD),Segur,10/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0654,654,1000000654,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0655,655,1000000655,CYF (LTD),Wedi’i ddatod,12/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 655
+Z Massive Valid Company 0656,656,1000000656,CYF (LTD),Gweithredol,13/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0657,657,1000000657,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0658,658,1000000658,CYF (LTD),Yn nwylo’r gweinyddwyr,15/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0659,659,1000000659,CYF (LTD),Wedi’i ddatod,16/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0660,660,1000000660,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 660
+Z Massive Valid Company 0661,661,1000000661,CYF (LTD),Segur,18/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0662,662,1000000662,CYF (LTD),Yn nwylo’r gweinyddwyr,19/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0663,663,1000000663,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0664,664,1000000664,CYF (LTD),Gweithredol,21/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0665,665,1000000665,CYF (LTD),Segur,22/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 665
+Z Massive Valid Company 0666,666,1000000666,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0667,667,1000000667,CYF (LTD),Wedi’i ddatod,24/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0668,668,1000000668,CYF (LTD),Gweithredol,25/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0669,669,1000000669,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0670,670,1000000670,CYF (LTD),Yn nwylo’r gweinyddwyr,27/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 670
+Z Massive Valid Company 0671,671,1000000671,CYF (LTD),Wedi’i ddatod,28/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0672,672,1000000672,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0673,673,1000000673,CYF (LTD),Segur,02/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0674,674,1000000674,CYF (LTD),Yn nwylo’r gweinyddwyr,03/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0675,675,1000000675,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 675
+Z Massive Valid Company 0676,676,1000000676,CYF (LTD),Gweithredol,05/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0677,677,1000000677,CYF (LTD),Segur,06/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0678,678,1000000678,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0679,679,1000000679,CYF (LTD),Wedi’i ddatod,08/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0680,680,1000000680,CYF (LTD),Gweithredol,09/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 680
+Z Massive Valid Company 0681,681,1000000681,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0682,682,1000000682,CYF (LTD),Yn nwylo’r gweinyddwyr,11/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0683,683,1000000683,CYF (LTD),Wedi’i ddatod,12/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0684,684,1000000684,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0685,685,1000000685,CYF (LTD),Segur,14/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 685
+Z Massive Valid Company 0686,686,1000000686,CYF (LTD),Yn nwylo’r gweinyddwyr,15/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0687,687,1000000687,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0688,688,1000000688,CYF (LTD),Gweithredol,17/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0689,689,1000000689,CYF (LTD),Segur,18/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0690,690,1000000690,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 690
+Z Massive Valid Company 0691,691,1000000691,CYF (LTD),Wedi’i ddatod,20/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0692,692,1000000692,CYF (LTD),Gweithredol,21/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0693,693,1000000693,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0694,694,1000000694,CYF (LTD),Yn nwylo’r gweinyddwyr,23/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0695,695,1000000695,CYF (LTD),Wedi’i ddatod,24/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 695
+Z Massive Valid Company 0696,696,1000000696,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0697,697,1000000697,CYF (LTD),Segur,26/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0698,698,1000000698,CYF (LTD),Yn nwylo’r gweinyddwyr,27/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0699,699,1000000699,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0700,700,1000000700,CYF (LTD),Gweithredol,01/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 700
+Z Massive Valid Company 0701,701,1000000701,CYF (LTD),Segur,02/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0702,702,1000000702,CYF (LTD),Yn nwylo’r gweinyddwyr,03/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0703,703,1000000703,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0704,704,1000000704,CYF (LTD),Gweithredol,05/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0705,705,1000000705,CYF (LTD),Segur,06/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 705
+Z Massive Valid Company 0706,706,1000000706,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0707,707,1000000707,CYF (LTD),Wedi’i ddatod,08/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0708,708,1000000708,CYF (LTD),Gweithredol,09/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0709,709,1000000709,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0710,710,1000000710,CYF (LTD),Yn nwylo’r gweinyddwyr,11/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 710
+Z Massive Valid Company 0711,711,1000000711,CYF (LTD),Wedi’i ddatod,12/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0712,712,1000000712,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0713,713,1000000713,CYF (LTD),Segur,14/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0714,714,1000000714,CYF (LTD),Yn nwylo’r gweinyddwyr,15/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0715,715,1000000715,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 715
+Z Massive Valid Company 0716,716,1000000716,CYF (LTD),Gweithredol,17/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0717,717,1000000717,CYF (LTD),Segur,18/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0718,718,1000000718,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0719,719,1000000719,CYF (LTD),Wedi’i ddatod,20/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0720,720,1000000720,CYF (LTD),Gweithredol,21/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 720
+Z Massive Valid Company 0721,721,1000000721,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0722,722,1000000722,CYF (LTD),Yn nwylo’r gweinyddwyr,23/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0723,723,1000000723,CYF (LTD),Wedi’i ddatod,24/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0724,724,1000000724,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0725,725,1000000725,CYF (LTD),Segur,26/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 725
+Z Massive Valid Company 0726,726,1000000726,CYF (LTD),Yn nwylo’r gweinyddwyr,27/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0727,727,1000000727,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0728,728,1000000728,CYF (LTD),Gweithredol,01/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0729,729,1000000729,CYF (LTD),Segur,02/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0730,730,1000000730,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 730
+Z Massive Valid Company 0731,731,1000000731,CYF (LTD),Wedi’i ddatod,04/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0732,732,1000000732,CYF (LTD),Gweithredol,05/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0733,733,1000000733,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0734,734,1000000734,CYF (LTD),Yn nwylo’r gweinyddwyr,07/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0735,735,1000000735,CYF (LTD),Wedi’i ddatod,08/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 735
+Z Massive Valid Company 0736,736,1000000736,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0737,737,1000000737,CYF (LTD),Segur,10/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0738,738,1000000738,CYF (LTD),Yn nwylo’r gweinyddwyr,11/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0739,739,1000000739,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0740,740,1000000740,CYF (LTD),Gweithredol,13/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 740
+Z Massive Valid Company 0741,741,1000000741,CYF (LTD),Segur,14/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0742,742,1000000742,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0743,743,1000000743,CYF (LTD),Wedi’i ddatod,16/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0744,744,1000000744,CYF (LTD),Gweithredol,17/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0745,745,1000000745,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 745
+Z Massive Valid Company 0746,746,1000000746,CYF (LTD),Yn nwylo’r gweinyddwyr,19/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0747,747,1000000747,CYF (LTD),Wedi’i ddatod,20/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0748,748,1000000748,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0749,749,1000000749,CYF (LTD),Segur,22/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0750,750,1000000750,CYF (LTD),Yn nwylo’r gweinyddwyr,23/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 750
+Z Massive Valid Company 0751,751,1000000751,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0752,752,1000000752,CYF (LTD),Gweithredol,25/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0753,753,1000000753,CYF (LTD),Segur,26/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0754,754,1000000754,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0755,755,1000000755,CYF (LTD),Wedi’i ddatod,28/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 755
+Z Massive Valid Company 0756,756,1000000756,CYF (LTD),Gweithredol,01/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0757,757,1000000757,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0758,758,1000000758,CYF (LTD),Yn nwylo’r gweinyddwyr,03/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0759,759,1000000759,CYF (LTD),Wedi’i ddatod,04/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0760,760,1000000760,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 760
+Z Massive Valid Company 0761,761,1000000761,CYF (LTD),Segur,06/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0762,762,1000000762,CYF (LTD),Yn nwylo’r gweinyddwyr,07/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0763,763,1000000763,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0764,764,1000000764,CYF (LTD),Gweithredol,09/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0765,765,1000000765,CYF (LTD),Segur,10/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 765
+Z Massive Valid Company 0766,766,1000000766,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0767,767,1000000767,CYF (LTD),Wedi’i ddatod,12/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0768,768,1000000768,CYF (LTD),Gweithredol,13/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0769,769,1000000769,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0770,770,1000000770,CYF (LTD),Yn nwylo’r gweinyddwyr,15/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 770
+Z Massive Valid Company 0771,771,1000000771,CYF (LTD),Wedi’i ddatod,16/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0772,772,1000000772,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0773,773,1000000773,CYF (LTD),Segur,18/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0774,774,1000000774,CYF (LTD),Yn nwylo’r gweinyddwyr,19/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0775,775,1000000775,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 775
+Z Massive Valid Company 0776,776,1000000776,CYF (LTD),Gweithredol,21/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0777,777,1000000777,CYF (LTD),Segur,22/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0778,778,1000000778,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0779,779,1000000779,CYF (LTD),Wedi’i ddatod,24/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0780,780,1000000780,CYF (LTD),Gweithredol,25/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 780
+Z Massive Valid Company 0781,781,1000000781,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0782,782,1000000782,CYF (LTD),Yn nwylo’r gweinyddwyr,27/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0783,783,1000000783,CYF (LTD),Wedi’i ddatod,28/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0784,784,1000000784,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0785,785,1000000785,CYF (LTD),Segur,02/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 785
+Z Massive Valid Company 0786,786,1000000786,CYF (LTD),Yn nwylo’r gweinyddwyr,03/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0787,787,1000000787,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0788,788,1000000788,CYF (LTD),Gweithredol,05/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0789,789,1000000789,CYF (LTD),Segur,06/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0790,790,1000000790,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 790
+Z Massive Valid Company 0791,791,1000000791,CYF (LTD),Wedi’i ddatod,08/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0792,792,1000000792,CYF (LTD),Gweithredol,09/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0793,793,1000000793,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0794,794,1000000794,CYF (LTD),Yn nwylo’r gweinyddwyr,11/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0795,795,1000000795,CYF (LTD),Wedi’i ddatod,12/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 795
+Z Massive Valid Company 0796,796,1000000796,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0797,797,1000000797,CYF (LTD),Segur,14/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0798,798,1000000798,CYF (LTD),Yn nwylo’r gweinyddwyr,15/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0799,799,1000000799,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0800,800,1000000800,CYF (LTD),Gweithredol,17/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 800
+Z Massive Valid Company 0801,801,1000000801,CYF (LTD),Segur,18/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0802,802,1000000802,CYF (LTD),Yn nwylo’r gweinyddwyr,19/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0803,803,1000000803,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0804,804,1000000804,CYF (LTD),Gweithredol,21/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0805,805,1000000805,CYF (LTD),Segur,22/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 805
+Z Massive Valid Company 0806,806,1000000806,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0807,807,1000000807,CYF (LTD),Wedi’i ddatod,24/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0808,808,1000000808,CYF (LTD),Gweithredol,25/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0809,809,1000000809,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0810,810,1000000810,CYF (LTD),Yn nwylo’r gweinyddwyr,27/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 810
+Z Massive Valid Company 0811,811,1000000811,CYF (LTD),Wedi’i ddatod,28/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0812,812,1000000812,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0813,813,1000000813,CYF (LTD),Segur,02/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0814,814,1000000814,CYF (LTD),Yn nwylo’r gweinyddwyr,03/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0815,815,1000000815,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 815
+Z Massive Valid Company 0816,816,1000000816,CYF (LTD),Gweithredol,05/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0817,817,1000000817,CYF (LTD),Segur,06/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0818,818,1000000818,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0819,819,1000000819,CYF (LTD),Wedi’i ddatod,08/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0820,820,1000000820,CYF (LTD),Gweithredol,09/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 820
+Z Massive Valid Company 0821,821,1000000821,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0822,822,1000000822,CYF (LTD),Yn nwylo’r gweinyddwyr,11/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0823,823,1000000823,CYF (LTD),Wedi’i ddatod,12/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0824,824,1000000824,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0825,825,1000000825,CYF (LTD),Segur,14/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 825
+Z Massive Valid Company 0826,826,1000000826,CYF (LTD),Yn nwylo’r gweinyddwyr,15/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0827,827,1000000827,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0828,828,1000000828,CYF (LTD),Gweithredol,17/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0829,829,1000000829,CYF (LTD),Segur,18/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0830,830,1000000830,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 830
+Z Massive Valid Company 0831,831,1000000831,CYF (LTD),Wedi’i ddatod,20/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0832,832,1000000832,CYF (LTD),Gweithredol,21/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0833,833,1000000833,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0834,834,1000000834,CYF (LTD),Yn nwylo’r gweinyddwyr,23/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0835,835,1000000835,CYF (LTD),Wedi’i ddatod,24/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 835
+Z Massive Valid Company 0836,836,1000000836,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0837,837,1000000837,CYF (LTD),Segur,26/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0838,838,1000000838,CYF (LTD),Yn nwylo’r gweinyddwyr,27/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0839,839,1000000839,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0840,840,1000000840,CYF (LTD),Gweithredol,01/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 840
+Z Massive Valid Company 0841,841,1000000841,CYF (LTD),Segur,02/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0842,842,1000000842,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0843,843,1000000843,CYF (LTD),Wedi’i ddatod,04/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0844,844,1000000844,CYF (LTD),Gweithredol,05/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0845,845,1000000845,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 845
+Z Massive Valid Company 0846,846,1000000846,CYF (LTD),Yn nwylo’r gweinyddwyr,07/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0847,847,1000000847,CYF (LTD),Wedi’i ddatod,08/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0848,848,1000000848,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0849,849,1000000849,CYF (LTD),Segur,10/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0850,850,1000000850,CYF (LTD),Yn nwylo’r gweinyddwyr,11/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 850
+Z Massive Valid Company 0851,851,1000000851,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0852,852,1000000852,CYF (LTD),Gweithredol,13/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0853,853,1000000853,CYF (LTD),Segur,14/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0854,854,1000000854,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0855,855,1000000855,CYF (LTD),Wedi’i ddatod,16/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 855
+Z Massive Valid Company 0856,856,1000000856,CYF (LTD),Gweithredol,17/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0857,857,1000000857,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0858,858,1000000858,CYF (LTD),Yn nwylo’r gweinyddwyr,19/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0859,859,1000000859,CYF (LTD),Wedi’i ddatod,20/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0860,860,1000000860,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 860
+Z Massive Valid Company 0861,861,1000000861,CYF (LTD),Segur,22/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0862,862,1000000862,CYF (LTD),Yn nwylo’r gweinyddwyr,23/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0863,863,1000000863,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0864,864,1000000864,CYF (LTD),Gweithredol,25/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0865,865,1000000865,CYF (LTD),Segur,26/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 865
+Z Massive Valid Company 0866,866,1000000866,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0867,867,1000000867,CYF (LTD),Wedi’i ddatod,28/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0868,868,1000000868,CYF (LTD),Gweithredol,01/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0869,869,1000000869,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0870,870,1000000870,CYF (LTD),Yn nwylo’r gweinyddwyr,03/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 870
+Z Massive Valid Company 0871,871,1000000871,CYF (LTD),Wedi’i ddatod,04/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0872,872,1000000872,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0873,873,1000000873,CYF (LTD),Segur,06/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0874,874,1000000874,CYF (LTD),Yn nwylo’r gweinyddwyr,07/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0875,875,1000000875,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 875
+Z Massive Valid Company 0876,876,1000000876,CYF (LTD),Gweithredol,09/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0877,877,1000000877,CYF (LTD),Segur,10/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0878,878,1000000878,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0879,879,1000000879,CYF (LTD),Wedi’i ddatod,12/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0880,880,1000000880,CYF (LTD),Gweithredol,13/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 880
+Z Massive Valid Company 0881,881,1000000881,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0882,882,1000000882,CYF (LTD),Yn nwylo’r gweinyddwyr,15/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0883,883,1000000883,CYF (LTD),Wedi’i ddatod,16/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0884,884,1000000884,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0885,885,1000000885,CYF (LTD),Segur,18/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 885
+Z Massive Valid Company 0886,886,1000000886,CYF (LTD),Yn nwylo’r gweinyddwyr,19/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0887,887,1000000887,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0888,888,1000000888,CYF (LTD),Gweithredol,21/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0889,889,1000000889,CYF (LTD),Segur,22/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0890,890,1000000890,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 890
+Z Massive Valid Company 0891,891,1000000891,CYF (LTD),Wedi’i ddatod,24/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0892,892,1000000892,CYF (LTD),Gweithredol,25/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0893,893,1000000893,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0894,894,1000000894,CYF (LTD),Yn nwylo’r gweinyddwyr,27/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0895,895,1000000895,CYF (LTD),Wedi’i ddatod,28/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 895
+Z Massive Valid Company 0896,896,1000000896,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0897,897,1000000897,CYF (LTD),Segur,02/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0898,898,1000000898,CYF (LTD),Yn nwylo’r gweinyddwyr,03/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0899,899,1000000899,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0900,900,1000000900,CYF (LTD),Gweithredol,05/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 900
+Z Massive Valid Company 0901,901,1000000901,CYF (LTD),Segur,06/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0902,902,1000000902,CYF (LTD),Yn nwylo’r gweinyddwyr,07/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0903,903,1000000903,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0904,904,1000000904,CYF (LTD),Gweithredol,09/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0905,905,1000000905,CYF (LTD),Segur,10/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 905
+Z Massive Valid Company 0906,906,1000000906,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0907,907,1000000907,CYF (LTD),Wedi’i ddatod,12/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0908,908,1000000908,CYF (LTD),Gweithredol,13/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0909,909,1000000909,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0910,910,1000000910,CYF (LTD),Yn nwylo’r gweinyddwyr,15/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 910
+Z Massive Valid Company 0911,911,1000000911,CYF (LTD),Wedi’i ddatod,16/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0912,912,1000000912,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0913,913,1000000913,CYF (LTD),Segur,18/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0914,914,1000000914,CYF (LTD),Yn nwylo’r gweinyddwyr,19/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0915,915,1000000915,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 915
+Z Massive Valid Company 0916,916,1000000916,CYF (LTD),Gweithredol,21/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0917,917,1000000917,CYF (LTD),Segur,22/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0918,918,1000000918,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,23/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0919,919,1000000919,CYF (LTD),Wedi’i ddatod,24/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0920,920,1000000920,CYF (LTD),Gweithredol,25/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 920
+Z Massive Valid Company 0921,921,1000000921,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,26/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0922,922,1000000922,CYF (LTD),Yn nwylo’r gweinyddwyr,27/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0923,923,1000000923,CYF (LTD),Wedi’i ddatod,28/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0924,924,1000000924,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,01/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0925,925,1000000925,CYF (LTD),Segur,02/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 925
+Z Massive Valid Company 0926,926,1000000926,CYF (LTD),Yn nwylo’r gweinyddwyr,03/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0927,927,1000000927,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,04/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0928,928,1000000928,CYF (LTD),Gweithredol,05/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0929,929,1000000929,CYF (LTD),Segur,06/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0930,930,1000000930,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,07/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 930
+Z Massive Valid Company 0931,931,1000000931,CYF (LTD),Wedi’i ddatod,08/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0932,932,1000000932,CYF (LTD),Gweithredol,09/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0933,933,1000000933,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,10/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0934,934,1000000934,CYF (LTD),Yn nwylo’r gweinyddwyr,11/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0935,935,1000000935,CYF (LTD),Wedi’i ddatod,12/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 935
+Z Massive Valid Company 0936,936,1000000936,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,13/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0937,937,1000000937,CYF (LTD),Segur,14/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0938,938,1000000938,CYF (LTD),Yn nwylo’r gweinyddwyr,15/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0939,939,1000000939,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,16/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0940,940,1000000940,CYF (LTD),Gweithredol,17/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 940
+Z Massive Valid Company 0941,941,1000000941,CYF (LTD),Segur,18/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0942,942,1000000942,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,19/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0943,943,1000000943,CYF (LTD),Wedi’i ddatod,20/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0944,944,1000000944,CYF (LTD),Gweithredol,21/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0945,945,1000000945,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,22/10/2025,x,,,,,,,,,,Qualified,Qualified reason for company 945
+Z Massive Valid Company 0946,946,1000000946,CYF (LTD),Yn nwylo’r gweinyddwyr,23/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0947,947,1000000947,CYF (LTD),Wedi’i ddatod,24/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0948,948,1000000948,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,25/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0949,949,1000000949,CYF (LTD),Segur,26/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0950,950,1000000950,CYF (LTD),Yn nwylo’r gweinyddwyr,27/03/2025,x,,,,,,,,,,Qualified,Qualified reason for company 950
+Z Massive Valid Company 0951,951,1000000951,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,28/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0952,952,1000000952,CYF (LTD),Gweithredol,01/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0953,953,1000000953,CYF (LTD),Segur,02/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0954,954,1000000954,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,03/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0955,955,1000000955,CYF (LTD),Wedi’i ddatod,04/08/2025,x,,,,,,,,,,Qualified,Qualified reason for company 955
+Z Massive Valid Company 0956,956,1000000956,CYF (LTD),Gweithredol,05/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0957,957,1000000957,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,06/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0958,958,1000000958,CYF (LTD),Yn nwylo’r gweinyddwyr,07/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0959,959,1000000959,CYF (LTD),Wedi’i ddatod,08/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0960,960,1000000960,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,09/01/2025,x,,,,,,,,,,Qualified,Qualified reason for company 960
+Z Massive Valid Company 0961,961,1000000961,CYF (LTD),Segur,10/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0962,962,1000000962,CYF (LTD),Yn nwylo’r gweinyddwyr,11/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0963,963,1000000963,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,12/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0964,964,1000000964,CYF (LTD),Gweithredol,13/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0965,965,1000000965,CYF (LTD),Segur,14/06/2025,x,,,,,,,,,,Qualified,Qualified reason for company 965
+Z Massive Valid Company 0966,966,1000000966,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,15/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0967,967,1000000967,CYF (LTD),Wedi’i ddatod,16/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0968,968,1000000968,CYF (LTD),Gweithredol,17/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0969,969,1000000969,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,18/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0970,970,1000000970,CYF (LTD),Yn nwylo’r gweinyddwyr,19/11/2025,x,,,,,,,,,,Qualified,Qualified reason for company 970
+Z Massive Valid Company 0971,971,1000000971,CYF (LTD),Wedi’i ddatod,20/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0972,972,1000000972,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,21/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0973,973,1000000973,CYF (LTD),Segur,22/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0974,974,1000000974,CYF (LTD),Yn nwylo’r gweinyddwyr,23/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0975,975,1000000975,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,24/04/2025,x,,,,,,,,,,Qualified,Qualified reason for company 975
+Z Massive Valid Company 0976,976,1000000976,CYF (LTD),Gweithredol,25/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0977,977,1000000977,CYF (LTD),Segur,26/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0978,978,1000000978,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,27/07/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0979,979,1000000979,CYF (LTD),Wedi’i ddatod,28/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0980,980,1000000980,CYF (LTD),Gweithredol,01/09/2025,x,,,,,,,,,,Qualified,Qualified reason for company 980
+Z Massive Valid Company 0981,981,1000000981,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,02/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0982,982,1000000982,CYF (LTD),Yn nwylo’r gweinyddwyr,03/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0983,983,1000000983,CYF (LTD),Wedi’i ddatod,04/12/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0984,984,1000000984,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,05/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0985,985,1000000985,CYF (LTD),Segur,06/02/2025,x,,,,,,,,,,Qualified,Qualified reason for company 985
+Z Massive Valid Company 0986,986,1000000986,CYF (LTD),Yn nwylo’r gweinyddwyr,07/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0987,987,1000000987,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,08/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0988,988,1000000988,CYF (LTD),Gweithredol,09/05/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0989,989,1000000989,CYF (LTD),Segur,10/06/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0990,990,1000000990,Cwmni Cyfyngedig Cyhoeddus (PLC),Yn nwylo’r gweinyddwyr,11/07/2025,x,,,,,,,,,,Qualified,Qualified reason for company 990
+Z Massive Valid Company 0991,991,1000000991,CYF (LTD),Wedi’i ddatod,12/08/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0992,992,1000000992,CYF (LTD),Gweithredol,13/09/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0993,993,1000000993,Cwmni Cyfyngedig Cyhoeddus (PLC),Segur,14/10/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0994,994,1000000994,CYF (LTD),Yn nwylo’r gweinyddwyr,15/11/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0995,995,1000000995,CYF (LTD),Wedi’i ddatod,16/12/2025,x,,,,,,,,,,Qualified,Qualified reason for company 995
+Z Massive Valid Company 0996,996,1000000996,Cwmni Cyfyngedig Cyhoeddus (PLC),Gweithredol,17/01/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0997,997,1000000997,CYF (LTD),Segur,18/02/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0998,998,1000000998,CYF (LTD),Yn nwylo’r gweinyddwyr,19/03/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 0999,999,1000000999,Cwmni Cyfyngedig Cyhoeddus (PLC),Wedi’i ddatod,20/04/2025,,,,,,,,,,,Unqualified,
+Z Massive Valid Company 1000,1000,1000001000,CYF (LTD),Gweithredol,21/05/2025,x,,,,,,,,,,Qualified,Qualified reason for company 1000

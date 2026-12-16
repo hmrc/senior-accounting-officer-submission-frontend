@@ -1,0 +1,21 @@
+﻿"Templed cyflwyno’r SAO. Defnyddiwch y templed hwn i gyflwyno’ch hysbysiad neu eich tystysgrif. Rhestrwch yr holl gwmnïau yn eich grŵp. Cwblhewch un rhes fesul cwmni. Gallwch ychwanegu mwy nag un rhes, yn ôl angen.
+
+",,,,,,,,,,,,,,,,,
+Sut i lenwi’r templed hwn,,,,,,,,,,,,,,,,,
+1. Colofnau’r hysbysiad (A i F): Dechreuwch drwy nodi manylion eich cwmni. Defnyddiwch y gwymplen i ddewis y math o gwmni a’i statws.,,,,,,,,,,,,,,,,,
+2. Colofnau’r dystysgrif (G i P): Marciwch unrhyw gyfundrefnau treth gydag x pan nad oedd gan y cwmni drefniadau cyfrifyddu treth priodol. Gadewch bob un o golofnau’r cyfundrefnau treth eraill yn wag.,,,,,,,,,,,,,,,,,
+"3. Colofn y dystysgrif (Q): Bydd y math o dystysgrif yn dangos yn gymwysedig yn awtomatig os oes unrhyw gyfundrefn wedi’i marcio. Os na fydd unrhyw gyfundrefnau wedi’u marcio, bydd y math o dystysgrif yn dangos fel heb fod yn gymwysedig.",,,,,,,,,,,,,,,,,
+4. Colofn y dystysgrif (R): Mae’n rhaid i chi ychwanegu esboniad os yw’r dystysgrif yn gymwysedig ac mae cyfundrefn dreth wedi’i marcio gydag x. Rhowch gymaint o fanylion â phosibl.,,,,,,,,,,,,,,,,,
+5. Tystysgrif heb fod yn gymwysedig: Gallwch ychwanegu gwybodaeth ychwanegol am eich tystysgrif sydd heb fod yn gymwysedig yn y gwasanaeth ar ôl uwchlwytho’r templed.,,,,,,,,,,,,,,,,,
+"6. Pwysig: Cyn i chi uwchlwytho’r templed, mae’n rhaid i chi gadw’r templed fel ffeil CSV (‘comma delimited’) (.csv). Wrth ei chadw, dewiswch yr opsiwn i allforio’r llyfr gwaith cyfan fel CSV.",,,,,,,,,,,,,,,,,
+"7. Pwysig: Peidiwch â newid penawdau’r colofnau na strwythur y templed. Os gwnewch hynny, bydd y broses uwchlwytho’n methu.",,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,
+,Hysbysiad,,,,,Tystysgrif,,,,,,,,,,,
+,,,,,,Marciwch unrhyw gyfundrefnau treth gydag x pan nad oedd gan y cwmni drefniadau cyfrifyddu treth priodol.,,,,,,,,,,,Esboniwch pam mae’r dystysgrif yn un cymwysedig
+Enw’r cwmni,CRN,UTR,Y math o gwmni (dewiswch un),Statws y cwmni (dewiswch un),Diwedd y flwyddyn ariannol (DD/MM/BBBB),Treth Gorfforaeth,"TAW 
+(Treth Ar Werth)",TWE (Talu Wrth Ennill),Treth premiwm yswiriant,Treth dir y tollau stamp,Treth tollau stamp wrth gefn,Treth refeniw petroliwm,Tollau Tramor,Tollau Ecséis,Ardoll Banc,Certificate type,"
+Dylai’ch esboniad gynnwys y canlynol:
+- pam y darparodd yr SAO dystysgrif gymwysedig
+- beth aeth o’i le gyda’r trefniadau cyfrifyddu treth a pham, nid dim ond rhestr o wallau"
+Z Semi-Public B,12345678,1234567890,CYF (LTD),Gweithredol,31/12/2025,,,,,,,,,,,Unqualified,
+Z Semi-Public C,87654321,987654321,CYF (LTD),Gweithredol,31/12/2025,,,,,,,,,,,Unqualified,
