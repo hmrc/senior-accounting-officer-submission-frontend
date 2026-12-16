@@ -44,7 +44,7 @@ class CertificateSubmittingController @Inject() (
     (identify andThen getData andThen requireData).async { implicit request =>
       certificateSubmissionService.getStateOfWorkItem(idempotencyKey, request.userAnswers).map {
         case CertificateSubmissionResult.Submitted(certificateRef) =>
-          Redirect(certificateRoutes.CertificateConfirmationController.onPageLoad(certificateRef))
+          Redirect(certificateRoutes.CertificateTaskListController.onPageLoadComplete(certificateRef))
         case CertificateSubmissionResult.Pending(_) => Ok(view())
         case _ => throw new InternalServerException(s"Error getting certificate state")
       }
