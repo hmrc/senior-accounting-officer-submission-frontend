@@ -22,7 +22,7 @@ date.error.year = blwyddyn
 
 error.title.prefix = Error:
 error.prefix = Error
-error.summary.title = There is a problem
+error.summary.title = Mae problem
 
 betaBanner.tag = Beta
 betaBanner.paragraph = Gwasanaeth newydd yw hwn. Rydym yn dal i fod yn gweithio ar ffyrdd i’w wella.
