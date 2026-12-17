@@ -67,30 +67,15 @@ class CombinedNotificationCheckYourAnswersController @Inject() (
   def onSubmit(): Action[AnyContent] = {
     (identify andThen getData andThen requireData andThen combinedJourneyCheck andThen requireSubmitNotificationUnlocked)
       .async { implicit request =>
-        if appConfig.faultToleranceEnabled then {
-          notificationSubmitService
-            .submitWithFaultTolerance(request.userAnswers, request.lang.code)
-            .map {
-              _.fold(
-                error => throw new InternalServerException(error.message),
-                idempotencyKey =>
-                  Redirect(submitNotificationRoutes.CombinedNotificationSubmittingController.onPageLoad(idempotencyKey))
-              )
-            }
-        } else {
-          notificationSubmitService
-            .submit(request.userAnswers, request.lang.code, wipeNotificationData = false)
-            .map {
-              _.fold(
-                error => throw new InternalServerException(error.message),
-                notificationReference =>
-                  Redirect(
-                    submitNotificationRoutes.CombinedNotificationConfirmationController
-                      .onPageLoad(notificationReference)
-                  )
-              )
-            }
-        }
+        notificationSubmitService
+          .submitWithFaultTolerance(request.userAnswers, request.lang.code)
+          .map {
+            _.fold(
+              error => throw new InternalServerException(error.message),
+              idempotencyKey =>
+                Redirect(submitNotificationRoutes.CombinedNotificationSubmittingController.onPageLoad(idempotencyKey))
+            )
+          }
       }
   }
 }

@@ -16,7 +16,6 @@
 
 package controllers.notification
 
-import config.AppConfig
 import controllers.actions.*
 import controllers.notification.routes as notificationRoutes
 import models.notification.NotificationStage
@@ -39,8 +38,7 @@ class NotificationTaskListController @Inject() (
     val controllerComponents: MessagesControllerComponents,
     view: NotificationTaskListView,
     notificationSubmitService: NotificationSubmitService,
-    requireSubmitNotificationUnlocked: RequireSubmitNotificationUnlockedAction,
-    appConfig: AppConfig
+    requireSubmitNotificationUnlocked: RequireSubmitNotificationUnlockedAction
 )(using ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -57,25 +55,13 @@ class NotificationTaskListController @Inject() (
 
   def onCompleteSubmit: Action[AnyContent] =
     (identify andThen getData andThen requireData andThen requireSubmitNotificationUnlocked).async { implicit request =>
-      if appConfig.faultToleranceEnabled then {
-        notificationSubmitService
-          .submitWithFaultTolerance(request.userAnswers, request.lang.code)
-          .map {
-            _.fold(
-              error => throw new InternalServerException(error.message),
-              idempotencyKey => Redirect(notificationRoutes.NotificationSubmittingController.onPageLoad(idempotencyKey))
-            )
-          }
-      } else {
-        notificationSubmitService
-          .submit(request.userAnswers, request.lang.code, wipeNotificationData = true)
-          .map {
-            _.fold(
-              error => throw new InternalServerException(error.message),
-              notificationReference =>
-                Redirect(notificationRoutes.NotificationConfirmationController.onPageLoad(notificationReference))
-            )
-          }
-      }
+      notificationSubmitService
+        .submitWithFaultTolerance(request.userAnswers, request.lang.code)
+        .map {
+          _.fold(
+            error => throw new InternalServerException(error.message),
+            idempotencyKey => Redirect(notificationRoutes.NotificationSubmittingController.onPageLoad(idempotencyKey))
+          )
+        }
     }
 }
