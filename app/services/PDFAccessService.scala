@@ -117,7 +117,8 @@ class PDFAccessService @Inject (
       case SubmissionDocumentType.Certificate =>
         pdfAccessConnector.getCertificatePDF(
           saoSubscriptionId = saoSubscriptionId,
-          certificateReference = reference
+          certificateReference = reference,
+          languageCode = languageCode
         )
     }
 
