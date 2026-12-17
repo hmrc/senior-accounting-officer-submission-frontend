@@ -547,7 +547,7 @@ certificateDeclarationStandIn.error.standInName.length = Your name must be 105 c
 certificateDeclarationStandIn.error.saoName.length = Name of the SAO must be 105 characters or less
 certificateDeclarationStandIn.error.standInName.invalidChars = Your name must not include <, > or "
 certificateDeclarationStandIn.error.saoName.invalidChars = Name of the SAO must not include <, > or "
-certificateDeclarationStandIn.change.hidden.standInName = The authorised name of the SAO on the declaration
+certificateDeclarationStandIn.change.hidden.standInName = the authorised name on the declaration
 certificateDeclarationStandIn.change.hidden.saoName = The name of the SAO on the declaration
 
 certificateWhoIsSubmitting.title = Certificate submission and authorisation
