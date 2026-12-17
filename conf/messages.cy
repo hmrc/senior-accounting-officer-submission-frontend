@@ -38,6 +38,14 @@ upload.success.title.certificate = Uwchlwythwch y templed cyflwyno dystysgrif
 upload.success.heading = Mae’r templed a wnaethoch ei chyflwyno yn cael ei uwchlwytho
 upload.success.paragraph1 = Gall hyn gymryd rhai munudau.
 
+journeyRecovery.continue.title = Error: Sorry, there is a problem with the service
+journeyRecovery.continue.heading = Sorry, there is a problem with the service
+journeyRecovery.continue.guidance = Ni allem gael mynediad at eich data oherwydd problem dechnegol.
+journeyRecovery.startAgain.title = Error: Sorry, there is a problem with the service
+journeyRecovery.startAgain.heading = Sorry, there is a problem with the service
+journeyRecovery.startAgain.guidance = Ni allem gael mynediad at eich data oherwydd problem dechnegol.
+journeyRecovery.section.notification = Notification
+journeyRecovery.section.certificate = Certificate
 
 
 
@@ -680,7 +688,11 @@ certificateUploadForm.inset.text = Os oes gan eich grŵp fwy nag un SAO, rhaid i
 
 
 
-
+pageNotFound.title = Error: Heb ddod o hyd i’r dudalen
+pageNotFound.heading = Heb ddod o hyd i’r dudalen
+pageNotFound.paragraph1 = Os gwnaethoch deipio’r cyfeiriad gwe, gwiriwch ei fod yn gywir.
+pageNotFound.paragraph2 = Os gwnaethoch ludo’r cyfeiriad gwe, gwiriwch eich bod wedi copïo’r cyfeiriad yn llawn.
+pageNotFound.paragraph3WithLink = Os yw cyfeiriad y wefan yn gywir neu os ydych wedi dewis cysylltiad neu fotwm, cysylltwch â’ch Rheolwr Cydymffurfiad Cwsmeriaid (CCM) os oes gennych un, neu e-bostiwch <a href="mailto:wmbc.saomailbox@hmrc.gov.uk" class="govuk-link">wmbc.saomailbox@hmrc.gov.uk</a> am gymorth.
 
 survey.subheading = Cyn i chi fynd
 survey.paragraph1 = Fel defnyddiwr beta preifat, rydych chi’n defnyddio’r fersiwn gyntaf o’r gwasanaeth hwn. Bydd eich adborth yn ein helpu i’w wella i ddefnyddwyr yn y dyfodol.
