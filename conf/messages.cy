@@ -590,7 +590,7 @@ certificateDeclarationStandIn.error.standInName.length = Mae’n rhaid i’ch en
 certificateDeclarationStandIn.error.saoName.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
 certificateDeclarationStandIn.error.standInName.invalidChars = Mae’n rhaid i’ch enw beidio â chynnwys <, > na "
 certificateDeclarationStandIn.error.saoName.invalidChars = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
-certificateDeclarationStandIn.change.hidden.standInName = Enw’r SAO awdurdodedig ar y datganiad
+certificateDeclarationStandIn.change.hidden.standInName = Enw awdurdodedig ar y datganiad
 certificateDeclarationStandIn.change.hidden.saoName = enw’r SAO ar y datganiad
 
 
