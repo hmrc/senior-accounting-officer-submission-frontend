@@ -285,7 +285,7 @@ class CertificateSubmissionServiceSpec extends SpecBase {
 
         when(sessionRepository.claimCertificateSubmissionToken(eqTo(userAnswersId), eqTo("token")))
           .thenReturn(Future.successful(true))
-        when(connector.submitWithFaultTolerance(any())(using any()))
+        when(connector.submitWithFaultTolerance(any(), any())(using any()))
           .thenReturn(Future.successful(CertificateFaultToleranceResponse("key")))
         when(sessionRepository.set(any())).thenReturn(Future.successful(true))
 
@@ -296,12 +296,13 @@ class CertificateSubmissionServiceSpec extends SpecBase {
             userAnswersId,
             saoUserAnswers(isCombinedJourney),
             "token",
-            isCombinedJourney = isCombinedJourney
+            isCombinedJourney = isCombinedJourney,
+            languageCode = "cy"
           )
           .futureValue
 
         result mustBe CertificateSubmissionResult.Pending("key")
-        verify(connector).submitWithFaultTolerance(requestCaptor.capture())(using any())
+        verify(connector).submitWithFaultTolerance(requestCaptor.capture(), any())(using any())
 
         val userAnswersCaptor = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(sessionRepository).set(userAnswersCaptor.capture())
@@ -345,7 +346,7 @@ class CertificateSubmissionServiceSpec extends SpecBase {
 
         when(sessionRepository.claimCertificateSubmissionToken(eqTo(userAnswersId), eqTo("token")))
           .thenReturn(Future.successful(true))
-        when(connector.submitWithFaultTolerance(any())(using any()))
+        when(connector.submitWithFaultTolerance(any(), any())(using any()))
           .thenReturn(Future.successful(CertificateFaultToleranceResponse("key")))
         when(sessionRepository.set(any())).thenReturn(Future.successful(true))
 
@@ -356,12 +357,13 @@ class CertificateSubmissionServiceSpec extends SpecBase {
             userAnswersId,
             standInUserAnswers(isCombinedJourney),
             "token",
-            isCombinedJourney = isCombinedJourney
+            isCombinedJourney = isCombinedJourney,
+            languageCode = "cy"
           )
           .futureValue
 
         result mustBe CertificateSubmissionResult.Pending("key")
-        verify(connector).submitWithFaultTolerance(requestCaptor.capture())(using any())
+        verify(connector).submitWithFaultTolerance(requestCaptor.capture(), any())(using any())
 
         val userAnswersCaptor = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(sessionRepository).set(userAnswersCaptor.capture())
@@ -414,12 +416,13 @@ class CertificateSubmissionServiceSpec extends SpecBase {
             userAnswersId,
             standInUserAnswers(isCombinedJourney),
             "token",
-            isCombinedJourney = isCombinedJourney
+            isCombinedJourney = isCombinedJourney,
+            languageCode = "cy"
           )
           .futureValue
 
         result mustBe CertificateSubmissionResult.Duplicate
-        verify(connector, never()).submitWithFaultTolerance(any())(using any())
+        verify(connector, never()).submitWithFaultTolerance(any(), any())(using any())
         verify(sessionRepository, times(1)).set(any())
       }
 
@@ -429,7 +432,7 @@ class CertificateSubmissionServiceSpec extends SpecBase {
 
         when(sessionRepository.claimCertificateSubmissionToken(eqTo(userAnswersId), eqTo("token")))
           .thenReturn(Future.successful(true))
-        when(connector.submitWithFaultTolerance(any())(using any()))
+        when(connector.submitWithFaultTolerance(any(), any())(using any()))
           .thenReturn(Future.failed(new RuntimeException("boom")))
         when(sessionRepository.set(any())).thenReturn(Future.successful(true))
 
@@ -440,7 +443,8 @@ class CertificateSubmissionServiceSpec extends SpecBase {
             userAnswersId,
             standInUserAnswers(isCombinedJourney),
             "token",
-            isCombinedJourney = isCombinedJourney
+            isCombinedJourney = isCombinedJourney,
+            languageCode = "cy"
           )
           .futureValue
 
@@ -454,7 +458,7 @@ class CertificateSubmissionServiceSpec extends SpecBase {
 
         when(sessionRepository.claimCertificateSubmissionToken(eqTo(userAnswersId), eqTo("token")))
           .thenReturn(Future.successful(true))
-        when(connector.submitWithFaultTolerance(any())(using any()))
+        when(connector.submitWithFaultTolerance(any(), any())(using any()))
           .thenReturn(Future.successful(CertificateFaultToleranceResponse("key")))
         when(sessionRepository.set(any())).thenReturn(Future.failed(new RuntimeException("mongo down")))
 
@@ -465,7 +469,8 @@ class CertificateSubmissionServiceSpec extends SpecBase {
             userAnswersId,
             standInUserAnswers(isCombinedJourney),
             "token",
-            isCombinedJourney = isCombinedJourney
+            isCombinedJourney = isCombinedJourney,
+            languageCode = "cy"
           )
           .futureValue
 
@@ -481,12 +486,18 @@ class CertificateSubmissionServiceSpec extends SpecBase {
         when(sessionRepository.set(any())).thenReturn(Future.successful(true))
 
         val result = service
-          .submitWithFaultTolerance(userAnswersId, emptyUserAnswers, "token", isCombinedJourney = isCombinedJourney)
+          .submitWithFaultTolerance(
+            userAnswersId,
+            emptyUserAnswers,
+            "token",
+            isCombinedJourney = isCombinedJourney,
+            languageCode = "cy"
+          )
           .futureValue
 
         result mustBe CertificateSubmissionResult.MissingData
         verify(sessionRepository, never()).claimCertificateSubmissionToken(any(), any())
-        verify(connector, never()).submitWithFaultTolerance(any())(using any())
+        verify(connector, never()).submitWithFaultTolerance(any(), any())(using any())
       }
 
       "must reuse the idempotency key if it's already been stored in mongo" in {
@@ -496,7 +507,7 @@ class CertificateSubmissionServiceSpec extends SpecBase {
 
         when(sessionRepository.claimCertificateSubmissionToken(eqTo(userAnswersId), eqTo("token")))
           .thenReturn(Future.successful(true))
-        when(connector.submitWithFaultTolerance(any())(using any()))
+        when(connector.submitWithFaultTolerance(any(), any())(using any()))
           .thenReturn(Future.successful(CertificateFaultToleranceResponse("idemKey")))
         when(sessionRepository.set(any())).thenReturn(Future.successful(true))
 
@@ -513,12 +524,13 @@ class CertificateSubmissionServiceSpec extends SpecBase {
             userAnswersId,
             saoAnswersWithIdempotencyKey,
             "token",
-            isCombinedJourney = isCombinedJourney
+            isCombinedJourney = isCombinedJourney,
+            languageCode = "cy"
           )
           .futureValue
 
         result mustBe CertificateSubmissionResult.Pending("idemKey")
-        verify(connector).submitWithFaultTolerance(requestCaptor.capture())(using any())
+        verify(connector).submitWithFaultTolerance(requestCaptor.capture(), any())(using any())
         verify(sessionRepository, never()).clear(any())
         verify(sessionRepository, never()).set(any())
       }

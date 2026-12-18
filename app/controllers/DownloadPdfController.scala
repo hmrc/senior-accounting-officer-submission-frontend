@@ -43,8 +43,8 @@ class DownloadPdfController @Inject() (
   def notification(notificationReference: String, isWelsh: Boolean): Action[AnyContent] =
     download(notificationReference, SubmissionDocumentType.Notification, isWelsh)
 
-  def certificate(certificateReference: String): Action[AnyContent] =
-    download(certificateReference, SubmissionDocumentType.Certificate, isWelsh = false)
+  def certificate(certificateReference: String, isWelsh: Boolean): Action[AnyContent] =
+    download(certificateReference, SubmissionDocumentType.Certificate, isWelsh = isWelsh)
 
   private def download(reference: String, documentType: SubmissionDocumentType, isWelsh: Boolean): Action[AnyContent] =
     identify.async { implicit request =>

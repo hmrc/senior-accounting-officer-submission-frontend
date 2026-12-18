@@ -200,23 +200,7 @@ class PDFAccessServiceSpec extends SpecBase {
       }
     }
 
-    "must return NoLanguagesAvailable when the certificate PDF is not found" in {
-      val application = configureApplication(
-        notificationResponse = HttpResponse(NOT_FOUND),
-        certificateResponse = HttpResponse(NOT_FOUND),
-        certificateStatusResponse = Future.successful(HttpResponse(NOT_FOUND))
-      )
-
-      running(application) {
-        val service = application.injector.instanceOf[PDFAccessService]
-
-        service
-          .checkPDFStatus(subscriptionId, certificateReference, SubmissionDocumentType.Certificate, isWelsh = true)
-          .futureValue mustBe NoLanguagesAvailable
-      }
-    }
-
-    "return WelshOnly when English PDF availability check fails" in {
+    "return WelshOnly when English notification PDF availability check fails" in {
       val application = configureApplication(
         notificationResponse = HttpResponse(OK),
         certificateResponse = HttpResponse(NOT_FOUND),
@@ -233,7 +217,7 @@ class PDFAccessServiceSpec extends SpecBase {
       }
     }
 
-    "return EnglishOnly when Welsh PDF availability check fails" in {
+    "return EnglishOnly when Welsh notification PDF availability check fails" in {
       val application = configureApplication(
         notificationResponse = HttpResponse(OK),
         certificateResponse = HttpResponse(NOT_FOUND),
@@ -249,14 +233,83 @@ class PDFAccessServiceSpec extends SpecBase {
           .futureValue mustBe EnglishOnly
       }
     }
+
+    "must return NoLanguagesAvailable when neither certificate PDF exists" in {
+      val application = configureApplication(
+        notificationResponse = HttpResponse(NOT_FOUND),
+        certificateResponse = HttpResponse(NOT_FOUND),
+        certificateStatusResponseEnglish = Future.successful(HttpResponse(NOT_FOUND)),
+        certificateStatusResponseWelsh = Future.successful(HttpResponse(NOT_FOUND))
+      )
+
+      running(application) {
+        val service = application.injector.instanceOf[PDFAccessService]
+
+        service
+          .checkPDFStatus(subscriptionId, certificateReference, SubmissionDocumentType.Certificate, isWelsh = true)
+          .futureValue mustBe NoLanguagesAvailable
+      }
+    }
+
+    "return WelshOnly when English certificate PDF availability check fails" in {
+      val application = configureApplication(
+        notificationResponse = HttpResponse(OK),
+        certificateResponse = HttpResponse(NOT_FOUND),
+        certificateStatusResponseEnglish = Future.failed(new SocketTimeoutException("Connection timed out")),
+        certificateStatusResponseWelsh = Future.successful(HttpResponse(OK))
+      )
+
+      running(application) {
+        val service = application.injector.instanceOf[PDFAccessService]
+
+        service
+          .checkPDFStatus(subscriptionId, certificateReference, SubmissionDocumentType.Certificate, isWelsh = true)
+          .futureValue mustBe WelshOnly
+      }
+    }
+
+    "return EnglishOnly when Welsh certificate PDF availability check fails" in {
+      val application = configureApplication(
+        notificationResponse = HttpResponse(OK),
+        certificateResponse = HttpResponse(NOT_FOUND),
+        certificateStatusResponseEnglish = Future.successful(HttpResponse(OK)),
+        certificateStatusResponseWelsh = Future.failed(new SocketTimeoutException("Connection timed out"))
+      )
+
+      running(application) {
+        val service = application.injector.instanceOf[PDFAccessService]
+
+        service
+          .checkPDFStatus(subscriptionId, certificateReference, SubmissionDocumentType.Certificate, isWelsh = true)
+          .futureValue mustBe EnglishOnly
+      }
+    }
+
+    "must return EnglishAndWelsh when the English and Welsh certificate PDF exists" in {
+      val application = configureApplication(
+        notificationResponse = HttpResponse(OK),
+        certificateResponse = HttpResponse(NOT_FOUND),
+        certificateStatusResponseEnglish = Future.successful(HttpResponse(OK)),
+        certificateStatusResponseWelsh = Future.successful(HttpResponse(OK))
+      )
+
+      running(application) {
+        val service = application.injector.instanceOf[PDFAccessService]
+
+        service
+          .checkPDFStatus(subscriptionId, certificateReference, SubmissionDocumentType.Certificate, isWelsh = true)
+          .futureValue mustBe EnglishAndWelsh
+      }
+    }
   }
 
   private def configureApplication(
       notificationResponse: HttpResponse,
       certificateResponse: HttpResponse,
       notificationStatusResponseEnglish: Future[HttpResponse] = Future.successful(HttpResponse(OK)),
-      certificateStatusResponse: Future[HttpResponse] = Future.successful(HttpResponse(OK)),
-      notificationStatusResponseWelsh: Future[HttpResponse] = Future.successful(HttpResponse(OK))
+      certificateStatusResponseEnglish: Future[HttpResponse] = Future.successful(HttpResponse(OK)),
+      notificationStatusResponseWelsh: Future[HttpResponse] = Future.successful(HttpResponse(OK)),
+      certificateStatusResponseWelsh: Future[HttpResponse] = Future.successful(HttpResponse(OK))
   ): Application = {
     val connector = mock[PDFAccessConnector]
 
@@ -271,7 +324,8 @@ class PDFAccessServiceSpec extends SpecBase {
     when(
       connector.getCertificatePDF(
         meq(subscriptionId),
-        meq(certificateReference)
+        meq(certificateReference),
+        meq("cy")
       )(using any[HeaderCarrier]())
     ).thenReturn(Future.successful(certificateResponse))
 
@@ -294,9 +348,18 @@ class PDFAccessServiceSpec extends SpecBase {
     when(
       connector.headCertificatePDFStatus(
         meq(subscriptionId),
-        meq(certificateReference)
+        meq(certificateReference),
+        meq(false)
       )(using any[HeaderCarrier]())
-    ).thenReturn(certificateStatusResponse)
+    ).thenReturn(certificateStatusResponseEnglish)
+
+    when(
+      connector.headCertificatePDFStatus(
+        meq(subscriptionId),
+        meq(certificateReference),
+        meq(true)
+      )(using any[HeaderCarrier]())
+    ).thenReturn(certificateStatusResponseWelsh)
 
     applicationBuilder()
       .overrides(bind[PDFAccessConnector].toInstance(connector))

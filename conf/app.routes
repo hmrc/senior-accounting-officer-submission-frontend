@@ -110,7 +110,7 @@ GET         /submission/certificate/submitting                                  
 
 GET         /submission/certificate/confirmation                                                 controllers.certificate.CertificateConfirmationController.onPageLoad(certificateIdReferenceNumber: String)
 
-GET         /submission/certificate/download                                                     controllers.DownloadPdfController.certificate(certificateReference: String)
+GET         /submission/certificate/download                                                     controllers.DownloadPdfController.certificate(certificateReference: String, isWelsh: Boolean)
 
 ##############################
 # combined journey routes

@@ -52,6 +52,8 @@ class CertificateCheckYourAnswersController @Inject() (
     extends FrontendBaseController
     with I18nSupport {
 
+  given MessagesApi = messagesApi
+
   def onPageLoad: Action[AnyContent] = (identify andThen getData andThen requireData).async { implicit request =>
     val sanitisedAnswers = declarationUserAnswersService.sanitise(request.userAnswers)
     val summaryList      = certificateCheckYourAnswersService.getSummaryList(sanitisedAnswers)
@@ -80,7 +82,8 @@ class CertificateCheckYourAnswersController @Inject() (
                 request.userId,
                 request.userAnswers,
                 token,
-                isCombinedJourney = false
+                isCombinedJourney = false,
+                languageCode = request.lang.code
               )
             else
               certificateSubmissionService.submit(request.userId, request.userAnswers, token, isCombinedJourney = false)

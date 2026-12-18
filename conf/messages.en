@@ -610,9 +610,10 @@ certificateConfirmation.paragraph1 = HMRC has received your certificate. We’ve
 certificateConfirmation.paragraph2 = To keep a record of your submission, you can:
 certificateConfirmation.paragraph3 = Someone from HMRC may contact you if they need more information.
 certificateConfirmation.paragraph4WithLink = You can submit a notification or another certificate from your <a href="{0}" class="govuk-link" id="account-homepage-link"> account homepage</a>.
-certificateConfirmation.downloadPdf = download a PDF
 certificateConfirmation.printPage = print this page
-certificateConfirmation.list1.item1 = to save a copy of all the answers. You may not be able to do this after you leave this page
+certificateConfirmation.list1.item1WithLink.englishOnly = <a href="{0}" class="govuk-link" id="download-pdf-link">download a PDF (English)</a> to save a copy of all the answers. You may not be able to do this after you leave this page
+certificateConfirmation.list1.item1WithLink.welshOnly = <a href="{0}" class="govuk-link" id="download-pdf-link-cy">download a PDF (Welsh)</a> to save a copy of all the answers. You may not be able to do this after you leave this page
+certificateConfirmation.list1.item1WithLink.bothLanguages = <a href="{0}" class="govuk-link" id="download-pdf-link-cy">download a PDF (English)</a> or <a href="{1}" class="govuk-link" id="download-pdf-link">download PDF (Welsh)</a> to save a copy of all the answers. You may not be able to do this after you leave this page
 certificateConfirmation.list1.item2 = to keep a paper copy of your confirmation
 certificateConfirmation.inset = If you later realise the information is incorrect, contact your Customer Compliance Manager (CCM) if you have one, or email wmbc.saomailbox@hmrc.gov.uk for support.
 certificateConfirmation.subheading = What happens next

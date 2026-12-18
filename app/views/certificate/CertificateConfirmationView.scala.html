@@ -45,23 +45,20 @@
         <p class="govuk-body">@messages("certificateConfirmation.paragraph2")</p>
 
         <ul class="govuk-list govuk-list--bullet">
-            @if(pdfStatus == EnglishOnly) {
+            @if(pdfStatus != NoLanguagesAvailable) {
                 <li>
                     <span>
-                        <a class="govuk-link" id="download-pdf-link" href="@controllers.routes.DownloadPdfController.certificate(certificateReference)">
-                            @messages("certificateConfirmation.downloadPdf")
-                        </a>
-                        @messages("certificateConfirmation.list1.item1")
+                        @pdfText(pdfStatus)
                     </span>
                 </li>
             }
             <li>
-                    <span>
-                        <a class="govuk-link" id="print-page-link" href="#">
-                            @messages("certificateConfirmation.printPage")
-                        </a>
-                        @messages("certificateConfirmation.list1.item2")
-                    </span>
+                <span>
+                    <a class="govuk-link" id="print-page-link" href="#">
+                        @messages("certificateConfirmation.printPage")
+                    </a>
+                    @messages("certificateConfirmation.list1.item2")
+                </span>
             </li>
         </ul>
 
@@ -81,4 +78,25 @@
         <h2 class="govuk-heading-m">@messages("survey.subheading")</h2>
         <p class="govuk-body">@messages("survey.paragraph1")</p>
         <p class="govuk-body">@Html(messages("survey.paragraph2WithLink", appConfig.surveyLink))</p>
+}
+
+@pdfText(pdfStatus: PDFStatus) = @{
+    Html(
+        pdfStatus match {
+            case EnglishOnly => messages(
+                "certificateConfirmation.list1.item1WithLink.englishOnly",
+                controllers.routes.DownloadPdfController.certificate(certificateReference, isWelsh = false)
+            )
+            case WelshOnly => messages(
+                "certificateConfirmation.list1.item1WithLink.welshOnly",
+                controllers.routes.DownloadPdfController.certificate(certificateReference, isWelsh = true)
+            )
+            case EnglishAndWelsh => messages(
+                "certificateConfirmation.list1.item1WithLink.bothLanguages",
+                controllers.routes.DownloadPdfController.certificate(certificateReference, isWelsh = false),
+                controllers.routes.DownloadPdfController.certificate(certificateReference, isWelsh = true)
+            )
+            case NoLanguagesAvailable => ""
+        }
+    )
 }

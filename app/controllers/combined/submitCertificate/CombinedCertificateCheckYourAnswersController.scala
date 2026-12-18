@@ -55,6 +55,8 @@ class CombinedCertificateCheckYourAnswersController @Inject() (
     extends FrontendBaseController
     with I18nSupport {
 
+  given MessagesApi = messagesApi
+
   def onPageLoad: Action[AnyContent] =
     (identify andThen getData andThen requireData andThen combinedJourneyCheck andThen requireSubmitCertificateStageUnlocked)
       .async { implicit request =>
@@ -86,7 +88,8 @@ class CombinedCertificateCheckYourAnswersController @Inject() (
                   request.userId,
                   request.userAnswers,
                   token,
-                  isCombinedJourney = true
+                  isCombinedJourney = true,
+                  languageCode = request.lang.code
                 )
               else
                 certificateSubmissionService.submit(
