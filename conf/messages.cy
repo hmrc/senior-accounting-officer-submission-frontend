@@ -38,10 +38,10 @@ upload.success.title.certificate = Uwchlwythwch y templed cyflwyno dystysgrif
 upload.success.heading = Mae’r templed a wnaethoch ei chyflwyno yn cael ei uwchlwytho
 upload.success.paragraph1 = Gall hyn gymryd rhai munudau.
 
-journeyRecovery.continue.title = Error: Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
+journeyRecovery.continue.title = Gwall: Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
 journeyRecovery.continue.heading = Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
 journeyRecovery.continue.guidance = Ni allem gael mynediad at eich data oherwydd problem dechnegol.
-journeyRecovery.startAgain.title = Error: Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
+journeyRecovery.startAgain.title = Gwall: Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
 journeyRecovery.startAgain.heading = Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
 journeyRecovery.startAgain.guidance = Ni allem gael mynediad at eich data oherwydd problem dechnegol.
 journeyRecovery.section.notification = Hysbysiad
@@ -700,6 +700,11 @@ pageNotFound.heading = Heb ddod o hyd i’r dudalen
 pageNotFound.paragraph1 = Os gwnaethoch deipio’r cyfeiriad gwe, gwiriwch ei fod yn gywir.
 pageNotFound.paragraph2 = Os gwnaethoch ludo’r cyfeiriad gwe, gwiriwch eich bod wedi copïo’r cyfeiriad yn llawn.
 pageNotFound.paragraph3WithLink = Os yw cyfeiriad y wefan yn gywir neu os ydych wedi dewis cysylltiad neu fotwm, cysylltwch â’ch Rheolwr Cydymffurfiad Cwsmeriaid (CCM) os oes gennych un, neu e-bostiwch <a href="mailto:wmbc.saomailbox@hmrc.gov.uk" class="govuk-link">wmbc.saomailbox@hmrc.gov.uk</a> am gymorth.
+
+unexpectedError.title = Error: Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
+unexpectedError.heading = Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
+unexpectedError.paragraph1 = Rhowch gynnig arall arni yn nes ymlaen.
+unexpectedError.paragraph2WithLink = Os yw’r broblem yn parhau, defnyddiwch y cysylltiad isod i gael cymorth.
 
 survey.subheading = Cyn i chi fynd
 survey.paragraph1 = Fel defnyddiwr beta preifat, rydych chi’n defnyddio’r fersiwn gyntaf o’r gwasanaeth hwn. Bydd eich adborth yn ein helpu i’w wella i ddefnyddwyr yn y dyfodol.

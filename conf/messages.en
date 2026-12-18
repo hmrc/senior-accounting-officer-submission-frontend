@@ -651,7 +651,7 @@ pageNotFound.paragraph3WithLink = If the web address is correct or you selected 
 
 unexpectedError.title = Error: Sorry, there is a problem with the service
 unexpectedError.heading = Sorry, there is a problem with the service
-unexpectedError.paragraph1 = Rhowch gynnig arall arni yn nes ymlaen.
+unexpectedError.paragraph1 = Try again later.
 unexpectedError.paragraph2WithLink = If the problem continues, you can contact support using the link below.
 
 survey.subheading = Before you go
