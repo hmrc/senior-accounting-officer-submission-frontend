@@ -191,7 +191,7 @@ object CombinedCertificateConfirmationViewSpec {
 
   val certificateRef          = "SAOCRT0123456789"
   val pageDownloadUrl: String =
-    s"/senior-accounting-officer/submission/certificate/download?certificateReference=$certificateRef"
+    s"/senior-accounting-officer/submission/certificate/download?certificateReference=$certificateRef&isWelsh=false"
   val panelTitle        = "Certificate submitted"
   val panelBody: String = s"Your reference number $certificateRef"
 
@@ -204,7 +204,7 @@ object CombinedCertificateConfirmationViewSpec {
     "Take a short survey to tell us about your experience."
   )
   val pageListItemsWhenLinkDisplayed: Seq[String] = Seq(
-    "download a PDF to save a copy of all the answers. You may not be able to do this after you leave this page",
+    "download a PDF (English) to save a copy of all the answers. You may not be able to do this after you leave this page",
     "print this page to keep a paper copy of your confirmation"
   )
 
@@ -214,7 +214,7 @@ object CombinedCertificateConfirmationViewSpec {
   val pageListItemsWhenLinkNotDisplayed: Seq[String] = Seq(
     "print this page to keep a paper copy of your confirmation"
   )
-  val pageDownload                 = "download a PDF"
+  val pageDownload                 = "download a PDF (English)"
   val pagePrint                    = "print this page"
   val pageAccountPage              = "account homepage"
   val pageAccountLinkId            = "account-homepage-link"

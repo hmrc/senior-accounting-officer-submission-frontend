@@ -121,7 +121,8 @@ class CertificateSubmissionConnectorISpec extends ISpecBase {
               companies = Seq(company),
               remarks = Some("Certificate remarks"),
               idempotencyKey = Some("key")
-            )
+            ),
+            languageCode = "cy"
           )
           .futureValue
 
