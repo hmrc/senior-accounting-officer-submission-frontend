@@ -81,8 +81,8 @@ class CertificateSubmissionService @Inject() (
       userId: String,
       userAnswers: UserAnswers,
       token: String,
-    isCombinedJourney: Boolean,
-    languageCode: String
+      isCombinedJourney: Boolean,
+      languageCode: String
   )(using HeaderCarrier): Future[CertificateSubmissionResult] = {
     getIdempotencyKey(userAnswers).flatMap { idempotencyKey =>
       buildRequest(userAnswers, Some(idempotencyKey), isCombinedJourney) match {
