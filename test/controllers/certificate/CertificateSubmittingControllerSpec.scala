@@ -68,7 +68,7 @@ class CertificateSubmittingControllerSpec extends SpecBase with MockitoSugar wit
       }
     }
 
-    "must return a redirect to the certificate confirmation page" - {
+    "must return a redirect to the certificate task list page" - {
       "when CertificateSubmissionService returns a submitted result" in {
         when(mockCertificateSubmitService.getStateOfWorkItem(any(), any())(using any()))
           .thenReturn(Future.successful(CertificateSubmissionResult.Submitted("notificationRef")))
@@ -80,8 +80,8 @@ class CertificateSubmittingControllerSpec extends SpecBase with MockitoSugar wit
           val result  = route(application, request).value
 
           status(result) mustEqual Status.SEE_OTHER
-          redirectLocation(result).value mustEqual routes.CertificateConfirmationController
-            .onPageLoad("notificationRef")
+          redirectLocation(result).value mustEqual routes.CertificateTaskListController
+            .onPageLoadComplete("notificationRef")
             .url
 
           verify(mockCertificateSubmitService, times(1)).getStateOfWorkItem(any(), any())(using any())

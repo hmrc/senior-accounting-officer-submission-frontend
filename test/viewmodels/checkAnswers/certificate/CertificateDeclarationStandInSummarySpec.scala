@@ -83,7 +83,7 @@ class CertificateDeclarationStandInSummarySpec extends SpecBase with GuiceOneApp
         }
 
         "must have expected hidden text" in {
-          action.visuallyHiddenText.get mustBe "The authorised name of the SAO on the declaration"
+          action.visuallyHiddenText.get mustBe "the authorised name on the declaration"
         }
 
         "must have expected id" in {

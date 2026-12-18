@@ -42,7 +42,7 @@ class AppConfig @Inject() (servicesConfig: ServicesConfig, val config: Configura
     s"$contactHost/contact/beta-feedback?service=$contactFormServiceIdentifier&backUrl=${host + request.uri}"
 
   def hubBaseUrl: String     = getValue("hub-frontend.host") + "/senior-accounting-officer"
-  val hubSignOutUrl: String  = hubBaseUrl + "/account/sign-out-survey"
+  val hubSignOutUrl: String  = hubBaseUrl + "/account/sign-out"
   val hubNotEnrolled: String = hubBaseUrl + "/not-enrolled"
 
   lazy val protectedServiceUrl: String = servicesConfig.baseUrl("senior-accounting-officer")

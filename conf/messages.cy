@@ -20,9 +20,9 @@ date.error.day = diwrnod
 date.error.month = mis
 date.error.year = blwyddyn
 
-error.title.prefix = Error:
-error.prefix = Error
-error.summary.title = There is a problem
+error.title.prefix = Gwall:
+error.prefix = Gwall
+error.summary.title = Mae problem
 
 betaBanner.tag = Beta
 betaBanner.paragraph = Gwasanaeth newydd yw hwn. Rydym yn dal i fod yn gweithio ar ffyrdd i’w wella.
@@ -148,8 +148,8 @@ notificationAdditionalInformation.list1.item1 = statws cwmni yn newid, fel mynd 
 notificationAdditionalInformation.list1.item2 = unrhyw beth arall sy’n berthnasol i’r cwmnïau ar y rhestr
 notificationAdditionalInformation.label = Oes unrhyw beth arall y dylen ni ei wybod am eich hysbysiad?
 notificationAdditionalInformation.checkYourAnswersLabel = Gwybodaeth ychwanegol am eich hysbysiad
-notificationAdditionalInformation.error.required = Enter information about your notification, or select skip if there’s nothing to add
-notificationAdditionalInformation.error.length = Additional information about your notification must be 5000 characters or less
+notificationAdditionalInformation.error.required = Nodwch wybodaeth ychwanegol am eich hysbysiad, neu dewiswch ‘Neidio ymlaen’ os nad oes gennych ddim byd i’w ychwanegu
+notificationAdditionalInformation.error.length = Mae’n rhaid i wybodaeth ychwanegol am eich hysbysiad fod yn 5000 o gymeriadau neu lai
 notificationAdditionalInformation.change.hidden = yr wybodaeth ychwanegol am eich hysbysiad
 
 notificationCheckYourAnswers.title = Gwiriwch eich atebion
@@ -272,7 +272,7 @@ notificationMoreThanOneSao.caption = Cyflwynwch hysbysiad
 notificationMoreThanOneSao.title = A wnaeth yr SAO newid yn ystod y flwyddyn ariannol dan sylw?
 notificationMoreThanOneSao.heading = A wnaeth yr SAO newid yn ystod y flwyddyn ariannol dan sylw?
 notificationMoreThanOneSao.checkYourAnswersLabel = A wnaeth yr SAO newid yn ystod y flwyddyn ariannol dan sylw?
-notificationMoreThanOneSao.error.required = Select yes, if the SAO changed during the financial year you are submitting for
+notificationMoreThanOneSao.error.required = Dewiswch ‘Iawn’ os oedd yr SAO wedi newid yn ystod y flwyddyn ariannol dan sylw
 notificationMoreThanOneSao.change.hidden = os oedd yna fwy nag un SAO yn ystod y flwyddyn ariannol
 notificationMoreThanOneSao.yes = There was more than one SAO, the SAO changed during the financial year
 notificationMoreThanOneSao.no = Only one person held the role for the entire financial year
@@ -401,8 +401,8 @@ notificationSingleSaoOfficerName.title = Beth yw enw’r SAO?
 notificationSingleSaoOfficerName.heading = Beth yw enw’r SAO?
 notificationSingleSaoOfficerName.caption = Cyflwynwch hysbysiad
 notificationSingleSaoOfficerName.checkYourAnswersLabel = Enw’r SAO
-notificationSingleSaoOfficerName.error.required = Enter the name of the SAO
-notificationSingleSaoOfficerName.error.length = Name of the SAO must be 105 characters or less
+notificationSingleSaoOfficerName.error.required = Nodwch enw’r SAO
+notificationSingleSaoOfficerName.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
 notificationSingleSaoOfficerName.error.invalidSymbols = Name of the SAO must not include <, > or "
 notificationSingleSaoOfficerName.change.hidden = enw’r SAO
 
@@ -410,8 +410,8 @@ notificationMultiSaoPreviousOfficerName.title = Pwy oedd yr SAO cyn yr SAO diwet
 notificationMultiSaoPreviousOfficerName.heading = Pwy oedd yr SAO cyn {0}?
 notificationMultiSaoPreviousOfficerName.caption = Cyflwynwch hysbysiad
 notificationMultiSaoPreviousOfficerName.checkYourAnswersLabel = SAO cyn {0}
-notificationMultiSaoPreviousOfficerName.error.required = Enter the name of the SAO before {0}
-notificationMultiSaoPreviousOfficerName.error.length = Name of the SAO must be 105 characters or less
+notificationMultiSaoPreviousOfficerName.error.required = Nodwch enw’r SAO cyn {0}
+notificationMultiSaoPreviousOfficerName.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
 notificationMultiSaoPreviousOfficerName.error.invalidSymbols = Name of the SAO must not include <, > or "
 notificationMultiSaoPreviousOfficerName.change.hidden = enw’r SAO cyn yr un olaf ohonynt
 
@@ -420,19 +420,19 @@ notificationMultiSaoLastOfficerStartDate.heading = Ar ba ddyddiad y daeth {0} yn
 notificationMultiSaoLastOfficerStartDate.caption = Cyflwynwch hysbysiad
 notificationMultiSaoLastOfficerStartDate.hint = Er enghraifft 01 6 2024
 notificationMultiSaoLastOfficerStartDate.checkYourAnswersLabel = Dyddiad dechrau
-notificationMultiSaoLastOfficerStartDate.error.required.all = Enter the date {0} became the SAO
-notificationMultiSaoLastOfficerStartDate.error.required = Enter the date {1} became the SAO
-notificationMultiSaoLastOfficerStartDate.error.required.two = Enter the date {2} became the SAO
-notificationMultiSaoLastOfficerStartDate.error.invalid = Start date of the SAO must be a real date
-notificationMultiSaoLastOfficerStartDate.error.notPastDate = Start date of the SAO must be in the past
+notificationMultiSaoLastOfficerStartDate.error.required.all = Nodwch y dyddiad y daeth {0} yn SAO
+notificationMultiSaoLastOfficerStartDate.error.required = Nodwch y dyddiad y daeth {1} yn SAO
+notificationMultiSaoLastOfficerStartDate.error.required.two = Nodwch y dyddiad y daeth {2} yn SAO
+notificationMultiSaoLastOfficerStartDate.error.invalid = Mae’n rhaid i ddyddiad dechrau’r SAO fod yn ddyddiad go iawn
+notificationMultiSaoLastOfficerStartDate.error.notPastDate = Mae’n rhaid i ddyddiad dechrau’r SAO fod yn y gorffennol
 notificationMultiSaoLastOfficerStartDate.change.hidden = y dyddiad dechreuodd yr SAO ar ddiwedd y flwyddyn ariannol
 
 notificationMultiSaoLastOfficerName.title = Beth yw enw’r SAO ar ddiwedd y flwyddyn ariannol?
 notificationMultiSaoLastOfficerName.caption = Cyflwynwch hysbysiad
 notificationMultiSaoLastOfficerName.heading = Beth yw enw’r SAO ar ddiwedd y flwyddyn ariannol?
 notificationMultiSaoLastOfficerName.checkYourAnswersLabel = SAO ar ddiwedd y flwyddyn ariannol
-notificationMultiSaoLastOfficerName.error.required = Enter the name of the SAO at the end of the financial year
-notificationMultiSaoLastOfficerName.error.length = Name of the SAO must be 105 characters or less
+notificationMultiSaoLastOfficerName.error.required = Nodwch enw’r SAO ar ddiwedd y flwyddyn ariannol
+notificationMultiSaoLastOfficerName.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
 notificationMultiSaoLastOfficerName.error.invalidSymbols = Name of the SAO must not include <, > or "
 notificationMultiSaoLastOfficerName.change.hidden = enw’r SAO ar ddiwedd y flwyddyn ariannol
 
@@ -441,18 +441,18 @@ notificationMultiSaoPreviousOfficerStartDate.heading = Pryd y daeth {0} yn SAO?
 notificationMultiSaoPreviousOfficerStartDate.caption = Cyflwynwch hysbysiad
 notificationMultiSaoPreviousOfficerStartDate.hint = Er enghraifft 01 6 2024
 notificationMultiSaoPreviousOfficerStartDate.checkYourAnswersLabel = Dyddiad dechrau
-notificationMultiSaoPreviousOfficerStartDate.error.required.all = Enter the date {0} became the SAO
+notificationMultiSaoPreviousOfficerStartDate.error.required.all = Nodwch y dyddiad y daeth {0} yn SAO
 notificationMultiSaoPreviousOfficerStartDate.error.required.two = The date must include a {0} and a {1}
 notificationMultiSaoPreviousOfficerStartDate.error.required = The date must include a {0}
-notificationMultiSaoPreviousOfficerStartDate.error.invalid = Start date of the SAO must be a real date
-notificationMultiSaoPreviousOfficerStartDate.error.notPastDate = Start date of the SAO must be in the past
+notificationMultiSaoPreviousOfficerStartDate.error.invalid = Mae’n rhaid i ddyddiad dechrau’r SAO fod yn ddyddiad go iawn
+notificationMultiSaoPreviousOfficerStartDate.error.notPastDate = Mae’n rhaid i ddyddiad dechrau’r SAO fod yn y gorffennol
 notificationMultiSaoPreviousOfficerStartDate.change.hidden = y dyddiad y dechreuodd yr SAO cyn yr un olaf ohonynt
 
 notificationMultiSaoAreAllAdded.title = Ydych chi wedi ychwanegu pob SAO ar gyfer yr hysbysiad hwn?
 notificationMultiSaoAreAllAdded.heading = Ydych chi wedi ychwanegu pob SAO ar gyfer yr hysbysiad hwn?
 notificationMultiSaoAreAllAdded.caption = Cyflwynwch hysbysiad
 notificationMultiSaoAreAllAdded.checkYourAnswersLabel = Ydych chi wedi ychwanegu pob SAO ar gyfer yr hysbysiad hwn?
-notificationMultiSaoAreAllAdded.error.required = Select yes if you have added all the SAOs for this notification
+notificationMultiSaoAreAllAdded.error.required = Dewiswch ‘Iawn’ os ydych chi wedi ychwanegu pob SAO ar gyfer yr hysbysiad hwn
 notificationMultiSaoAreAllAdded.change.hidden = os oes yna fwy nag un SAO yn yr hysbysiad
 
 notificationMultiSaoPreviousOfficerEndDate.title = Pryd y daeth yr SAO blaenorol i ben?
@@ -460,11 +460,11 @@ notificationMultiSaoPreviousOfficerEndDate.caption = Cyflwynwch hysbysiad
 notificationMultiSaoPreviousOfficerEndDate.heading = Pryd y rhoddodd {0} y gorau i fod yn SAO?
 notificationMultiSaoPreviousOfficerEndDate.hint = Er enghraifft 01 6 2024
 notificationMultiSaoPreviousOfficerEndDate.checkYourAnswersLabel = Dyddiad dod i ben
-notificationMultiSaoPreviousOfficerEndDate.error.required.all = Enter the date {0} stopped being the SAO
+notificationMultiSaoPreviousOfficerEndDate.error.required.all = Nodwch y dyddiad y rhoddodd {0} y gorau i fod yn SAO
 notificationMultiSaoPreviousOfficerEndDate.error.required.two = The date must include a {0} and a {1}
 notificationMultiSaoPreviousOfficerEndDate.error.required = The date must include a {0}
-notificationMultiSaoPreviousOfficerEndDate.error.invalid = End date of the SAO must be a real date
-notificationMultiSaoPreviousOfficerEndDate.error.notPastDate = End date of the SAO must be in the past
+notificationMultiSaoPreviousOfficerEndDate.error.invalid = Mae’n rhaid i ddyddiad dod i ben yr SAO fod yn ddyddiad go iawn
+notificationMultiSaoPreviousOfficerEndDate.error.notPastDate = Mae’n rhaid i ddyddiad dod i ben yr SAO fod yn y gorffennol
 notificationMultiSaoPreviousOfficerEndDate.error.endDateBeforeStartDate = The end date must be the same as or after the start date
 notificationMultiSaoPreviousOfficerEndDate.change.hidden = y dyddiad y gorffennodd yr SAO cyn yr un olaf ohonynt
 
@@ -538,8 +538,8 @@ certificateAdditionalInformation.list1.item1 = statws cwmni yn newid, fel mynd y
 certificateAdditionalInformation.list1.item2 = unrhyw beth arall sy’n berthnasol i’r SAO neu’r cwmnïau ar y rhestr
 certificateAdditionalInformation.label = Oes unrhyw beth arall y dylen ni ei wybod am eich tystysgrif?
 certificateAdditionalInformation.checkYourAnswersLabel = Gwybodaeth ychwanegol am eich tystysgrif
-certificateAdditionalInformation.error.required = Enter information about your certificate, or select skip if there’s nothing to add
-certificateAdditionalInformation.error.length = Additional information about your certificate must be 5000 characters or less
+certificateAdditionalInformation.error.required = Nodwch wybodaeth am eich tystysgrif, neu dewiswch ‘Neidio ymlaen’ os nad oes gennych ddim byd i’w ychwanegu
+certificateAdditionalInformation.error.length = Mae’n rhaid i wybodaeth ychwanegol am eich tystysgrif fod yn 5,000 o gymeriadau neu lai
 certificateAdditionalInformation.change.hidden = yr wybodaeth ychwanegol am eich tystysgrif
 
 certificateSaoEmail.title = What is the email address for the SAO?
@@ -547,18 +547,18 @@ certificateSaoEmail.caption = Cyflwynwch dystysgrif
 certificateSaoEmail.heading = Beth yw’r cyfeiriad e-bost ar gyfer {0}?
 certificateSaoEmail.hint = Byddwn ond yn defnyddio hwn i gysylltu â’r SAO ynghylch y dystysgrif
 certificateSaoEmail.checkYourAnswersLabel = Cyfeiriad e-bost yr SAO
-certificateSaoEmail.error.required = Enter the email address of the SAO
-certificateSaoEmail.error.format = Email address must be in the correct format, like name@example.com
-certificateSaoEmail.error.length = Email address must be 254 characters or less
+certificateSaoEmail.error.required = Nodwch gyfeiriad e-bost yr SAO
+certificateSaoEmail.error.format = Mae’n rhaid i’r cyfeiriad e-bost fod yn y fformat cywir, er enghraifft enw@enghraifft.com
+certificateSaoEmail.error.length = Mae’n rhaid i’r cyfeiriad e-bost fod yn 254 o gymeriadau neu lai
 certificateSaoEmail.change.hidden = cyfeiriad e-bost yr SAO
 
 certificateSaoFullName.title = Beth yw enw’r SAO sy’n gyfrifol am y dystysgrif?
 certificateSaoFullName.heading = Beth yw enw’r SAO sy’n gyfrifol am y dystysgrif?
 certificateSaoFullName.caption = Cyflwynwch dystysgrif
 certificateSaoFullName.checkYourAnswersLabel = Enw’r SAO
-certificateSaoFullName.error.required = Enter the name of the SAO responsible for the certificate
-certificateSaoFullName.error.length = Name of the SAO must be 105 characters or less
-certificateSaoFullName.error.invalidSymbols = Name of the SAO must not include <, > or "
+certificateSaoFullName.error.required = Nodwch enw’r SAO sy’n gyfrifol am y dystysgrif
+certificateSaoFullName.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
+certificateSaoFullName.error.invalidSymbols = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
 certificateSaoFullName.change.hidden = enw’r SAO
 
 
@@ -592,7 +592,14 @@ certificateDeclarationStandIn.standInName = StandInName
 certificateDeclarationStandIn.saoName = SaoName
 
 certificateDeclarationStandIn.checkYourAnswersLabel = Enw awdurdodedig ar y datganiad
-
+certificateDeclarationStandIn.error.standInName.required = Nodwch eich enw llawn
+certificateDeclarationStandIn.error.saoName.required = Nodwch enw’r SAO a wnaeth eich awdurdodi i gyflwyno’r dystysgrif
+certificateDeclarationStandIn.error.standInName.length = Mae’n rhaid i’ch enw fod yn 105 o gymeriadau neu lai
+certificateDeclarationStandIn.error.saoName.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
+certificateDeclarationStandIn.error.standInName.invalidChars = Mae’n rhaid i’ch enw beidio â chynnwys <, > na "
+certificateDeclarationStandIn.error.saoName.invalidChars = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
+certificateDeclarationStandIn.change.hidden.standInName = Enw awdurdodedig ar y datganiad
+certificateDeclarationStandIn.change.hidden.saoName = enw’r SAO ar y datganiad
 
 
 
@@ -610,7 +617,7 @@ certificateWhoIsSubmitting.sao = Yr SAO
 certificateWhoIsSubmitting.label = Pwy sy’n cyflwyno’r dystysgrif?
 certificateWhoIsSubmitting.standIn = Person sydd wedi’i awdurdodi i gyflwyno ar ran yr SAO
 certificateWhoIsSubmitting.checkYourAnswersLabel = Pwy sy’n cyflwyno’r dystysgrif?
-certificateWhoIsSubmitting.error.required = Select who is submitting the certificate
+certificateWhoIsSubmitting.error.required = Dewiswch pwy sy’n cyflwyno’r dystysgrif
 certificateWhoIsSubmitting.change.hidden = pwy sy’n cyflwyno’r dystysgrif
 
 certificateCheckYourAnswers.title = Gwiriwch eich atebion – Cyflwynwch dystysgrif
@@ -634,9 +641,9 @@ certificateDeclarationSao.list1.item2 = chi yw’r SAO sy’n cyflwyno’r dysty
 certificateDeclarationSao.inset.text = If you realise the information you submitted is incorrect, contact HMRC using your usual compliance contact or existing support channels.
 certificateDeclarationSao.button = Cadarnhau
 certificateDeclarationSao.checkYourAnswersLabel = Enw’r SAO ar y datganiad
-certificateDeclarationSao.error.required = Enter the name of the SAO authorised to submit the certificate
-certificateDeclarationSao.error.length = Name of the SAO must be 105 characters or less
-certificateDeclarationSao.error.invalidSymbols = Name of the SAO must not include <, > or "
+certificateDeclarationSao.error.required = Nodwch enw’r SAO sydd wedi’i awdurdodi i gyflwyno’r dystysgrif
+certificateDeclarationSao.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
+certificateDeclarationSao.error.invalidSymbols = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
 certificateDeclarationSao.change.hidden = enw’r SAO ar y datganiad
 
 submissionType.caption = Cyflwyniad newydd
