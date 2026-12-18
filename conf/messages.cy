@@ -38,14 +38,14 @@ upload.success.title.certificate = Uwchlwythwch y templed cyflwyno dystysgrif
 upload.success.heading = Mae’r templed a wnaethoch ei chyflwyno yn cael ei uwchlwytho
 upload.success.paragraph1 = Gall hyn gymryd rhai munudau.
 
-journeyRecovery.continue.title = Error: Sorry, there is a problem with the service
-journeyRecovery.continue.heading = Sorry, there is a problem with the service
+journeyRecovery.continue.title = Error: Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
+journeyRecovery.continue.heading = Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
 journeyRecovery.continue.guidance = Ni allem gael mynediad at eich data oherwydd problem dechnegol.
-journeyRecovery.startAgain.title = Error: Sorry, there is a problem with the service
-journeyRecovery.startAgain.heading = Sorry, there is a problem with the service
+journeyRecovery.startAgain.title = Error: Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
+journeyRecovery.startAgain.heading = Mae’n ddrwg gennym – mae problem gyda’r gwasanaeth
 journeyRecovery.startAgain.guidance = Ni allem gael mynediad at eich data oherwydd problem dechnegol.
-journeyRecovery.section.notification = Notification
-journeyRecovery.section.certificate = Certificate
+journeyRecovery.section.notification = Hysbysiad
+journeyRecovery.section.certificate = Tystysgrif
 
 
 
