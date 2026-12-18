@@ -98,7 +98,11 @@ class PDFAccessService @Inject (
           )
       case models.SubmissionDocumentType.Certificate =>
         pdfAccessConnector
-          .headCertificatePDFStatus(saoSubscriptionId = saoSubscriptionId, certificateReference = reference)
+          .headCertificatePDFStatus(
+            saoSubscriptionId = saoSubscriptionId,
+            certificateReference = reference,
+            isWelsh = isWelsh
+          )
     }
   }
 

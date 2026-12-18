@@ -37,12 +37,12 @@ class PDFAccessConnector @Inject() (appConfig: AppConfig, httpClient: HttpClient
       .execute[HttpResponse]
   }
 
-  def headCertificatePDFStatus(saoSubscriptionId: String, certificateReference: String)(using
+  def headCertificatePDFStatus(saoSubscriptionId: String, certificateReference: String, isWelsh: Boolean)(using
       hc: HeaderCarrier
   ): Future[HttpResponse] = {
     httpClient
       .head(
-        url"${appConfig.protectedServiceUrl}/senior-accounting-officer/certificatePdf/$saoSubscriptionId/$certificateReference"
+        url"${appConfig.protectedServiceUrl}/senior-accounting-officer/certificatePdf/$saoSubscriptionId/$certificateReference/$isWelsh"
       )
       .setHeader("correlationId" -> UUID.randomUUID().toString)
       .execute[HttpResponse]
