@@ -403,7 +403,7 @@ notificationSingleSaoOfficerName.caption = Cyflwynwch hysbysiad
 notificationSingleSaoOfficerName.checkYourAnswersLabel = Enw’r SAO
 notificationSingleSaoOfficerName.error.required = Nodwch enw’r SAO
 notificationSingleSaoOfficerName.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
-notificationSingleSaoOfficerName.error.invalidSymbols = Name of the SAO must not include <, > or "
+notificationSingleSaoOfficerName.error.invalidSymbols = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
 notificationSingleSaoOfficerName.change.hidden = enw’r SAO
 
 notificationMultiSaoPreviousOfficerName.title = Pwy oedd yr SAO cyn yr SAO diwethaf?
@@ -412,7 +412,7 @@ notificationMultiSaoPreviousOfficerName.caption = Cyflwynwch hysbysiad
 notificationMultiSaoPreviousOfficerName.checkYourAnswersLabel = SAO cyn {0}
 notificationMultiSaoPreviousOfficerName.error.required = Nodwch enw’r SAO cyn {0}
 notificationMultiSaoPreviousOfficerName.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
-notificationMultiSaoPreviousOfficerName.error.invalidSymbols = Name of the SAO must not include <, > or "
+notificationMultiSaoPreviousOfficerName.error.invalidSymbols = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
 notificationMultiSaoPreviousOfficerName.change.hidden = enw’r SAO cyn yr un olaf ohonynt
 
 notificationMultiSaoLastOfficerStartDate.title = Ar ba ddyddiad y daeth yr SAO diwethaf yn SAO?
@@ -433,7 +433,7 @@ notificationMultiSaoLastOfficerName.heading = Beth yw enw’r SAO ar ddiwedd y f
 notificationMultiSaoLastOfficerName.checkYourAnswersLabel = SAO ar ddiwedd y flwyddyn ariannol
 notificationMultiSaoLastOfficerName.error.required = Nodwch enw’r SAO ar ddiwedd y flwyddyn ariannol
 notificationMultiSaoLastOfficerName.error.length = Mae’n rhaid i enw’r SAO fod yn 105 o gymeriadau neu lai
-notificationMultiSaoLastOfficerName.error.invalidSymbols = Name of the SAO must not include <, > or "
+notificationMultiSaoLastOfficerName.error.invalidSymbols = Mae’n rhaid i enw’r SAO beidio â chynnwys <, > na "
 notificationMultiSaoLastOfficerName.change.hidden = enw’r SAO ar ddiwedd y flwyddyn ariannol
 
 notificationMultiSaoPreviousOfficerStartDate.title = Pryd y dechreuodd yr SAO blaenorol?
@@ -465,7 +465,7 @@ notificationMultiSaoPreviousOfficerEndDate.error.required.two = The date must in
 notificationMultiSaoPreviousOfficerEndDate.error.required = The date must include a {0}
 notificationMultiSaoPreviousOfficerEndDate.error.invalid = Mae’n rhaid i ddyddiad dod i ben yr SAO fod yn ddyddiad go iawn
 notificationMultiSaoPreviousOfficerEndDate.error.notPastDate = Mae’n rhaid i ddyddiad dod i ben yr SAO fod yn y gorffennol
-notificationMultiSaoPreviousOfficerEndDate.error.endDateBeforeStartDate = The end date must be the same as or after the start date
+notificationMultiSaoPreviousOfficerEndDate.error.endDateBeforeStartDate = Mae’n rhaid i’r dyddiad dod i ben fod yr un peth â’r dyddiad dechrau neu ar ôl y dyddiad dechrau
 notificationMultiSaoPreviousOfficerEndDate.change.hidden = y dyddiad y gorffennodd yr SAO cyn yr un olaf ohonynt
 
 confirmYourNotification.title = Cadarnhewch eich hysbysiad
