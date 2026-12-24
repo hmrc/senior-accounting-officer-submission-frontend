@@ -129,7 +129,7 @@ class DownloadPdfControllerSpec extends SpecBase with BeforeAndAfterEach {
         running(app) {
           given Materializer = app.materializer
 
-          val request = FakeRequest(GET, routes.DownloadPdfController.certificate(certificateReference).url)
+          val request = FakeRequest(GET, routes.DownloadPdfController.certificate(certificateReference, false).url)
           val result  = route(app, request).value
 
           status(result) mustEqual OK
@@ -153,7 +153,7 @@ class DownloadPdfControllerSpec extends SpecBase with BeforeAndAfterEach {
 
         val app = application
         running(app) {
-          val request = FakeRequest(GET, routes.DownloadPdfController.certificate(certificateReference).url)
+          val request = FakeRequest(GET, routes.DownloadPdfController.certificate(certificateReference, false).url)
           val result  = route(app, request).value
 
           status(result) mustEqual NOT_FOUND

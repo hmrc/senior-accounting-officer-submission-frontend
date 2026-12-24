@@ -44,6 +44,8 @@ class CombinedCertificateConfirmationController @Inject() (
     extends FrontendBaseController
     with I18nSupport {
 
+  given MessagesApi = messagesApi
+
   def onPageLoad(certificateReference: String): Action[AnyContent] =
     (identify andThen getData andThen requireData andThen combinedJourneyCheck).async { implicit request =>
       pdfAccessService
@@ -51,7 +53,7 @@ class CombinedCertificateConfirmationController @Inject() (
           request.saoSubscriptionId,
           certificateReference,
           SubmissionDocumentType.Certificate,
-          isWelsh = false
+          isWelsh = request.lang.code == "cy"
         )
         .map { pdfStatus =>
           Ok(

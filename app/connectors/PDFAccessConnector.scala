@@ -37,18 +37,18 @@ class PDFAccessConnector @Inject() (appConfig: AppConfig, httpClient: HttpClient
       .execute[HttpResponse]
   }
 
-  def headCertificatePDFStatus(saoSubscriptionId: String, certificateReference: String)(using
+  def headCertificatePDFStatus(saoSubscriptionId: String, certificateReference: String, isWelsh: Boolean)(using
       hc: HeaderCarrier
   ): Future[HttpResponse] = {
     httpClient
       .head(
-        url"${appConfig.protectedServiceUrl}/senior-accounting-officer/certificatePdf/$saoSubscriptionId/$certificateReference"
+        url"${appConfig.protectedServiceUrl}/senior-accounting-officer/certificatePdf/$saoSubscriptionId/$certificateReference/$isWelsh"
       )
       .setHeader("correlationId" -> UUID.randomUUID().toString)
       .execute[HttpResponse]
   }
 
-  def getCertificatePDF(saoSubscriptionId: String, certificateReference: String)(using
+  def getCertificatePDF(saoSubscriptionId: String, certificateReference: String, languageCode: String)(using
       hc: HeaderCarrier
   ): Future[HttpResponse] = {
     httpClient
@@ -56,6 +56,7 @@ class PDFAccessConnector @Inject() (appConfig: AppConfig, httpClient: HttpClient
         url"${appConfig.protectedServiceUrl}/senior-accounting-officer/certificatePdf/$saoSubscriptionId/$certificateReference"
       )
       .setHeader("correlationId" -> UUID.randomUUID().toString)
+      .setHeader("Accept-Language" -> languageCode)
       .stream[HttpResponse]
   }
 

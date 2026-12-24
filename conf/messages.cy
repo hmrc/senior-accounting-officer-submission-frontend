@@ -670,7 +670,9 @@ certificateConfirmation.paragraph3 = Efallai y bydd rhywun o CThEF yn cysylltu �
 certificateConfirmation.paragraph4WithLink = Gallwch gyflwyno hysbysiad neu dystysgrif arall o <a href="{0}" class="govuk-link" id="account-homepage-link"> hafan eich cyfrif</a>.
 certificateConfirmation.downloadPdf = lawrlwytho PDF
 certificateConfirmation.printPage = argraffu’r dudalen hon
-certificateConfirmation.list1.item1 = i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
+certificateConfirmation.list1.item1WithLink.englishOnly = <a href="{0}" class="govuk-link" id="download-pdf-link-cy">lawrlwytho PDF (Saesneg)</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
+certificateConfirmation.list1.item1WithLink.welshOnly = <a href="{0}" class="govuk-link" id="download-pdf-link-cy">lawrlwytho PDF (Cymraeg)</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
+certificateConfirmation.list1.item1WithLink.bothLanguages = <a href="{1}" class="govuk-link" id="download-pdf-link-cy">lawrlwytho PDF (Cymraeg)</a> neu <a href="{0}" class="govuk-link" id="download-pdf-link">lawrlwytho PDF (Saesneg)</a> i gadw copi o’r holl atebion. Efallai na fyddwch yn gallu gwneud hyn ar ôl i chi adael y dudalen hon
 certificateConfirmation.list1.item2 = i gadw copi papur o’ch cadarnhad
 certificateConfirmation.inset = Os byddwch chi’n sylweddoli’n nes ymlaen fod yr wybodaeth yn anghywir, cysylltwch â’ch Rheolwr Cydymffurfiad Cwsmeriaid (CCM) os oes gennych un, neu e-bostiwch wmbc.saomailbox@hmrc.gov.uk am gymorth.
 certificateConfirmation.subheading = Beth sy’n digwydd nesaf
